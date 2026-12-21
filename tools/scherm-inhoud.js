@@ -35,7 +35,8 @@ const scènes = (process.argv[2] || '').split(',').filter(Boolean);
     const briefing = w.document.getElementById('briefingCard');
     const knoppen = [...w.document.querySelectorAll('.scene button,.scene a')].filter(zichtbaar).map(tekst).filter(Boolean);
     const titel = w.document.querySelector('#briefingLabel');
-    console.log('\n### ' + id + (titel ? ' — ' + tekst(titel) : ''));
+    const art = w.document.getElementById('sceneArt');
+    console.log('\n### ' + id + (titel ? ' — ' + tekst(titel) : '') + (art ? '   [beeld: ' + (art.getAttribute('src') || '—').split('/').pop() + ']' : ''));
     if (briefing && zichtbaar(briefing)) console.log('  briefing: ' + tekst(briefing).slice(0, 700));
     const scèneEl = w.document.querySelector('.scene');
     if (scèneEl && zichtbaar(scèneEl)) { const t = tekst(scèneEl).replace(/Situatie & opdracht/, ''); if (t) console.log('  scène: ' + t.slice(0, 600)); }

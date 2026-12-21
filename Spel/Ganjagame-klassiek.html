@@ -255,6 +255,7 @@ const ART = {
 };
 ART.cafe='achtergronden-herstel/cafe.webp';
 ART.sluisdamMap='sprites/sluisdam-map.webp';
+ART.weegschaal='achtergronden-herstel/weegschaal.webp';
 ART.camping='achtergronden-herstel/camping.webp';
 const artImages = {};
 let artTotal = 0, artLoaded = 0;
@@ -955,7 +956,7 @@ function renderChoice() {
     "Het festivalbewijs kost €500. De treinreis kost apart €24; het overige geld blijft voor onderweg en op het terrein.",
     `Je leven herstellen kost €${Math.max(1000,game.debt+15)}: minimaal €1.000, maar nooit minder dan schuld plus huur.`,
     `Op dit moment: €${game.cash} op zak en €${game.pot} in de spaarpot.`
-  ], "home");
+  ], "weegschaal");
   button("Kies het festival", startFestival, 600, 161, 330, 52, C.gold);
   button("Probeer je leven te fixen", () => {
     const lifeCost=Math.max(1000,game.debt+15);
@@ -1746,7 +1747,7 @@ if(typeof document.createElement==='function')(()=>{
  const css=document.createElement('style');css.textContent=`#backdropMotion{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}.scene-label{z-index:3}.scene.home-live #sceneArt{object-fit:cover!important}`;document.head.append(css);
  const canvas=document.createElement('canvas');canvas.id='backdropMotion';canvas.setAttribute('aria-hidden','true');scene.append(canvas);const c=canvas.getContext('2d');let w=0,h=0;
  const reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
- const sofa=new Image();afterSceneArt(['home','homeMoney','choice','endingLife','journey'],()=>{sofa.decoding='async';sofa.src='sprites/player-sofa-clean.webp';});
+ const sofa=new Image();afterSceneArt(['home','homeMoney','endingLife','journey'],()=>{sofa.decoding='async';sofa.src='sprites/player-sofa-clean.webp';});
  function resize(){w=scene.clientWidth;h=scene.clientHeight;canvas.width=w;canvas.height=h;c.imageSmoothingEnabled=false;}
  window.addEventListener('resize',resize);resize();
  function imageRect(){const iw=art.naturalWidth||1575,ih=art.naturalHeight||656,fit=getComputedStyle(art).objectFit;const z=fit==='contain'?Math.min(w/iw,h/ih):Math.max(w/iw,h/ih);return{x:(w-iw*z)/2,y:(h-ih*z)/2,w:iw*z,h:ih*z};}
@@ -1867,7 +1868,7 @@ function ambientEnvironment(rect,t){
 }
  // END AMBIENT BACKDROPS
  function frame(t){requestAnimationFrame(frame);if(document.hidden)return;
-  const home=['home','homeMoney','choice','endingLife'].includes(game.screen)||(game.screen==='journey'&&game.journey?.stage==='prepare');
+  const home=['home','homeMoney','endingLife'].includes(game.screen)||(game.screen==='journey'&&game.journey?.stage==='prepare');
   scene.classList.toggle('home-live',home);
   const train=game.screen==='train'||(game.screen==='journey'&&['carriage','control','second'].includes(game.journey?.stage));
   const spot=game.screen==='spot'?game.currentSpot:null;
