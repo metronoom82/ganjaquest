@@ -91,3 +91,26 @@ De documentatie (pakket 3) is handig, maar niet nodig om te bouwen.
 
 Ik heb **niets** verwijderd: dat laat ik aan jou, omdat het je archief is.
 Zeg het als je wilt dat ik laag A en B voor je naar de prullenbak verplaats.
+
+## Uitgevoerd op 21 december 2026
+
+Laag A en B zijn naar de prullenbak verplaatst (14 bestanden, 515 MB).
+Alles is binnen 30 dagen te herstellen via de prullenbak van Drive; de
+prullenbak is **niet** geleegd.
+
+Verwijderd:
+
+- `drive-download-20261121T233616Z-1-001.zip` (404,2 MB)
+- `Ganja-Quest-COMPLEET-v5.zip` (92,4 MB)
+- `GQ-assets-001.zip` t/m `GQ-assets-011.zip` (17,6 MB)
+- `Ganja-Quest-assets-downloadtest.zip` (0,7 MB)
+
+Wat er nu in `final assets` staat:
+
+| Grootte | Item |
+|---|---|
+| 404,1 MB | map `drive-download-20261121T233616Z-1-001` (de 3 bewaarpakketten) |
+| 90,9 MB | map `Ganja-Quest-COMPLEET-v5` (de game) |
+| **495,0 MB** | totaal (was 1.010 MB) |
+
+De game-map is de enige plek waar het spel zelf staat; die is niet aangeraakt.
