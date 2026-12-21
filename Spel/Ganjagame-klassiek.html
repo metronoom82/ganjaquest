@@ -633,7 +633,10 @@ function buildTrust(name,amount) {
 function endWeek() {
   if(game.rentPaidWeek===game.week) game.log="Huur was al betaald. Een week verder.";
   else if(!payRent()){game.debt+=15;game.log="Onbetaalde weekhuur: schuld +€15.";}
-  game.week++;game.visited.clear();setScreen("hub");
+  game.week++;game.visited.clear();
+  const vraag=nieuwVerzoek();
+  if(vraag) game.log += ` ${vraag[0]} vraagt om €${vraag[1]}.`;
+  setScreen("hub");
 }
 
 const spots = [
@@ -644,6 +647,22 @@ const spots = [
   { city: "Rotgors", id: "soup", name: "De Vrije Lepel", contact: "Lepel", pay: 38, color: C.green },
   { city: "Rotgors", id: "street", name: "De straat", contact: null, pay: 42, color: C.amber }
 ];
+
+// De vaste pool uit de bijbel (§8c): een cast-verzoek per week, €10 tot €40.
+const VERZOEKEN = [
+  ["Wieltje", 12, "Wieltje heeft een nieuwe lager nodig en komt €12 tekort."],
+  ["Vlinder", 10, "Vlinder vraagt €10 voor een bandje van het festival."],
+  ["Toeter", 25, "Toeter moet de bar vullen voordat het weekend begint."],
+  ["Graai", 15, "Graai wil €15 voor iets wat hij niet uitlegt."],
+  ["Stekker", 18, "Stekker heeft reisgeld nodig en vraagt €18."],
+  ["Duit", 40, "Duit wil €40 voorschieten voor een grotere inkoop."]
+];
+function nieuwVerzoek() {
+  if ([...game.favors].some(f => f.startsWith("verzoek:"))) return null;
+  const [naam, bedrag] = VERZOEKEN[Math.floor(Math.random() * VERZOEKEN.length)];
+  game.favors.add(`verzoek:${naam}:${bedrag}`);
+  return [naam, bedrag];
+}
 
 function renderIntro() {
   background("city"); header("Eén kans", "Sluisdam · nacht");
@@ -743,6 +762,32 @@ function renderHub() {
       'De grens blijft €1.000. Tot die tijd zoek je je eigen weg: werk, contacten en vaardigheden.'
     ]);
     button('Verder de stad in',()=>{game.favors.delete('first-job-moment');setScreen('hub');},600,160);return;
+  }
+  const verzoek=[...game.favors].find(f=>f.startsWith('verzoek:'));
+  if(verzoek){
+    const [,naam,bedragTekst]=verzoek.split(':');
+    const bedrag=Number(bedragTekst)||0;
+    const regel=VERZOEKEN.find(v=>v[0]===naam);
+    background('city');header('Een verzoek',`Week ${game.week} · ${naam} · €${bedrag}`);
+    storyPanel(`${naam} klopt aan`,[
+      regel?regel[2]:`${naam} vraagt om €${bedrag}.`,
+      `Je hebt €${game.cash} contant en €${game.pot} in de spaarpot.`,
+      'De stille weegschaal onthoudt wie je hielp. Wie je laat staan, onthoudt het ook.'
+    ]);
+    button(`Betaal €${bedrag}`,()=>{
+      if(game.cash<bedrag){toast('Niet genoeg contant geld.');return;}
+      game.cash-=bedrag;game.favors.delete(verzoek);
+      buildTrust(naam,2);
+      game.log=`Je gaf ${naam} €${bedrag}. Vertrouwen groeit.`;
+      setScreen('hub');
+    },600,170,330,50,C.gold);
+    button('Weiger',()=>{
+      game.favors.delete(verzoek);
+      game.rapport[naam]=Math.max(0,(game.rapport[naam]||0)-1);
+      game.log=`Je wees ${naam} af. Dat telt mee.`;
+      setScreen('hub');
+    },600,234,330,50,C.dim);
+    return;
   }
   const localSpots=spots.filter(s=>s.city===game.city);
   background("city"); header(game.city, `Week ${game.week} · ${game.city}`);
