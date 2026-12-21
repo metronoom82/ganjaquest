@@ -1,0 +1,174 @@
+{
+ "bron": "/tmp/budmaster/deel6_uploads",
+ "bestanden": [
+  {
+   "naam": "uploads/518988744_10163088051269828_7038728982420167088_n.jpg",
+   "type": ".jpg",
+   "bytes": 37790
+  },
+  {
+   "naam": "uploads/7434509528_ac182bdd59_b.jpg",
+   "type": ".jpg",
+   "bytes": 196547
+  },
+  {
+   "naam": "uploads/EJ_interieur-sprinter.jpg",
+   "type": ".jpg",
+   "bytes": 72300
+  },
+  {
+   "naam": "uploads/Inline-Skate Sprite Animaties.png",
+   "type": ".png",
+   "bytes": 1696697
+  },
+  {
+   "naam": "uploads/Megaland-Evenemententerrein_uitagenda.jpg",
+   "type": ".jpg",
+   "bytes": 133937
+  },
+  {
+   "naam": "uploads/Pixelkunstpersonageblad in 24 poses.png",
+   "type": ".png",
+   "bytes": 1818028
+  },
+  {
+   "naam": "uploads/Schermafbeelding 2026-11-15 215905.png",
+   "type": ".png",
+   "bytes": 921430
+  },
+  {
+   "naam": "uploads/bg_festival_night_v4.png",
+   "type": ".png",
+   "bytes": 1994209
+  },
+  {
+   "naam": "uploads/f177c94e-9bb1-4b04-8d57-1867f7e691c3.png",
+   "type": ".png",
+   "bytes": 1752544
+  },
+  {
+   "naam": "uploads/images.jpg",
+   "type": ".jpg",
+   "bytes": 42298
+  },
+  {
+   "naam": "uploads/joint_rol_simulator_single_file.html",
+   "type": ".html",
+   "bytes": 1800956
+  },
+  {
+   "naam": "uploads/ntS3QBED7SkrXp915J4RrykMWjPW4Azr_FXDdZyYBeY.png",
+   "type": ".png",
+   "bytes": 1419342
+  },
+  {
+   "naam": "uploads/plaatje2.png",
+   "type": ".png",
+   "bytes": 3291243
+  }
+ ],
+ "beelden": [
+  {
+   "naam": "uploads/518988744_10163088051269828_7038728982420167088_n.jpg",
+   "bytes": 37790,
+   "breedte": 600,
+   "hoogte": 450
+  },
+  {
+   "naam": "uploads/7434509528_ac182bdd59_b.jpg",
+   "bytes": 196547,
+   "breedte": 1024,
+   "hoogte": 768
+  },
+  {
+   "naam": "uploads/EJ_interieur-sprinter.jpg",
+   "bytes": 72300,
+   "breedte": 600,
+   "hoogte": 400
+  },
+  {
+   "naam": "uploads/Inline-Skate Sprite Animaties.png",
+   "bytes": 1696697,
+   "breedte": 1536,
+   "hoogte": 1024
+  },
+  {
+   "naam": "uploads/Megaland-Evenemententerrein_uitagenda.jpg",
+   "bytes": 133937,
+   "breedte": 1000,
+   "hoogte": 750
+  },
+  {
+   "naam": "uploads/Pixelkunstpersonageblad in 24 poses.png",
+   "bytes": 1818028,
+   "breedte": 1536,
+   "hoogte": 1024
+  },
+  {
+   "naam": "uploads/Schermafbeelding 2026-11-15 215905.png",
+   "bytes": 921430,
+   "breedte": 1225,
+   "hoogte": 930
+  },
+  {
+   "naam": "uploads/bg_festival_night_v4.png",
+   "bytes": 1994209,
+   "breedte": 1195,
+   "hoogte": 896
+  },
+  {
+   "naam": "uploads/f177c94e-9bb1-4b04-8d57-1867f7e691c3.png",
+   "bytes": 1752544,
+   "breedte": 1536,
+   "hoogte": 1024
+  },
+  {
+   "naam": "uploads/images.jpg",
+   "bytes": 42298,
+   "breedte": 677,
+   "hoogte": 453
+  },
+  {
+   "naam": "uploads/ntS3QBED7SkrXp915J4RrykMWjPW4Azr_FXDdZyYBeY.png",
+   "bytes": 1419342,
+   "breedte": 1456,
+   "hoogte": 720
+  },
+  {
+   "naam": "uploads/plaatje2.png",
+   "bytes": 3291243,
+   "breedte": 1942,
+   "hoogte": 809
+  }
+ ],
+ "dubbel": [
+  {
+   "budmaster": "uploads/ntS3QBED7SkrXp915J4RrykMWjPW4Azr_FXDdZyYBeY.png",
+   "ganjaquest": "Spel/sprites/player-sofa-sheet.png"
+  }
+ ],
+ "zelfde_naam_andere_inhoud": [],
+ "functies_nieuw": [
+  "clamp",
+  "computeVerdict",
+  "down",
+  "drawArcadeText",
+  "drawFxFrame",
+  "drawGrinderFrame",
+  "drawHandPair",
+  "drawJointFrame",
+  "drawZippoFrame",
+  "ensureAudio",
+  "handleGrindQuad",
+  "loop",
+  "midiToHz",
+  "normCode",
+  "playNoise",
+  "playTone",
+  "resetGame",
+  "spawnFx",
+  "tickMusic",
+  "up"
+ ],
+ "schermen_nieuw": []
+}
