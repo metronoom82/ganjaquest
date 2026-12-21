@@ -1,10 +1,24 @@
 // Save/load integrity: roundtrip plus malformed-input hardening.
-const { JSDOM, VirtualConsole } = require('jsdom');
+const { JSDOM, VirtualConsole, requestInterceptor } = require('jsdom');
 const path = require('path');
+const fs = require('fs');
 const vc = new VirtualConsole(); vc.on('jsdomError', () => {});
 const file = process.env.GAME_HTML ? path.resolve(process.env.GAME_HTML) : path.resolve(__dirname, '../Spel/Ganjagame-klassiek.html');
+const spelmap = path.dirname(file);
+// localStorage bestaat niet op een file://-oorsprong, en juist die opslag willen we testen.
+// Daarom staat de pagina op een nep-http-adres en worden de bestanden van schijf gelezen.
+const BASIS = 'http://ganja.test/';
+const TYPES = { '.js':'application/javascript', '.css':'text/css', '.html':'text/html', '.png':'image/png', '.jpg':'image/jpeg', '.svg':'image/svg+xml', '.mp3':'audio/mpeg', '.json':'application/json' };
+const vanSchijf = requestInterceptor(request => {
+  if (!request.url.startsWith(BASIS)) return undefined;
+  const relatief = decodeURIComponent(new URL(request.url).pathname).replace(/^\/+/, '');
+  const doel = path.join(spelmap, relatief);
+  if (!doel.startsWith(spelmap) || !fs.existsSync(doel)) return new Response('', { status: 404 });
+  return new Response(fs.readFileSync(doel), { headers: { 'Content-Type': TYPES[path.extname(doel).toLowerCase()] || 'application/octet-stream' } });
+});
 (async () => {
-  const dom = await JSDOM.fromFile(file, { runScripts:'dangerously', resources:'usable', pretendToBeVisual:true, virtualConsole:vc,
+  const dom = await JSDOM.fromFile(file, { runScripts:'dangerously', pretendToBeVisual:true, virtualConsole:vc,
+    url: BASIS + path.basename(file), resources: { interceptors: [vanSchijf] },
     beforeParse(w){ w.HTMLMediaElement.prototype.play=()=>Promise.resolve(); w.HTMLMediaElement.prototype.pause=()=>{}; w.HTMLMediaElement.prototype.load=()=>{};
       Object.defineProperty(w.HTMLMediaElement.prototype,'readyState',{get:()=>4}); w.confirm=()=>true; } });
   const w = dom.window; await new Promise(r=>setTimeout(r,2500));

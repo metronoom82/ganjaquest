@@ -5,7 +5,8 @@ const LANG = process.env.LANG_TEST || 'nl';
 const file = process.env.GAME_HTML ? path.resolve(process.env.GAME_HTML) : path.resolve(__dirname, '../Spel/Ganjagame-klassiek.html');
 const errors = [];
 const vc = new VirtualConsole();
-vc.on('jsdomError', e => { const m = e.message || ''; if (/Not implemented/.test(m)) return; errors.push('jsdomError: ' + m.split('\n')[0].slice(0, 150)); });
+// Canvas bestaat in jsdom niet (0 bij 0), dus drawImage-fouten zeggen niets over het spel.
+vc.on('jsdomError', e => { const m = e.message || ''; if (/Not implemented|drawImage|InvalidStateError|CanvasRenderingContext2D/.test(m)) return; errors.push('jsdomError: ' + m.split('\n')[0].slice(0, 150)); });
 vc.on('error', (...a) => errors.push('console.error: ' + String(a.join(' ')).slice(0, 150)));
 (async () => {
   const dom = await JSDOM.fromFile(file, { runScripts:'dangerously', resources:'usable', pretendToBeVisual:true, virtualConsole:vc,
