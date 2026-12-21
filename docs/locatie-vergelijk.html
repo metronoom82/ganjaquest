@@ -80,7 +80,7 @@ li{margin:5px 0}
 <tr><td>metal_club</td><td>Duit: grote deals, podium, jukebox</td><td><code>metal.webp</code> — met Bandje</td><td><span class="badge b-dekt">al gedekt</span></td></tr>
 <tr><td>kraakpand</td><td>De Vrije Lepel: Graai, soep, backstage-route, prikbord</td><td><code>soup.webp</code></td><td><span class="badge b-dekt">al gedekt</span></td></tr>
 <tr><td>straat_v2</td><td>Verkopen op straat, beroving, zwerver, snackluik</td><td><code>street.webp</code> — Straatpraat en snack €3, geen beroving</td><td><span class="badge b-dekt">al gedekt</span></td></tr>
-<tr><td>strand</td><td>De boulevard van Zandhoek, de verkoop-scène aan de kust</td><td><b>niets</b> — de kust bestaat alleen als festivalveld</td><td><span class="badge b-kand">kandidaat</span></td></tr>
+<tr><td>strand</td><td>De boulevard van Zandhoek, de verkoop-scène aan de kust</td><td>eigen scherm <code>strand</code> als aankomst aan de kust</td><td><span class="badge b-genomen">overgenomen</span></td></tr>
 <tr><td>train_station</td><td>Perron, kaartmachine, Stempel</td><td><code>station.webp</code></td><td><span class="badge b-dekt">al gedekt</span></td></tr>
 <tr><td>train_interior (+clean, grimy)</td><td>De rit, de conducteur, de keten van twee checks</td><td><code>train.webp</code>, <code>trainClean</code>, <code>trainGrimy</code></td><td><span class="badge b-dekt">al gedekt</span></td></tr>
 <tr><td>rave_indoor (+rave_night)</td><td>De intieme loods, Stekker, de gabbers, de onthulling over Graai</td><td><code>rave.webp</code></td><td><span class="badge b-dekt">al gedekt</span></td></tr>
@@ -155,10 +155,11 @@ li{margin:5px 0}
 <p>Dit is het enige beeld in de hele set dat een <b>verhaalpunt</b> toevoegt in plaats van een kamer. De bijbel noemt de weegschaal het hart van het spel: één pot, twee levens, en het ticket kost precies het geld dat je leven ook zou fixen.</p>
 <p><b>Gedaan.</b> Uitgesneden op 1376×768 en verliesvrij opgeslagen als <code>achtergronden-herstel/weegschaal.webp</code> (936 kB), en het keuzemoment van het spel — <i>De weegschaal · €1.000 · twee levens</i> — staat nu op dat ochtendtafereel in plaats van op de woonkamerfoto. Het zittende personage op de sofa wordt daar niet meer getekend. Zie het met <code>?scene=choice</code>.</p>
 
-<h3>2. De strandboulevard van Zandhoek <span class="badge b-kand">sterk</span></h3>
+<h3>2. De strandboulevard van Zandhoek <span class="badge b-genomen">overgenomen</span></h3>
 <img src="locatie-vergelijk/hun-strand.jpg" alt="Budmaster: strandboulevard" style="width:100%;border-radius:8px;border:1px solid #3b4a3a;margin:8px 0">
 <p class="kleintjes"><code>bg_strand.png</code>, 1575×656 — de boulevard bij nacht.</p>
-<p>In de lore is Zandhoek <b>de kust</b>, de plek waar de reis eindigt en waar gehandeld wordt. Bij ons bestaat Zandhoek alleen als festivalveld: je komt aan en je staat meteen tussen de tenten. Een boulevard geeft de aankomst een plek, en het is de enige plek uit de bijbel die bij ons <b>helemaal geen beeld</b> heeft.</p>
+<p>In de lore is Zandhoek <b>de kust</b>, de plek waar de reis eindigt en waar gehandeld wordt. Bij ons bestond Zandhoek alleen als festivalveld: je kwam aan en je stond meteen tussen de tenten.</p>
+<p><b>Gedaan.</b> Het beeld is 1575×656 met dode banden; er is een 16:9-uitsnede van gemaakt (1040×584 vanaf x=170, dus de maan, zee, het zitvolk op het zand, de pier en de tent — de verste bar rechts valt weg) en verliesvrij opgeslagen als <code>achtergronden-herstel/strand.webp</code> (880 kB). In het spel is het een eigen scherm geworden: <b>Zandhoek · de boulevard</b>, dat je nu ziet op het moment dat je uit de trein stapt — vóór het terrein. De nevel en de deeltjes van het decor doen er ook mee, want de kust telt als buitenlucht. Zie het met <code>?scene=strand</code>.</p>
 
 <h3>3. De skate-beelden <span class="badge b-kand">zwakker</span></h3>
 <div class="rij">
@@ -179,8 +180,8 @@ li{margin:5px 0}
 
 <h2>Wat het kost</h2>
 <p>Van de 21 plekken zijn er 19 al gedekt en is er 1 echt gat (strand) plus 1 verhaalbeeld dat wij missen (weegschaal). Over de volle set overnemen zou <b>33 MB</b> aan beelden toevoegen waarvan het grootste deel een oudere uitsnede is van wat we al hebben — en elke overgenomen plaat moet nog door de handen om hem 16:9 te maken en de ingebakken figuren kwijt te raken.</p>
-<div class="kaart let">
-  <p><b>Mijn advies:</b> alleen de weegschaal en de strandboulevard overnemen, als aparte commits, en de skate-beelden pas bekijken als de rest staat. De Budmaster-set is geen voorraad nieuwe locaties; het is dezelfde wereld in een eerdere tekening.</p>
+<div class="kaart goed">
+  <p><b>Gedaan:</b> de weegschaal én de strandboulevard staan in het spel, elk in een eigen commit. Wat overblijft is de zwakkere wens: de drie skate-beelden, zodat nacht, wedstrijd en freerun niet meer dezelfde tekening delen. De rest van de Budmaster-set is geen voorraad nieuwe locaties maar dezelfde wereld in een eerdere tekening.</p>
 </div>
 
 <p class="kleintjes">Gemaakt op 21 december 2026. Bronnen: <code>game_bible.md</code> uit de Budmaster-set, de 30 achtergrondbestanden, en Ganja Quest zelf via <code>tools/scherm-inhoud.js</code>. De beelden hierboven zijn thumbnails (1000 px, jpeg) van de originelen.</p>

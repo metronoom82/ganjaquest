@@ -97,7 +97,7 @@ const SAVE_KEY='budmaster-prime-save-v1';
 const SAVE_VERSION=1;
 const INITIAL_STATE=JSON.parse(JSON.stringify(game,(_,v)=>v instanceof Set?[...v]:v));
 const SET_FIELDS=['skills','visited','contacts','invited','favors','festivalFound','festivalHelped'];
-const SCREENS=['intro','beatdown','home','skate','deal','hub','spot','homeMoney','train','rave','choice','journey','festival','endingFestival','endingLife','end'];
+const SCREENS=['intro','beatdown','home','skate','deal','hub','spot','homeMoney','train','rave','choice','journey','strand','festival','endingFestival','endingLife','end'];
 let runStarted=false;
 let saveFailureShown=false;
 function saveStatus(message) {
@@ -256,6 +256,7 @@ const ART = {
 ART.cafe='achtergronden-herstel/cafe.webp';
 ART.sluisdamMap='sprites/sluisdam-map.webp';
 ART.weegschaal='achtergronden-herstel/weegschaal.webp';
+ART.strand='achtergronden-herstel/strand.webp';
 ART.camping='achtergronden-herstel/camping.webp';
 const artImages = {};
 let artTotal = 0, artLoaded = 0;
@@ -993,7 +994,7 @@ function arriveFestival() {
   if(j.helped){game.festivalSupplies.water=true;}
 
   game.log=`Zandhoek bereikt. Vertraging ${j.delay} min · boetes €${j.fines} · ${j.helped?'iemand geholpen':'je eigen reis gevolgd'}.`;
-  setScreen('festival');
+  setScreen('strand');
 }
 function renderJourney() {
   const j=game.journey;
@@ -1102,6 +1103,21 @@ function renderJourney() {
       break;
     default: arriveFestival();break;
   }
+}
+
+function renderStrand() {
+  const j=game.journey||{delay:0,fines:0,helped:false};
+  header("Zandhoek · de boulevard","De kust · het terrein verderop");
+  storyPanel("Aankomst aan zee",[
+    "De trein stopt en de zeelucht slaat je in het gezicht. Lantaarns, een houten pier, mensen die op het zand zitten met een deken en een pot.",
+    j.delay?'Je bent later dan de meesten. Het terrein licht verderop al op tussen de duinen.':"Het is nog vroeg genoeg om eerst even te blijven staan.",
+    j.helped?"Iemand die je onderweg hielp, zwaait vanaf de pier.":"Niemand hier kent je nog. Dat is precies waarom je kwam."
+  ],"strand");
+  button("Doorlopen naar het terrein",()=>setScreen('festival'),600,170,330,52,C.gold);
+  button("Blijf even naar de zee kijken",()=>{
+    game.log="Je blijft staan tot de muziek van het terrein harder wordt dan de branding.";
+    setScreen('festival');
+  },600,234,330,52,C.cyan);
 }
 
 function renderFestival() {
@@ -1267,6 +1283,7 @@ function render() {
     case "rave": renderRave(); break;
     case "choice": renderChoice(); break;
     case "journey": renderJourney(); break;
+    case "strand": renderStrand(); break;
     case "festival": renderFestival(); break;
     case "endingFestival": renderEndingFestival(); break;
     case "endingLife": renderEndingLife(); break;
@@ -1808,7 +1825,7 @@ function ambientBackdrop(rect,t){
 function paintAmbientEnvironment(rect,t,c,glow){
  const key=Object.keys(artImages).find(k=>artImages[k].src===art.src)||'intro';
  canvas.dataset.ambientProfile=key;
- const outdoor=['intro','beatdown','idle','deal','skate','skatepark','contestStreet','street','camping','station','festival','podium'].includes(key);
+ const outdoor=['intro','beatdown','idle','deal','skate','skatepark','contestStreet','street','camping','station','festival','podium','strand'].includes(key);
  c.save();c.beginPath();c.rect(rect.x,rect.y,rect.w,rect.h);c.clip();
  const X=x=>rect.x+x*rect.w,Y=y=>rect.y+y*rect.h;
  if(key==='sluisdamMap'){
@@ -2861,7 +2878,7 @@ window.eventWorldClick={ready:canEventTarget,targetFor:label=>{const g=eventGrou
 
 render();
 
-</script><script src="ticket-machine-content.js?v=3"></script><script src="ticket-machine-game.js?v=2"></script><script src="pc-closeup.js?v=2"></script><script src="flyer-perspectief.js?v=1"></script><script src="photo-closeup.js?v=8"></script><script src="flyer-layout.js?v=1"></script><script src="home-flyer.js?v=6"></script><script src="money-closeup.js?v=2"></script><script src="stationsbord-closeup.js?v=7"></script><script src="rugzak-closeup.js?v=7"></script><script src="home-computer.js?v=8"></script><script src="koren-optreden.js?v=8"></script><script src="game-audio.js?v=16"></script><script src="home-radio.js?v=1"></script><script src="home-retro-content.js?v=2"></script><script src="home-retro.js?v=2"></script><script src="home-dos.js?v=3"></script><script src="home-winamp.js?v=2"></script><script src="testmenu.js?v=8"></script><script src="ingame-shell.js?v=7"></script><script src="wereld-presentatie.js?v=2"></script><script src="adventure-panels.js?v=5"></script><script src="startscherm.js?v=12"></script><script src="home-ritueel.js?v=4"></script><script src="opening-ritueel.js?v=2"></script><script src="ritueel-locaties.js?v=19"></script><script src="cafe-ritueel.js?v=3"></script><script src="camping-ritueel.js?v=2"></script><script src="rave-ritueel.js?v=3"></script><script src="trein-ritueel.js?v=2"></script><script src="metal-ritueel.js?v=2"></script><script src="skate-ritueel.js?v=2"></script>
+</script><script src="ticket-machine-content.js?v=3"></script><script src="ticket-machine-game.js?v=2"></script><script src="pc-closeup.js?v=2"></script><script src="flyer-perspectief.js?v=1"></script><script src="photo-closeup.js?v=8"></script><script src="flyer-layout.js?v=1"></script><script src="home-flyer.js?v=6"></script><script src="money-closeup.js?v=2"></script><script src="stationsbord-closeup.js?v=7"></script><script src="rugzak-closeup.js?v=7"></script><script src="home-computer.js?v=8"></script><script src="koren-optreden.js?v=8"></script><script src="game-audio.js?v=16"></script><script src="home-radio.js?v=1"></script><script src="home-retro-content.js?v=2"></script><script src="home-retro.js?v=2"></script><script src="home-dos.js?v=3"></script><script src="home-winamp.js?v=2"></script><script src="testmenu.js?v=9"></script><script src="ingame-shell.js?v=7"></script><script src="wereld-presentatie.js?v=2"></script><script src="adventure-panels.js?v=5"></script><script src="startscherm.js?v=12"></script><script src="home-ritueel.js?v=4"></script><script src="opening-ritueel.js?v=2"></script><script src="ritueel-locaties.js?v=19"></script><script src="cafe-ritueel.js?v=3"></script><script src="camping-ritueel.js?v=2"></script><script src="rave-ritueel.js?v=3"></script><script src="trein-ritueel.js?v=2"></script><script src="metal-ritueel.js?v=2"></script><script src="skate-ritueel.js?v=2"></script>
 <script src="woonkamer-afwerking.js?v=1"></script>
 <script src="object-afwerking.js?v=2"></script>
 <script src="venster-afwerking.js?v=1"></script></body></html>
