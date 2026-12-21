@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Budmaster × Ganja Quest — scanrapport</title>
+<style>
+  :root {
+    --bg:#0a090e; --pane:#15141e; --pane2:#1c1b28; --rand:#3a3750;
+    --gold:#ffcf48; --amber:#ff9a2e; --green:#58e86b; --crimson:#ff4757;
+    --cyan:#5be0ff; --cream:#f4efd8; --grijs:#8d86a8;
+  }
+  * { box-sizing:border-box; }
+  body {
+    margin:0; background:radial-gradient(circle at 50% 0%, #171422 0%, #07060b 70%);
+    color:var(--cream); font-family:"Segoe UI",system-ui,-apple-system,sans-serif;
+    line-height:1.6; padding:32px 20px 80px;
+  }
+  main { max-width:1040px; margin:0 auto; }
+  h1 { font-size:30px; margin:0 0 6px; letter-spacing:.3px; }
+  h1 span { color:var(--gold); }
+  h2 { font-size:20px; margin:44px 0 6px; padding-bottom:6px; border-bottom:1px solid var(--rand); }
+  h3 { font-size:15px; margin:24px 0 8px; color:var(--gold); text-transform:uppercase; letter-spacing:1px; }
+  p { margin:8px 0; }
+  .muted { color:var(--grijs); font-size:14px; }
+  .kop { display:flex; gap:18px; flex-wrap:wrap; align-items:baseline; }
+  .badge { font-size:12px; padding:2px 9px; border-radius:20px; border:1px solid var(--rand); color:var(--grijs); }
+  .badge.goed { color:var(--green); border-color:var(--green); }
+  .badge.let { color:var(--amber); border-color:var(--amber); }
+  .rooster { display:grid; gap:14px; margin:18px 0; }
+  .r2 { grid-template-columns:1fr 1fr; }
+  .r3 { grid-template-columns:repeat(3,1fr); }
+  @media (max-width:780px) { .r2,.r3 { grid-template-columns:1fr; } }
+  .kaart { background:var(--pane); border:1px solid var(--rand); border-radius:12px; padding:16px 18px; }
+  .kaart h4 { margin:0 0 4px; font-size:13px; letter-spacing:1px; text-transform:uppercase; color:var(--grijs); }
+  .groot { font-size:26px; font-weight:700; color:var(--gold); }
+  .chart { margin:0; display:flex; gap:12px; align-items:center; flex-wrap:wrap; }
+  .chart svg { width:200px; height:200px; flex:0 0 auto; }
+  .ctr-big { fill:var(--cream); font-size:19px; font-weight:700; }
+  .ctr-sub { fill:var(--grijs); font-size:9px; letter-spacing:1px; text-transform:uppercase; }
+  .legenda { display:flex; flex-direction:column; gap:4px; font-size:13px; min-width:180px; }
+  .leg { display:flex; align-items:center; gap:7px; }
+  .dot { width:9px; height:9px; border-radius:50%; flex:0 0 auto; }
+  .leg .lbl { flex:1; }
+  .leg .val { color:var(--grijs); font-variant-numeric:tabular-nums; }
+  .staven { width:100%; height:auto; }
+  .st-lbl { fill:var(--cream); font-size:11px; }
+  .st-val { fill:var(--grijs); font-size:10px; font-variant-numeric:tabular-nums; }
+  table { width:100%; border-collapse:collapse; font-size:13.5px; margin:10px 0; }
+  th { text-align:left; font-size:11px; letter-spacing:1px; text-transform:uppercase; color:var(--grijs);
+        border-bottom:1px solid var(--rand); padding:7px 8px; font-weight:600; }
+  td { padding:7px 8px; border-bottom:1px solid #24222f; vertical-align:top; }
+  tr:hover td { background:#1a1926; }
+  code { background:#242233; padding:1px 5px; border-radius:4px; font-size:12.5px; color:#d9d3bd; }
+  ul { margin:8px 0 8px 20px; padding:0; }
+  li { margin:4px 0; }
+  .balk { height:10px; border-radius:6px; background:#242233; overflow:hidden; display:flex; margin:8px 0; }
+  .balk span { display:block; height:100%; }
+  footer { margin-top:60px; padding-top:16px; border-top:1px solid var(--rand); color:var(--grijs); font-size:12.5px; }
+</style>
+</head>
+<body>
+<main>
+
+<h1>Budmaster <span>×</span> Ganja Quest</h1>
+<div class="kop">
+  <span class="badge">scan van 21 december 2026</span>
+  <span class="badge goed">107 MB doorgelicht</span>
+  <span class="badge let">83 MB laten liggen</span>
+  <span class="badge">330 bestanden Budmaster · 180 Ganja Quest</span>
+</div>
+<p class="muted">Zelfstandige pagina: alle grafieken zijn inline SVG, geen internet of bibliotheek nodig.
+Gemaakt door <code>tools/bouw-rapport.py</code> uit de bestanden zelf — elke maat hieronder is gemeten, niet geschat.</p>
+
+<h2>1. De twee kanten in één oogopslag</h2>
+<div class="rooster r2">
+  <div class="kaart">
+    <figure class="chart">
+      <svg viewBox="0 0 220 220" role="img" aria-label="107 MB">
+        <path d="M110.0,10.0 A100,100 0 1 1 13.9,137.6 L50.4,127.1 A62,62 0 1 0 110.0,48.0 Z" fill="#ffcf48" stroke="#0a090e" stroke-width="1.5"/><path d="M13.9,137.6 A100,100 0 0 1 25.7,56.3 L57.7,76.7 A62,62 0 0 0 50.4,127.1 Z" fill="#58e86b" stroke="#0a090e" stroke-width="1.5"/><path d="M25.7,56.3 A100,100 0 0 1 74.0,16.7 L87.7,52.2 A62,62 0 0 0 57.7,76.7 Z" fill="#5be0ff" stroke="#0a090e" stroke-width="1.5"/><path d="M74.0,16.7 A100,100 0 0 1 104.1,10.2 L106.4,48.1 A62,62 0 0 0 87.7,52.2 Z" fill="#ff9a2e" stroke="#0a090e" stroke-width="1.5"/><path d="M104.1,10.2 A100,100 0 0 1 110.0,10.0 L110.0,48.0 A62,62 0 0 0 106.4,48.1 Z" fill="#ff4757" stroke="#0a090e" stroke-width="1.5"/>
+        <text x="110" y="106" text-anchor="middle" class="ctr-big">107 MB</text>
+        <text x="110" y="126" text-anchor="middle" class="ctr-sub">Budmaster</text>
+      </svg>
+      <div class="legenda"><div class="leg"><span class="dot" style="background:#ffcf48"></span><span class="lbl">achtergronden</span><span class="val">70.6%</span></div><div class="leg"><span class="dot" style="background:#58e86b"></span><span class="lbl">bronmateriaal</span><span class="val">13.5%</span></div><div class="leg"><span class="dot" style="background:#5be0ff"></span><span class="lbl">sprites</span><span class="val">10.1%</span></div><div class="leg"><span class="dot" style="background:#ff9a2e"></span><span class="lbl">QA en dev-dumps</span><span class="val">4.9%</span></div><div class="leg"><span class="dot" style="background:#ff4757"></span><span class="lbl">code en documentatie</span><span class="val">0.9%</span></div></div>
+    </figure></div>
+  <div class="kaart">
+    <figure class="chart">
+      <svg viewBox="0 0 220 220" role="img" aria-label="87 MB">
+        <path d="M110.0,10.0 A100,100 0 1 1 33.4,45.7 L62.5,70.1 A62,62 0 1 0 110.0,48.0 Z" fill="#ffcf48" stroke="#0a090e" stroke-width="1.5"/><path d="M33.4,45.7 A100,100 0 0 1 102.3,10.3 L105.2,48.2 A62,62 0 0 0 62.5,70.1 Z" fill="#58e86b" stroke="#0a090e" stroke-width="1.5"/><path d="M102.3,10.3 A100,100 0 0 1 109.5,10.0 L109.7,48.0 A62,62 0 0 0 105.2,48.2 Z" fill="#5be0ff" stroke="#0a090e" stroke-width="1.5"/><path d="M109.5,10.0 A100,100 0 0 1 110.0,10.0 L110.0,48.0 A62,62 0 0 0 109.7,48.0 Z" fill="#ff9a2e" stroke="#0a090e" stroke-width="1.5"/>
+        <text x="110" y="106" text-anchor="middle" class="ctr-big">87 MB</text>
+        <text x="110" y="126" text-anchor="middle" class="ctr-sub">Ganja Quest</text>
+      </svg>
+      <div class="legenda"><div class="leg"><span class="dot" style="background:#ffcf48"></span><span class="lbl">beelden</span><span class="val">86.1%</span></div><div class="leg"><span class="dot" style="background:#58e86b"></span><span class="lbl">audio</span><span class="val">12.7%</span></div><div class="leg"><span class="dot" style="background:#5be0ff"></span><span class="lbl">code</span><span class="val">1.1%</span></div><div class="leg"><span class="dot" style="background:#ff9a2e"></span><span class="lbl">overig</span><span class="val">0.1%</span></div></div>
+    </figure></div>
+</div>
+<div class="rooster r3">
+  <div class="kaart"><h4>Budmaster</h4><div class="groot">107 MB</div>
+    <p class="muted">330 bestanden · 21 scènes · speelbestand <code>index.html</code> 307 kB</p></div>
+  <div class="kaart"><h4>Ganja Quest</h4><div class="groot">87 MB</div>
+    <p class="muted">180 bestanden · 16 schermen · 44 JS-modules · 4 talen</p></div>
+  <div class="kaart"><h4>Overlap</h4><div class="groot">1</div>
+    <p class="muted">beelden byte-identiek · 1 met dezelfde naam maar andere inhoud</p></div>
+</div>
+
+<h3>Samenstelling per deel</h3>
+<svg viewBox="0 0 560 186" class="staven" role="img"><text x="0" y="15" class="st-lbl">deel4_bgb</text><rect x="196" y="4" width="350.0" height="16" rx="3" fill="#ffcf48"/><text x="554.0" y="17" class="st-val">27.7 MB</text><text x="0" y="45" class="st-lbl">deel5_bgc</text><rect x="196" y="34" width="349.9" height="16" rx="3" fill="#ffcf48"/><text x="553.9" y="47" class="st-val">27.7 MB</text><text x="0" y="75" class="st-lbl">deel3_bga</text><rect x="196" y="64" width="349.8" height="16" rx="3" fill="#ffcf48"/><text x="553.8" y="77" class="st-val">27.7 MB</text><text x="0" y="105" class="st-lbl">deel6_uploads</text><rect x="196" y="94" width="183.0" height="16" rx="3" fill="#ffcf48"/><text x="387.0" y="107" class="st-val">14.5 MB</text><text x="0" y="135" class="st-lbl">deel2_sprites</text><rect x="196" y="124" width="112.9" height="16" rx="3" fill="#ffcf48"/><text x="316.9" y="137" class="st-val">8.9 MB</text><text x="0" y="165" class="st-lbl">deel1_gamecode</text><rect x="196" y="154" width="12.7" height="16" rx="3" fill="#ffcf48"/><text x="216.7" y="167" class="st-val">1.0 MB</text></svg>
+
+<h3>Wat heeft elke kant, in aantallen</h3>
+<svg viewBox="0 0 560 220" class="staven" role="img"><line x1="40" y1="174" x2="548" y2="174" stroke="#3a3750"/><rect x="57.8" y="14.0" width="39.3" height="160.0" rx="2" fill="#ffcf48"/><text x="77.4" y="9.0" text-anchor="middle" class="st-val">311</text><rect x="103.5" y="118.4" width="39.3" height="55.6" rx="2" fill="#58e86b"/><text x="123.2" y="113.4" text-anchor="middle" class="st-val">108</text><text x="103.5" y="194" text-anchor="middle" class="st-lbl">beelden</text><rect x="184.8" y="172.5" width="39.3" height="1.5" rx="2" fill="#ffcf48"/><text x="204.4" y="167.5" text-anchor="middle" class="st-val">3</text><rect x="230.5" y="148.8" width="39.3" height="25.2" rx="2" fill="#58e86b"/><text x="250.2" y="143.8" text-anchor="middle" class="st-val">49</text><text x="230.5" y="194" text-anchor="middle" class="st-lbl">code (js+html)</text><rect x="311.8" y="169.9" width="39.3" height="4.1" rx="2" fill="#ffcf48"/><text x="331.4" y="164.9" text-anchor="middle" class="st-val">8</text><rect x="357.5" y="170.4" width="39.3" height="3.6" rx="2" fill="#58e86b"/><text x="377.2" y="165.4" text-anchor="middle" class="st-val">7</text><text x="357.5" y="194" text-anchor="middle" class="st-lbl">documenten</text><rect x="438.8" y="174.0" width="39.3" height="0.0" rx="2" fill="#ffcf48"/><text x="458.4" y="169.0" text-anchor="middle" class="st-val">0</text><rect x="484.5" y="166.3" width="39.3" height="7.7" rx="2" fill="#58e86b"/><text x="504.2" y="161.3" text-anchor="middle" class="st-val">15</text><text x="484.5" y="194" text-anchor="middle" class="st-lbl">audio</text><rect x="40" y="206" width="10" height="10" fill="#ffcf48"/><text x="55" y="215" class="st-lbl">Budmaster</text><rect x="180" y="206" width="10" height="10" fill="#58e86b"/><text x="195" y="215" class="st-lbl">Ganja Quest</text></svg>
+<p class="muted">Beelden: Budmaster heeft er meer, maar dat zijn dezelfde personages in losse cellen.
+Audio heeft Budmaster niet — wij hebben 15 cues als MP3.</p>
+
+<h2>2. Het oordeel: wat nemen we over</h2>
+<div class="balk">
+  <span style="width:0.061%;background:var(--green)"></span>
+  <span style="width:22.65%;background:var(--amber)"></span>
+  <span style="width:77.29%;background:var(--crimson)"></span>
+</div>
+<p class="muted">groen = overgenomen kennis (67 kB) · oranje = kandidaten (24.3 MB) ·
+rood = laten liggen (83.0 MB)</p>
+<svg viewBox="0 0 560 96" class="staven" role="img"><text x="0" y="15" class="st-lbl">laten liggen</text><rect x="196" y="4" width="350.0" height="16" rx="3" fill="#ff4757"/><text x="554.0" y="17" class="st-val">83.0 MB</text><text x="0" y="45" class="st-lbl">kandidaten (locaties, figuren, v5)</text><rect x="196" y="34" width="102.5" height="16" rx="3" fill="#ff9a2e"/><text x="306.5" y="47" class="st-val">24.3 MB</text><text x="0" y="75" class="st-lbl">kennis (al overgenomen)</text><rect x="196" y="64" width="2.0" height="16" rx="3" fill="#58e86b"/><text x="206.0" y="77" class="st-val">0.1 MB</text></svg>
+
+<h3>Wat er per soort in zit</h3>
+<table class=""><thead><tr><th>type</th><th>Budmaster #</th><th>Budmaster</th><th>Ganja Quest #</th><th>Ganja Quest</th></tr></thead><tbody><tr><td>.png</td><td>306</td><td>104.3 MB</td><td>59</td><td>44.0 MB</td></tr><tr><td>.zip</td><td>5</td><td>532 kB</td><td>0</td><td>0 B</td></tr><tr><td>.md</td><td>5</td><td>107 kB</td><td>1</td><td>7 kB</td></tr><tr><td>.jpg</td><td>5</td><td>472 kB</td><td>0</td><td>0 B</td></tr><tr><td>.txt</td><td>3</td><td>9 kB</td><td>0</td><td>0 B</td></tr><tr><td>.py</td><td>3</td><td>10 kB</td><td>0</td><td>0 B</td></tr><tr><td>.html</td><td>2</td><td>2.0 MB</td><td>5</td><td>264 kB</td></tr><tr><td>.js</td><td>1</td><td>61 kB</td><td>44</td><td>713 kB</td></tr></tbody></table>
+
+<h3>De decorbeelden op maat</h3>
+<svg viewBox="0 0 560 246" class="staven" role="img"><text x="0" y="15" class="st-lbl">1575×656</text><rect x="196" y="4" width="350.0" height="16" rx="3" fill="#ffcf48"/><text x="554.0" y="17" class="st-val">19.0 beelden</text><text x="0" y="45" class="st-lbl">1195×896</text><rect x="196" y="34" width="165.8" height="16" rx="3" fill="#ffcf48"/><text x="369.8" y="47" class="st-val">9.0 beelden</text><text x="0" y="75" class="st-lbl">1920×1080</text><rect x="196" y="64" width="147.4" height="16" rx="3" fill="#ffcf48"/><text x="351.4" y="77" class="st-val">8.0 beelden</text><text x="0" y="105" class="st-lbl">960×540</text><rect x="196" y="94" width="73.7" height="16" rx="3" fill="#ffcf48"/><text x="277.7" y="107" class="st-val">4.0 beelden</text><text x="0" y="135" class="st-lbl">640×266</text><rect x="196" y="124" width="55.3" height="16" rx="3" fill="#ffcf48"/><text x="259.3" y="137" class="st-val">3.0 beelden</text><text x="0" y="165" class="st-lbl">1824×1376</text><rect x="196" y="154" width="18.4" height="16" rx="3" fill="#ffcf48"/><text x="222.4" y="167" class="st-val">1.0 beelden</text><text x="0" y="195" class="st-lbl">1376×768</text><rect x="196" y="184" width="18.4" height="16" rx="3" fill="#ffcf48"/><text x="222.4" y="197" class="st-val">1.0 beelden</text><text x="0" y="225" class="st-lbl">640×357</text><rect x="196" y="214" width="18.4" height="16" rx="3" fill="#ffcf48"/><text x="222.4" y="227" class="st-val">1.0 beelden</text></svg>
+<p class="muted">Daarnaast 230 sprite-cellen: hoogte 65–280 px,
+breedte 76–247 px. Onze twee bladen zijn 1536×1024 met frames van 256 px.</p>
+
+<h3>Schermen naast elkaar</h3>
+<table class=""><thead><tr><th>Budmaster-scènes</th><th>Ganja Quest-schermen</th></tr></thead><tbody><tr><td>Beatdown, Blackout, Contest, EndCard, Festival, Fight, Gallery, Jeugdhonk, KoffieShop, Kraakpand, MetalClub, Morning, Rave, Rollen, SkateRun, Skatepark, Splash, Straat, Train, Verkoop, Weegschaal</td><td>intro, beatdown, home, skate, deal, hub, spot, homeMoney, train, rave, choice, journey, festival, endingFestival, endingLife, end</td></tr></tbody></table>
+
+<h2>3. Wat we kunnen overnemen</h2>
+<p>Elke regel is met de hand beoordeeld. De maat komt uit het bestand, het oordeel uit
+<code>docs/BUDMASTER-VERGELIJKING.md</code>.</p>
+<table class=""><thead><tr><th>element</th><th>maat</th><th>soort</th><th>oordeel</th></tr></thead><tbody><tr><td><code>game_bible.md</code></td><td>47 kB</td><td>kennis</td><td>ja — staat in <code>docs/budmaster/</code></td></tr><tr><td><code>SKILL.md</code></td><td>13 kB</td><td>kennis</td><td>ja — staat in <code>docs/budmaster/</code></td></tr><tr><td><code>skate_mechanic_spec.md</code></td><td>8 kB</td><td>kennis</td><td>ja — staat in <code>docs/budmaster/</code></td></tr><tr><td><code>bg_contest_street.png</code></td><td>2.3 MB · 1575×656</td><td>locatie</td><td>kandidaat — alleen als het verhaal die plek nodig heeft</td></tr><tr><td><code>bg_morning_room.png</code></td><td>2.0 MB · 1575×656</td><td>locatie</td><td>kandidaat — alleen als het verhaal die plek nodig heeft</td></tr><tr><td><code>bg_freerun_park.png</code></td><td>1.9 MB · 1575×656</td><td>locatie</td><td>kandidaat — alleen als het verhaal die plek nodig heeft</td></tr><tr><td><code>bg_fight_alley.png</code></td><td>1.9 MB · 1376×768</td><td>locatie</td><td>kandidaat — alleen als het verhaal die plek nodig heeft</td></tr><tr><td><code>bg_vcr_room.png</code></td><td>1.9 MB · 1195×896</td><td>locatie</td><td>kandidaat — alleen als het verhaal die plek nodig heeft</td></tr><tr><td><code>bg_contest_park.png</code></td><td>1.8 MB · 1575×656</td><td>locatie</td><td>kandidaat — alleen als het verhaal die plek nodig heeft</td></tr><tr><td><code>bg_home_street_night.png</code></td><td>1.8 MB · 1575×656</td><td>locatie</td><td>kandidaat — alleen als het verhaal die plek nodig heeft</td></tr><tr><td><code>bg_strand.png</code></td><td>1.7 MB · 1575×656</td><td>locatie</td><td>kandidaat — alleen als het verhaal die plek nodig heeft</td></tr><tr><td><code>bg_skatepark_night.png</code></td><td>1.7 MB · 1575×656</td><td>locatie</td><td>kandidaat — alleen als het verhaal die plek nodig heeft</td></tr><tr><td><code>bg_draaitafel.png</code></td><td>1.6 MB · 1575×656</td><td>locatie</td><td>kandidaat — alleen als het verhaal die plek nodig heeft</td></tr><tr><td><code>snackhatch.png</code></td><td>74 kB</td><td>figuur</td><td>kandidaat — eerst naast ons social-blad leggen</td></tr><tr><td><code>npc_dakloos.png</code></td><td>65 kB</td><td>figuur</td><td>kandidaat — eerst naast ons social-blad leggen</td></tr><tr><td><code>p_grind.png</code></td><td>65 kB</td><td>figuur</td><td>kandidaat — eerst naast ons social-blad leggen</td></tr><tr><td><code>p_crouch.png</code></td><td>62 kB</td><td>figuur</td><td>kandidaat — eerst naast ons social-blad leggen</td></tr><tr><td><code>p_run.png</code></td><td>61 kB</td><td>figuur</td><td>kandidaat — eerst naast ons social-blad leggen</td></tr><tr><td><code>p_punch.png</code></td><td>59 kB</td><td>figuur</td><td>kandidaat — eerst naast ons social-blad leggen</td></tr><tr><td><code>p_kick.png</code></td><td>59 kB</td><td>figuur</td><td>kandidaat — eerst naast ons social-blad leggen</td></tr><tr><td><code>schort.png</code></td><td>55 kB</td><td>figuur</td><td>kandidaat — eerst naast ons social-blad leggen</td></tr><tr><td><code>npc_schort.png</code></td><td>55 kB</td><td>figuur</td><td>kandidaat — eerst naast ons social-blad leggen</td></tr><tr><td><code>npc_groen.png</code></td><td>54 kB</td><td>figuur</td><td>kandidaat — eerst naast ons social-blad leggen</td></tr><tr><td><code>npc_kok.png</code></td><td>54 kB</td><td>figuur</td><td>kandidaat — eerst naast ons social-blad leggen</td></tr><tr><td><code>zwerver.png</code></td><td>53 kB</td><td>figuur</td><td>kandidaat — eerst naast ons social-blad leggen</td></tr><tr><td><code>p_walk2.png</code></td><td>52 kB</td><td>figuur</td><td>kandidaat — eerst naast ons social-blad leggen</td></tr><tr><td><code>p_walk1.png</code></td><td>50 kB</td><td>figuur</td><td>kandidaat — eerst naast ons social-blad leggen</td></tr><tr><td><code>gab_rood.png</code></td><td>50 kB</td><td>figuur</td><td>kandidaat — eerst naast ons social-blad leggen</td></tr><tr><td><code>p_sit.png</code></td><td>49 kB</td><td>figuur</td><td>kandidaat — eerst naast ons social-blad leggen</td></tr><tr><td><code>conducteur.png</code></td><td>48 kB</td><td>figuur</td><td>kandidaat — eerst naast ons social-blad leggen</td></tr><tr><td><code>npc_conducteur.png</code></td><td>48 kB</td><td>figuur</td><td>kandidaat — eerst naast ons social-blad leggen</td></tr><tr><td><code>gab_blauw.png</code></td><td>46 kB</td><td>figuur</td><td>kandidaat — eerst naast ons social-blad leggen</td></tr><tr><td><code>p_jump.png</code></td><td>46 kB</td><td>figuur</td><td>kandidaat — eerst naast ons social-blad leggen</td></tr><tr><td><code>npc_camera.png</code></td><td>46 kB</td><td>figuur</td><td>kandidaat — eerst naast ons social-blad leggen</td></tr><tr><td><code>p_hit.png</code></td><td>45 kB</td><td>figuur</td><td>kandidaat — eerst naast ons social-blad leggen</td></tr><tr><td><code>npc_blond.png</code></td><td>44 kB</td><td>figuur</td><td>kandidaat — eerst naast ons social-blad leggen</td></tr><tr><td><code>npc_beannie.png</code></td><td>44 kB</td><td>figuur</td><td>kandidaat — eerst naast ons social-blad leggen</td></tr><tr><td><code>bg_festival_night_v5.png</code></td><td>3.7 MB</td><td>twijfel</td><td>hoger resolutie dan onze festival, maar 3,8 MB</td></tr></tbody></table>
+
+<h3>De elf QA-platen (het enige dat de losse Drive-kopie toevoegde)</h3>
+<p class='muted'>Niet aanwezig in deze scan.</p>
+<p class="muted">Geen beelden om over te nemen, maar een specificatie: welke lamp flikkert,
+waar stoom opstijgt, en dat het effect níét over acteurs of tekst mag vallen.
+<code>achtergrond-sfeer.js</code> in de Drive-map <code>Spel</code> implementeert precies dat in 5,5 kB.</p>
+
+<h2>4. Verschillen die het besluit dragen</h2>
+<table class=""><thead><tr><th>onderwerp</th><th>Budmaster</th><th>Ganja Quest</th><th>gevolg</th></tr></thead><tbody><tr><td>codevorm</td><td>één <code>index.html</code> van 307 kB</td><td>44 JS-modules + 5 HTML</td><td>niet overnemen; onze vorm is verder</td></tr><tr><td>talen</td><td>Engels in de code</td><td>AR, DATA, GAME-LANGUAGE, JA (4 talen, RTL)</td><td>onze i18n-laag wint altijd</td></tr><tr><td>schermen</td><td>21 scènes</td><td>16 schermen</td><td>grotendeels dezelfde wereld, andere uitwerking</td></tr><tr><td>speleranimatie</td><td>104 losse cellen</td><td>2 bladen met 24 frames (WebP)</td><td>zelfde bron, wij compacter</td></tr><tr><td>audio</td><td>geen bestanden</td><td>15 cues, 11.0 MB</td><td>niets over te nemen</td></tr><tr><td>achtergronden</td><td>50 decorbeelden, vooral 1575×656 en 1195×896</td><td>48 WebP, 1376×768</td><td>alleen de plekken die wij missen</td></tr><tr><td>testen</td><td>headless harnas (62 kB)</td><td>geen automatische test</td><td>harnas is de nuttigste overname</td></tr><tr><td>documentatie</td><td>game_bible, SKILL, skate-spec</td><td>docs/ met eigen rapporten</td><td>al overgenomen in <code>docs/budmaster/</code></td></tr></tbody></table>
+
+<h2>5. Wat er nog naast ligt</h2>
+<table class=""><thead><tr><th>Budmaster</th><th>ligt al in Ganja Quest als</th></tr></thead><tbody><tr><td>ntS3QBED7SkrXp915J4RrykMWjPW4Azr_FXDdZyYBeY.png</td><td><code>player-sofa-sheet.png</code></td></tr></tbody></table>
+<p class="muted">Zelfde naam, andere inhoud: index.html.
+Nooit op naam overschrijven — eerst naast elkaar leggen.</p>
+
+<footer>
+  Bron: <code>/tmp/budmaster</code> (uitgepakt buiten de repo) en <code>ganjaquest/Spel</code> ·
+  gemaakt met <code>tools/scan-budmaster.py</code> en <code>tools/bouw-rapport.py</code> ·
+  volledige onderbouwing in <code>docs/BUDMASTER-VERGELIJKING.md</code>.
+</footer>
+</main>
+</body>
+</html>

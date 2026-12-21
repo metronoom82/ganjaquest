@@ -1,0 +1,266 @@
+{
+ "budmaster": {
+  "bestanden": 330,
+  "bytes": 112652022,
+  "per_type": {
+   ".zip": 5,
+   ".txt": 3,
+   ".md": 5,
+   ".html": 2,
+   ".py": 3,
+   ".js": 1,
+   ".png": 306,
+   ".jpg": 5
+  }
+ },
+ "ganjaquest": {
+  "bestanden": 180,
+  "bytes": 90953673,
+  "per_type": {
+   ".md": 1,
+   ".html": 5,
+   ".png": 59,
+   ".json": 6,
+   ".webp": 48,
+   ".js": 44,
+   ".ttf": 1,
+   ".mp3": 15,
+   ".gif": 1
+  }
+ },
+ "per_deel": [
+  [
+   "deel1_gamecode",
+   18,
+   1050458
+  ],
+  [
+   "deel2_sprites",
+   231,
+   9361021
+  ],
+  [
+   "deel3_bga",
+   22,
+   29015324
+  ],
+  [
+   "deel4_bgb",
+   24,
+   29028443
+  ],
+  [
+   "deel5_bgc",
+   22,
+   29019455
+  ],
+  [
+   "deel6_uploads",
+   13,
+   15177321
+  ]
+ ],
+ "categorieen": {
+  "code en documentatie": 1050458,
+  "sprites": 11387074,
+  "achtergronden": 79483710,
+  "QA en dev-dumps": 5553459,
+  "bronmateriaal": 15177321
+ },
+ "resoluties_budmaster": {
+  "960×540": 4,
+  "1195×896": 9,
+  "1575×656": 19,
+  "1824×1376": 1,
+  "1376×768": 1,
+  "640×357": 1,
+  "640×266": 3,
+  "1920×1080": 8,
+  "1584×672": 1,
+  "1264×846": 1,
+  "640×479": 1,
+  "1408×768": 1
+ },
+ "resoluties_ganjaquest": {
+  "2720×1504": 1,
+  "1376×768": 34,
+  "1356×607": 1,
+  "896×1200": 2,
+  "199×500": 1,
+  "170×90": 2,
+  "145×77": 1,
+  "650×382": 1,
+  "32×96": 1,
+  "170×180": 2,
+  "1264×843": 2,
+  "512×512": 10,
+  "1164×400": 1,
+  "291×200": 1,
+  "560×93": 1,
+  "185×97": 1,
+  "308×320": 1,
+  "318×634": 1,
+  "347×668": 1,
+  "180×117": 1,
+  "2800×320": 1,
+  "240×66": 1,
+  "560×160": 1,
+  "335×55": 2,
+  "128×96": 2,
+  "1195×896": 2,
+  "1264×848": 3,
+  "1024×512": 1,
+  "565×639": 1,
+  "360×181": 1,
+  "107×220": 1,
+  "147×230": 3,
+  "322×150": 1,
+  "132×220": 1,
+  "132×240": 1,
+  "843×1264": 2,
+  "70×80": 4,
+  "1408×768": 1,
+  "205×78": 1,
+  "2048×768": 2,
+  "1456×720": 1,
+  "737×962": 1,
+  "697×960": 1,
+  "1536×1024": 2,
+  "1024×2304": 2,
+  "1200×896": 1,
+  "720×400": 1,
+  "48×44": 1
+ },
+ "dubbel": [
+  [
+   "ntS3QBED7SkrXp915J4RrykMWjPW4Azr_FXDdZyYBeY.png",
+   "player-sofa-sheet.png"
+  ]
+ ],
+ "zelfde_naam_andere_inhoud": [
+  "index.html"
+ ],
+ "schermen_ganjaquest": [
+  "intro",
+  "beatdown",
+  "home",
+  "skate",
+  "deal",
+  "hub",
+  "spot",
+  "homeMoney",
+  "train",
+  "rave",
+  "choice",
+  "journey",
+  "festival",
+  "endingFestival",
+  "endingLife",
+  "end"
+ ],
+ "scenes_budmaster": [
+  "BeatdownScene",
+  "BlackoutScene",
+  "ContestScene",
+  "EndCardScene",
+  "FestivalScene",
+  "FightScene",
+  "GalleryScene",
+  "JeugdhonkScene",
+  "KoffieShopScene",
+  "KraakpandScene",
+  "MetalClubScene",
+  "MorningScene",
+  "RaveScene",
+  "RollenScene",
+  "SkateRunScene",
+  "SkateparkScene",
+  "SplashScene",
+  "StraatScene",
+  "TrainScene",
+  "VerkoopScene",
+  "WeegschaalScene"
+ ],
+ "locaties_kandidaat": [
+  [
+   "bg_strand",
+   1834154,
+   [
+    1575,
+    656
+   ]
+  ],
+  [
+   "bg_freerun_park",
+   2000442,
+   [
+    1575,
+    656
+   ]
+  ],
+  [
+   "bg_contest_park",
+   1904098,
+   [
+    1575,
+    656
+   ]
+  ],
+  [
+   "bg_contest_street",
+   2418189,
+   [
+    1575,
+    656
+   ]
+  ],
+  [
+   "bg_skatepark_night",
+   1774190,
+   [
+    1575,
+    656
+   ]
+  ],
+  [
+   "bg_vcr_room",
+   1950529,
+   [
+    1195,
+    896
+   ]
+  ],
+  [
+   "bg_morning_room",
+   2064016,
+   [
+    1575,
+    656
+   ]
+  ],
+  [
+   "bg_fight_alley",
+   1977142,
+   [
+    1376,
+    768
+   ]
+  ],
+  [
+   "bg_draaitafel",
+   1709339,
+   [
+    1575,
+    656
+   ]
+  ],
+  [
+   "bg_home_street_night",
+   1889613,
+   [
+    1575,
+    656
+   ]
+  ]
+ ]
+}
