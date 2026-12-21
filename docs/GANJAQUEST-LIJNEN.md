@@ -54,20 +54,22 @@ dingen — de dialoog opent, `main` is inert zolang hij open is, `i` opent de ru
 en na sluiten staat `inert` terug op de waarde van vóór het openen. Alle vier slagen,
 zonder jsdom-fouten. `node test/load-test.js` geeft 0 runtime-fouten over 37 scripts.
 
-## Wat er nog naast ligt, en waarom ik het niet heb aangeraakt
+## De presentatiemodules: overgenomen
 
 Drie modules in Drive zijn **presentatie-only CSS** (samen ~10,7 kB, geen spellogica, geen
-save-schrijfacties):
+save-schrijfacties). Ze stonden alleen op de gehoste lijn en zitten nu in de repo, elk in een
+eigen commit, met dezelfde versienummers als daar:
 
 | module | wat het doet |
 |---|---|
-| `venster-afwerking.js` | het fotolijstje als houten portretlijst, 3:4, licht gedraaid |
-| `object-afwerking.js` | wereld-hotspots onzichtbaar maken tenzij ze een naam hebben |
-| `woonkamer-afwerking.js` | de briefingkaart in de woonkamer stileren zolang de kamerfoto zichtbaar is |
+| `woonkamer-afwerking.js?v=1` | de briefingkaart stileren zolang de kamerfoto zichtbaar is; fotohotspots zonder klikbox; de computer-close-up buiten de jeugdkamer op volle breedte |
+| `object-afwerking.js?v=2` | wereld-hotspots onzichtbaar tenzij ze een naam hebben; hover licht het plaatje op in plaats van de klikbox (via `clip-path` alleen het beeldscherm en het deurblad); kleinere kamerobjecten op `z-index:4` |
+| `venster-afwerking.js?v=1` | het fotolijstje als houten portretlijst op 3:4; de flyer-close-up als één affiche met de tekst ernaast; terug-knop linksboven |
 
-Dat is goedgekeurd werk (de commentaren zeggen "Approved living-room polish") dat alleen op de
-gehoste lijn bestaat. Het verandert zichtbaar hoe het spel eruitziet, dus dat is een keuze met
-ogen, niet een patch die ik er even in schuif.
+Ze staan in de HTML op precies de plek waar ze op de hosted lijn staan: na `skate-ritueel.js`,
+in dezelfde volgorde. Het aantal scripts is daarmee gelijk aan dat van Drive (40).
+`node test/load-test.js` geeft 0 runtime-fouten en 0 `console.error`;
+`node test/a11y-probe.js` slaagt nog steeds op alle vier de punten.
 
 ## Hoe dit niet weer gebeurt
 
