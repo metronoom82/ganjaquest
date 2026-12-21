@@ -1,0 +1,51 @@
+{
+  "status": "preview-awaiting-approval",
+  "referenceSize": [
+    1376,
+    768
+  ],
+  "mirrorRule": "mirroredLeft=100-originalLeft-width",
+  "background": "assets/ritueel/cafe-tafel-vrij-gespiegeld.png",
+  "ashtray": {
+    "asset": "assets/ritueel/asbak.png",
+    "original": {
+      "left": 30,
+      "top": 48.4,
+      "width": 33,
+      "height": 23
+    },
+    "mirrored": {
+      "left": 37,
+      "top": 48.4,
+      "width": 33,
+      "height": 23
+    },
+    "flipSpriteX": true,
+    "visibleDuringRolling": false,
+    "visibleAfterIgnition": true
+  },
+  "rolling": {
+    "original": {
+      "left": 31,
+      "top": 56.1,
+      "width": 28
+    },
+    "mirrored": {
+      "left": 41,
+      "top": 56.1,
+      "width": 28
+    },
+    "note": "Position mirrored only; joint pixels/tip orientation not flipped."
+  },
+  "tip": {
+    "left": 68,
+    "top": 79,
+    "width": 6
+  },
+  "grinder": {
+    "left": 15,
+    "top": 70,
+    "width": 11
+  },
+  "note": "Measured from actual home DOM at 1376x768. Empty generated background; exact original ashtray overlaid, not regenerated. New spots remain disabled."
+}

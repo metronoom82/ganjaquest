@@ -1,0 +1,1079 @@
+{
+ "version": "complete-v5.1",
+ "files": [
+  {
+   "path": "LEESMIJ.txt",
+   "source": "LEESMIJ.txt",
+   "bytes": 2455,
+   "sha256": "7d6991e4b699c21dcdd771732167702808be3bbde09a696c6330912fb5e4c2bb"
+  },
+  {
+   "path": "START.html",
+   "source": "START.html",
+   "bytes": 491,
+   "sha256": "33e23ab4f42592b3a7957fdc5c89ef866bb198301839d7f9ef5d9dc61a92882c"
+  },
+  {
+   "path": "Spel/Ganjagame-klassiek.html",
+   "source": "Ganjagame-klassiek.html",
+   "bytes": 203653,
+   "sha256": "dbc2d29a2c2c7c67e9d82fe83415fa1e04de40e5522e3a8d9c783854c5fe327e"
+  },
+  {
+   "path": "Spel/Kaartjesautomaat-proef.html",
+   "source": "Kaartjesautomaat-proef.html",
+   "bytes": 11167,
+   "sha256": "5f877fb1554c31ddb143ea7c891a619a6b4db9f8362cfa9f81e3738406a84725"
+  },
+  {
+   "path": "Spel/Opening-skatepark-spel.html",
+   "source": "Opening-skatepark-spel.html",
+   "bytes": 3627,
+   "sha256": "78fd67bb81c66636a073d552b8b48f54325a0dfa668b34e013328be8560260a4"
+  },
+  {
+   "path": "Spel/Opening-skatepark-stijlcorrectie.png",
+   "source": "Opening-skatepark-stijlcorrectie.png",
+   "bytes": 5520617,
+   "sha256": "a38217e10b0728d9fda862213b01b784707e06a1de5af8b04e478edc3f797df4"
+  },
+  {
+   "path": "Spel/Ritueel-spriteproef.html",
+   "source": "Ritueel-spriteproef.html",
+   "bytes": 50554,
+   "sha256": "f4cf2a97e4c723341d4e07e5b01106f2ef8ee2ea9f123435a1eb2b34524e65c0"
+  },
+  {
+   "path": "Spel/achtergronden-herstel/ASSETS.json",
+   "source": "achtergronden-herstel/ASSETS.json",
+   "bytes": 1525,
+   "sha256": "6ebf7157e8af527891588f60299f249518df0ab17d42b83f53cbf71ca2a2fcb5"
+  },
+  {
+   "path": "Spel/achtergronden-herstel/cafe.webp",
+   "source": "achtergronden-herstel/cafe.webp",
+   "bytes": 1142762,
+   "sha256": "d3e8c632a6f92f566f91b9ecb552f7cff35d1a9b4bc3c2f949e0184d3d92082b"
+  },
+  {
+   "path": "Spel/achtergronden-herstel/camping.webp",
+   "source": "achtergronden-herstel/camping.webp",
+   "bytes": 1115278,
+   "sha256": "51347f667f12f1925c0e3046c171567dbfd5ffc21e97d2a0b76f4d6adfd7aa2a"
+  },
+  {
+   "path": "Spel/achtergronden-herstel/deal.webp",
+   "source": "achtergronden-herstel/deal.webp",
+   "bytes": 1087072,
+   "sha256": "617b5d0eea08d1fc1b9fd60352bd6f0b912d252c26e685ecbaaf4c917a13d870"
+  },
+  {
+   "path": "Spel/achtergronden-herstel/festival.webp",
+   "source": "achtergronden-herstel/festival.webp",
+   "bytes": 1117208,
+   "sha256": "60f82ebfc032064de9448347752806546fabe0bd386b2c90d03d94503790a35e"
+  },
+  {
+   "path": "Spel/achtergronden-herstel/intro.webp",
+   "source": "achtergronden-herstel/intro.webp",
+   "bytes": 1276208,
+   "sha256": "fe8d99891e594d22c6fcb5b09ff37d12fe028a18324fcf33f6fe3bc91bba7ced"
+  },
+  {
+   "path": "Spel/achtergronden-herstel/koren-finale.webp",
+   "source": "achtergronden-herstel/koren-finale.webp",
+   "bytes": 1059144,
+   "sha256": "787754e957dbf64f90ed00e32ee84b1754c564f6ddec80e28fdaecabdfca5729"
+  },
+  {
+   "path": "Spel/achtergronden-herstel/metal.webp",
+   "source": "achtergronden-herstel/metal.webp",
+   "bytes": 1232974,
+   "sha256": "e4178abe1f829d9af94bbb3a59760982a2d81ef6ef7f6ffca1e84d53e22575b8"
+  },
+  {
+   "path": "Spel/achtergronden-herstel/podium.webp",
+   "source": "achtergronden-herstel/podium.webp",
+   "bytes": 1179108,
+   "sha256": "8fa55b974f3228c1b8efe7de08d3533e6383c032fcf7fb38c7e6a04fe4829700"
+  },
+  {
+   "path": "Spel/achtergronden-herstel/rave.webp",
+   "source": "achtergronden-herstel/rave.webp",
+   "bytes": 1080670,
+   "sha256": "1e8b0b9c446b559efe68815f4dd7cde0bc8f7dd306048b118be30f7f238d4a2e"
+  },
+  {
+   "path": "Spel/achtergronden-herstel/soup.webp",
+   "source": "achtergronden-herstel/soup.webp",
+   "bytes": 1128004,
+   "sha256": "75b9db2ec999752b9cf96a238077a3220aabbc604b62edf6a6352d3d322cf40e"
+  },
+  {
+   "path": "Spel/achtergronden-herstel/station.webp",
+   "source": "achtergronden-herstel/station.webp",
+   "bytes": 1227556,
+   "sha256": "2d4da49f1d15e14fa5b34a7d3d347762415a362d12f29971fcbf2932c31bb53b"
+  },
+  {
+   "path": "Spel/achtergronden-herstel/street.webp",
+   "source": "achtergronden-herstel/street.webp",
+   "bytes": 1131868,
+   "sha256": "c6eaccdf8c7b691bc1ab7e5864d1b0a486a7c9f89742c2a2d06fe9c229bf8d02"
+  },
+  {
+   "path": "Spel/achtergronden-herstel/train.webp",
+   "source": "achtergronden-herstel/train.webp",
+   "bytes": 1105144,
+   "sha256": "af9e35993c8a174a39a22b8c21f2c87479df296e9ec2c0aab0e56f75199ffe51"
+  },
+  {
+   "path": "Spel/achtergronden-herstel/trainClean.webp",
+   "source": "achtergronden-herstel/trainClean.webp",
+   "bytes": 1119462,
+   "sha256": "a46085b3c6c7df57923a45365b3df6208223189026b9edb6f40d1afff4481b61"
+  },
+  {
+   "path": "Spel/achtergronden-herstel/trainGrimy.webp",
+   "source": "achtergronden-herstel/trainGrimy.webp",
+   "bytes": 1101252,
+   "sha256": "b7dee1b87bca4b488b0a1854ba9680496a7ca72cff06449d032e0e914f94463f"
+  },
+  {
+   "path": "Spel/achtergronden-herstel/youth.webp",
+   "source": "achtergronden-herstel/youth.webp",
+   "bytes": 1115892,
+   "sha256": "ef7ba7c9672990de80f4f4f8fed139136107785b6828f930e9c0a71750772603"
+  },
+  {
+   "path": "Spel/adventure-panels.js",
+   "source": "adventure-panels.js",
+   "bytes": 11005,
+   "sha256": "e5935a984b2af235364d22c2bfda974287ff49263c66ed180186d38005499081"
+  },
+  {
+   "path": "Spel/assets/fonts/ganja-bios-bitmap.ttf",
+   "source": "assets/fonts/ganja-bios-bitmap.ttf",
+   "bytes": 63844,
+   "sha256": "2ba8706e04cb2747a416e433ec53c7eb0f0a3a34bcbb94dd496b686bf53fd94c"
+  },
+  {
+   "path": "Spel/assets/ganja-quest-titel.png",
+   "source": "assets/ganja-quest-titel.png",
+   "bytes": 1112112,
+   "sha256": "575caf19d87fea67dea149f4e8454c3792fa1c34208336426c33ee2480e67f1a"
+  },
+  {
+   "path": "Spel/assets/mais-festivalflyer-muur.png",
+   "source": "assets/mais-festivalflyer-muur.png",
+   "bytes": 2667219,
+   "sha256": "a1a11ab5daa1618c2cae86c10de73815e964718603619b4db8dfb04c7a84823e"
+  },
+  {
+   "path": "Spel/assets/ritueel/aansteker-frontaal.png",
+   "source": "assets/ritueel/aansteker-frontaal.png",
+   "bytes": 128591,
+   "sha256": "710e93d58d70ae141bef2bc18bbd370928b4a6f696113a6b156b722ff3c02f58"
+  },
+  {
+   "path": "Spel/assets/ritueel/aansteker-geschilderd.png",
+   "source": "assets/ritueel/aansteker-geschilderd.png",
+   "bytes": 25413,
+   "sha256": "664ac31501d142237e28db2b8acd2bc0a97337e3d77d378a79009b6f419737f7"
+  },
+  {
+   "path": "Spel/assets/ritueel/aansteker-los.png",
+   "source": "assets/ritueel/aansteker-los.png",
+   "bytes": 29881,
+   "sha256": "7d5d87216759d3f99de5d71e2e7db68a2e61196a9690d2009f089ade99d70614"
+  },
+  {
+   "path": "Spel/assets/ritueel/aansteker-tafel-los.png",
+   "source": "assets/ritueel/aansteker-tafel-los.png",
+   "bytes": 22226,
+   "sha256": "e008ea6fe1521ec07233dd351247d5d8b27a0aaaf59c2e9b7863c0b8402b8f50"
+  },
+  {
+   "path": "Spel/assets/ritueel/asbak.png",
+   "source": "assets/ritueel/asbak.png",
+   "bytes": 298205,
+   "sha256": "5d22523030c9ec4e72df0f5d8999bd29069d62f28dabc7c63dbc621c92e5a6fb"
+  },
+  {
+   "path": "Spel/assets/ritueel/brandpunt-realistisch.png",
+   "source": "assets/ritueel/brandpunt-realistisch.png",
+   "bytes": 8864,
+   "sha256": "fd72ee2f4f94488c0421599d130dcbf437faf82f6bcdbd8137ada8ea13dabfce"
+  },
+  {
+   "path": "Spel/assets/ritueel/cafe-tafel-vrij-gespiegeld.png",
+   "source": "assets/ritueel/cafe-tafel-vrij-gespiegeld.png",
+   "bytes": 2100774,
+   "sha256": "3f87ec36a20efde7270b408767bf363a4a978e7047c3fe08757330c4e1067ede"
+  },
+  {
+   "path": "Spel/assets/ritueel/cafe-woonkamermaten-gespiegeld.json",
+   "source": "assets/ritueel/cafe-woonkamermaten-gespiegeld.json",
+   "bytes": 1111,
+   "sha256": "22ea78006989f9709f3cc67a685e20f31ee90afc2dc9f53a7db0e21ca7cefac0"
+  },
+  {
+   "path": "Spel/assets/ritueel/camping-aanstekerplek.png",
+   "source": "assets/ritueel/camping-aanstekerplek.png",
+   "bytes": 34746,
+   "sha256": "348548c4cde517149e1e7ab76f64173acbe555aeecf13481a974d9b6235e2ec0"
+  },
+  {
+   "path": "Spel/assets/ritueel/camping-schoot-cameraproef.png",
+   "source": "assets/ritueel/camping-schoot-cameraproef.png",
+   "bytes": 2154668,
+   "sha256": "8399edcd78d6e4a53c1c960e22ccac1599deb87e99e4bd39d2c4ecb2d6240534"
+  },
+  {
+   "path": "Spel/assets/ritueel/goedgekeurd-bron-01.png",
+   "source": "assets/ritueel/goedgekeurd-bron-01.png",
+   "bytes": 1103794,
+   "sha256": "f2d56bb93e4468f002ae9334ad312f45e6943d061d5192a486077374a829c2cf"
+  },
+  {
+   "path": "Spel/assets/ritueel/goedgekeurd-bron-03.png",
+   "source": "assets/ritueel/goedgekeurd-bron-03.png",
+   "bytes": 1347284,
+   "sha256": "de5c61d9804c7b64b90efa54b86b6d35d9a0f4ff8cb995a6f2acdcfb7b378ccb"
+  },
+  {
+   "path": "Spel/assets/ritueel/goedgekeurd-bron-16.png",
+   "source": "assets/ritueel/goedgekeurd-bron-16.png",
+   "bytes": 881003,
+   "sha256": "98038a7b017b4b50bdb92fc818a7384fff23e95eaa8e3bea426021056ebe4a86"
+  },
+  {
+   "path": "Spel/assets/ritueel/goedgekeurde-frames/controle-01.png",
+   "source": "assets/ritueel/goedgekeurde-frames/controle-01.png",
+   "bytes": 88593,
+   "sha256": "3fac0183a16d70d25cf6843206efd2c00df713399975f6baeaf9ed67fa2d0fde"
+  },
+  {
+   "path": "Spel/assets/ritueel/goedgekeurde-frames/controle-02.png",
+   "source": "assets/ritueel/goedgekeurde-frames/controle-02.png",
+   "bytes": 103701,
+   "sha256": "be86e40e28a1cdf2a863fb9a6244e15144a2b2309a9ed7e756e9fda9f0d00b6d"
+  },
+  {
+   "path": "Spel/assets/ritueel/goedgekeurde-frames/controle-03.png",
+   "source": "assets/ritueel/goedgekeurde-frames/controle-03.png",
+   "bytes": 104679,
+   "sha256": "3047286f9df7cca6fbffb45ca3a339b0622cc6064f4f8864a7b938b8afc4bcbd"
+  },
+  {
+   "path": "Spel/assets/ritueel/goedgekeurde-frames/controle-04.png",
+   "source": "assets/ritueel/goedgekeurde-frames/controle-04.png",
+   "bytes": 73970,
+   "sha256": "566dcab7adbf8419f2a4a21cafc6568534cbeed251108e109e231b6c6256234f"
+  },
+  {
+   "path": "Spel/assets/ritueel/goedgekeurde-frames/controle-05.png",
+   "source": "assets/ritueel/goedgekeurde-frames/controle-05.png",
+   "bytes": 75711,
+   "sha256": "1d10cc321e19f658eb0877b787412ab6c7a90ae3614f6aa1769558905494250c"
+  },
+  {
+   "path": "Spel/assets/ritueel/goedgekeurde-frames/controle-06.png",
+   "source": "assets/ritueel/goedgekeurde-frames/controle-06.png",
+   "bytes": 59951,
+   "sha256": "a9d6c229b9290713ca0709e6e55bd888ea420d90397718e24b84e1ad21f4322c"
+  },
+  {
+   "path": "Spel/assets/ritueel/goedgekeurde-frames/controle-07.png",
+   "source": "assets/ritueel/goedgekeurde-frames/controle-07.png",
+   "bytes": 48009,
+   "sha256": "d48937c5c42f377b516b90bf5fe7722462c207dc524f584715ea68e8cc81cf27"
+  },
+  {
+   "path": "Spel/assets/ritueel/goedgekeurde-frames/controle-08.png",
+   "source": "assets/ritueel/goedgekeurde-frames/controle-08.png",
+   "bytes": 39527,
+   "sha256": "4c92aaa597e14ff6f983721ed59a0cae18617e75840fe30b8e87a3e74189202e"
+  },
+  {
+   "path": "Spel/assets/ritueel/goedgekeurde-frames/controle-09.png",
+   "source": "assets/ritueel/goedgekeurde-frames/controle-09.png",
+   "bytes": 34542,
+   "sha256": "440672d806a0b5be5e527917608e2e656c60764d9f52a0eddc95c838b47c8bfa"
+  },
+  {
+   "path": "Spel/assets/ritueel/goedgekeurde-frames/controle-10.png",
+   "source": "assets/ritueel/goedgekeurde-frames/controle-10.png",
+   "bytes": 35943,
+   "sha256": "a3b06bb83ba4bf91b1e2686053e2d31669ecc08d4e19bff288e029835638f534"
+  },
+  {
+   "path": "Spel/assets/ritueel/grinder-8-standen.png",
+   "source": "assets/ritueel/grinder-8-standen.png",
+   "bytes": 329241,
+   "sha256": "0773040d92c57c4e10f3b45bd02b0d6f5e5382e9dd2bc1f98c47cc17f22c2020"
+  },
+  {
+   "path": "Spel/assets/ritueel/grinder-proef.png",
+   "source": "assets/ritueel/grinder-proef.png",
+   "bytes": 84873,
+   "sha256": "2608e8c4a3c544793bf372c517b1d9210d39a146bc05a0a5f116876ac38a0bbf"
+  },
+  {
+   "path": "Spel/assets/ritueel/joint-los.png",
+   "source": "assets/ritueel/joint-los.png",
+   "bytes": 83023,
+   "sha256": "9cbebc4ae5b5da327040b2357ba96ad67f7919186815a55f87a7f5783ec457ae"
+  },
+  {
+   "path": "Spel/assets/ritueel/lege-aanstekerplek.png",
+   "source": "assets/ritueel/lege-aanstekerplek.png",
+   "bytes": 32301,
+   "sha256": "dc80a2312638864b6745334fc0d76a912fa5b90b06109792d6cb83771a9ccf32"
+  },
+  {
+   "path": "Spel/assets/ritueel/metal-richel-neerwaartse-camera.png",
+   "source": "assets/ritueel/metal-richel-neerwaartse-camera.png",
+   "bytes": 2310883,
+   "sha256": "09c7b043da5e6ff8a730c97ab32f61422be789a2df3360d539bf6017db6d1281"
+  },
+  {
+   "path": "Spel/assets/ritueel/opening-aanstekerplek.png",
+   "source": "assets/ritueel/opening-aanstekerplek.png",
+   "bytes": 95454,
+   "sha256": "de53dfc55141c0e3306187943207351f21076cf241499c607b9255c33b7896ca"
+  },
+  {
+   "path": "Spel/assets/ritueel/opening-gevechtsbeeld.png",
+   "source": "assets/ritueel/opening-gevechtsbeeld.png",
+   "bytes": 1215837,
+   "sha256": "d35f069f5704037c36d7ad07e21f0a5e67d86023aea0f837480a91e68646bdcd"
+  },
+  {
+   "path": "Spel/assets/ritueel/opening-zittend-opkijken.png",
+   "source": "assets/ritueel/opening-zittend-opkijken.png",
+   "bytes": 204444,
+   "sha256": "5b80d3b610e96c9e21897a067dc6b11084e5fbfb545986192aaf50a6713ce032"
+  },
+  {
+   "path": "Spel/assets/ritueel/opening-zittend-roken.png",
+   "source": "assets/ritueel/opening-zittend-roken.png",
+   "bytes": 348407,
+   "sha256": "4ed162e4b8e40632b6aceb52b0404d6e89b126f6b97cbb7a00f3bebd9b7c4ad1"
+  },
+  {
+   "path": "Spel/assets/ritueel/pakje-los.png",
+   "source": "assets/ritueel/pakje-los.png",
+   "bytes": 43390,
+   "sha256": "1d860921edf223d53230a0359aeb0dd1a4736b44d388b7862398702f811f69f6"
+  },
+  {
+   "path": "Spel/assets/ritueel/rave-aanstekerplek.png",
+   "source": "assets/ritueel/rave-aanstekerplek.png",
+   "bytes": 34417,
+   "sha256": "44c3abbf2274a0219c8569f4824468b9ff881aed4b57cac0da9845e1f7d895a2"
+  },
+  {
+   "path": "Spel/assets/ritueel/rave-bank-schoot-cameraproef.png",
+   "source": "assets/ritueel/rave-bank-schoot-cameraproef.png",
+   "bytes": 2084769,
+   "sha256": "433e8f02f58e8dfcc1bb71a562e831d645928db554b86262ac625b17e2fd2188"
+  },
+  {
+   "path": "Spel/assets/ritueel/rollen-sprites-10.png",
+   "source": "assets/ritueel/rollen-sprites-10.png",
+   "bytes": 791170,
+   "sha256": "6a2498239eed4674c980aa83ae9b7829ff7bd12961d56509a56e8e332c9571b5"
+  },
+  {
+   "path": "Spel/assets/ritueel/tafel-frontaal.png",
+   "source": "assets/ritueel/tafel-frontaal.png",
+   "bytes": 1958907,
+   "sha256": "e75a6747a28f8e562d40f2624e70550e4e27663ea994b93cf10366d2e3ae3837"
+  },
+  {
+   "path": "Spel/assets/ritueel/tip-proef.png",
+   "source": "assets/ritueel/tip-proef.png",
+   "bytes": 35299,
+   "sha256": "f2ab75915683d07b3bbc40eb756e731b5a30149577f9c9998bf1a98388c54316"
+  },
+  {
+   "path": "Spel/assets/ritueel/trein-gelijke-stoelen-opnieuw.png",
+   "source": "assets/ritueel/trein-gelijke-stoelen-opnieuw.png",
+   "bytes": 2182692,
+   "sha256": "c85f110b21ec0fc3252936e3abf0e5f8198d9ffe2457a660fb046a3da6bf6e51"
+  },
+  {
+   "path": "Spel/assets/ritueel/trein-linker-raamstoel-rolcamera.png",
+   "source": "assets/ritueel/trein-linker-raamstoel-rolcamera.png",
+   "bytes": 2092650,
+   "sha256": "9deb6d388dccb9e25c5f67ba6dc9d9531d5a471e6f89caab272c11fcc8f7f684"
+  },
+  {
+   "path": "Spel/assets/ritueel/trein-rookcoupe-tafel-cameraproef.png",
+   "source": "assets/ritueel/trein-rookcoupe-tafel-cameraproef.png",
+   "bytes": 2079588,
+   "sha256": "102ef6f872d0f2a841c9fae173912743b8271f70a40610ece0aab1350d3ab703"
+  },
+  {
+   "path": "Spel/assets/ritueel/trein-wandtafel-middenmaat-smaller.png",
+   "source": "assets/ritueel/trein-wandtafel-middenmaat-smaller.png",
+   "bytes": 2245386,
+   "sha256": "521aba33948b7d5a71d28df3dd5c9878baae885da4e839fc80034f4de918b299"
+  },
+  {
+   "path": "Spel/assets/ritueel/vloeitje-los.png",
+   "source": "assets/ritueel/vloeitje-los.png",
+   "bytes": 119103,
+   "sha256": "f3f61718d01555c6c15037597f0f43acb30bc6c8eb27a9614e993cbcfa8b8f06"
+  },
+  {
+   "path": "Spel/assets/ritueel/vulling-laag-tabak.png",
+   "source": "assets/ritueel/vulling-laag-tabak.png",
+   "bytes": 32088,
+   "sha256": "532904183c4549caf74a3d5a2e715ba51be8945cc414a418e2580a96f0c3e436"
+  },
+  {
+   "path": "Spel/assets/ritueel/vulling-laag-wiet.png",
+   "source": "assets/ritueel/vulling-laag-wiet.png",
+   "bytes": 36368,
+   "sha256": "ab53be72bda200ee092d0d702905c70d00c25f737efc846ffe5c1c2ae6987755"
+  },
+  {
+   "path": "Spel/assets/ritueel/vulling-tabak.png",
+   "source": "assets/ritueel/vulling-tabak.png",
+   "bytes": 6313,
+   "sha256": "862a656a94b97120634cd54a10224e7bc32598c67c46db00b54e0e3401a68b0c"
+  },
+  {
+   "path": "Spel/assets/ritueel/vulling-wiet.png",
+   "source": "assets/ritueel/vulling-wiet.png",
+   "bytes": 4421,
+   "sha256": "3900f41b5441b30a336fab26fd402349a45829ccbfcc9b2720843f5d296255b8"
+  },
+  {
+   "path": "Spel/assets/woonkamer-mais-herbouwd.png",
+   "source": "assets/woonkamer-mais-herbouwd.png",
+   "bytes": 2457424,
+   "sha256": "142bfb746642f84cc772a2e41d1b39dfda68cb16cb3503e1144007559ae6db34"
+  },
+  {
+   "path": "Spel/audio/music/citymap.mp3",
+   "source": "audio/music/citymap.mp3",
+   "bytes": 781920,
+   "sha256": "1a94ceb599f4e10462d4572188aebe0938111add4107a9bc1f081f785cfbfc44"
+  },
+  {
+   "path": "Spel/audio/music/danger.mp3",
+   "source": "audio/music/danger.mp3",
+   "bytes": 222408,
+   "sha256": "e8b733b1bd6502261e6edf4f2c48050a86fc3eadfe742bbb7e8e823e780ae769"
+  },
+  {
+   "path": "Spel/audio/music/dub.mp3",
+   "source": "audio/music/dub.mp3",
+   "bytes": 617508,
+   "sha256": "da49c5063a394395fa9f24e1f7e844ff69dd57f87318a01d525ed491c2c0a3c3"
+  },
+  {
+   "path": "Spel/audio/music/festival.mp3",
+   "source": "audio/music/festival.mp3",
+   "bytes": 656784,
+   "sha256": "3b0fe8cd09297bae5a64e61b3e58a1488bfdf98d995feba4d92f78ad56b97d3e"
+  },
+  {
+   "path": "Spel/audio/music/home.mp3",
+   "source": "audio/music/home.mp3",
+   "bytes": 738000,
+   "sha256": "8fd8d94681f50d6a7e2ad970aac55dfe4ddf65848de0a7441008344fe7161ab6"
+  },
+  {
+   "path": "Spel/audio/music/koren-blind.mp3",
+   "source": "audio/music/koren-blind.mp3",
+   "bytes": 3631068,
+   "sha256": "6f45a26a1f58a32e16226c7f19c6d92006330389d409785cd36a6fc5ad716499"
+  },
+  {
+   "path": "Spel/audio/music/main.mp3",
+   "source": "audio/music/main.mp3",
+   "bytes": 525132,
+   "sha256": "6ea104bcc7e3169bb666c5d2ba1efb4e344e32bd80239400f1f0b37a21e2f78f"
+  },
+  {
+   "path": "Spel/audio/music/rave.mp3",
+   "source": "audio/music/rave.mp3",
+   "bytes": 732312,
+   "sha256": "9b1c62951cee6716fb55bef970a39a603ec98f25eb68a8d81a90c8236658531a"
+  },
+  {
+   "path": "Spel/audio/music/rotgors.mp3",
+   "source": "audio/music/rotgors.mp3",
+   "bytes": 472464,
+   "sha256": "99726eb3ce55abd90d1ae77b5b3e5059a5ac5fcd51d8ff496ac05c7ff2bffa2d"
+  },
+  {
+   "path": "Spel/audio/music/skate.mp3",
+   "source": "audio/music/skate.mp3",
+   "bytes": 439596,
+   "sha256": "f0778318a3ec207727499666207fa4ded70df198f08d61988627035cb689bcf8"
+  },
+  {
+   "path": "Spel/audio/music/sluisdam.mp3",
+   "source": "audio/music/sluisdam.mp3",
+   "bytes": 470016,
+   "sha256": "d188b814323908a71b6b1befa2991096da34244cad0f707b6aa12d816693081f"
+  },
+  {
+   "path": "Spel/audio/music/travel.mp3",
+   "source": "audio/music/travel.mp3",
+   "bytes": 526680,
+   "sha256": "e90478553c0cbe19c98f62c9543984c742fc287d85746dab35d1e91196e9ec79"
+  },
+  {
+   "path": "Spel/audio/music/woonkamer-alternatief.mp3",
+   "source": "audio/music/woonkamer-alternatief.mp3",
+   "bytes": 706896,
+   "sha256": "a4bccbb4599967039aa2c17cb05b587395ebe589a982be27b75c3d5eb72f690c"
+  },
+  {
+   "path": "Spel/audio/music/woonkamer-dnb.mp3",
+   "source": "audio/music/woonkamer-dnb.mp3",
+   "bytes": 427896,
+   "sha256": "b675019082f44f056b5cbe2cd9b59cef3282fd4fbbfda214cfe52afc1bd4d047"
+  },
+  {
+   "path": "Spel/audio/music/woonkamer-hiphop.mp3",
+   "source": "audio/music/woonkamer-hiphop.mp3",
+   "bytes": 560664,
+   "sha256": "ffb3700d36802a3648cd646bd8a47396d119826e91bfca2f8c097bf59ed696b2"
+  },
+  {
+   "path": "Spel/cafe-ritueel.js",
+   "source": "cafe-ritueel.js",
+   "bytes": 5864,
+   "sha256": "a42c45d67af12c270b9b5395c4dfa47580028d5a11b8c1bc2e8b702f665a93e3"
+  },
+  {
+   "path": "Spel/camping-ritueel.js",
+   "source": "camping-ritueel.js",
+   "bytes": 5876,
+   "sha256": "a7631bf048ade9b4bf86ea0f8cf1dca2ad02afbce69e7de970aaba2a6bbde7c8"
+  },
+  {
+   "path": "Spel/demo-controller.js",
+   "source": "demo-controller.js",
+   "bytes": 28362,
+   "sha256": "3f58424af68836ce30157f1652fcbec09925e21bf6fa1583e0dde6078765fedd"
+  },
+  {
+   "path": "Spel/flyer-layout.js",
+   "source": "flyer-layout.js",
+   "bytes": 168,
+   "sha256": "feb477f9e939ca175b65de92e0d2698aaad8f96657ce3fe88ab1f76b0b1f333b"
+  },
+  {
+   "path": "Spel/flyer-perspectief.js",
+   "source": "flyer-perspectief.js",
+   "bytes": 811,
+   "sha256": "894d5f4b42872dbdb94a14b4ea61b57806538bd115a61f8bbafec576210d7573"
+  },
+  {
+   "path": "Spel/game-audio.js",
+   "source": "game-audio.js",
+   "bytes": 21424,
+   "sha256": "6aa0ed14bc0199427467ddee6178573a90b49ebef28c68925a324fc563e819af"
+  },
+  {
+   "path": "Spel/game-language-data.js",
+   "source": "game-language-data.js",
+   "bytes": 87588,
+   "sha256": "cb99bc3b2d48d2fcd779fb051c9570f47fe7b898dfe832bb134e12bdd4588a82"
+  },
+  {
+   "path": "Spel/game-language-ja.js",
+   "source": "game-language-ja.js",
+   "bytes": 238938,
+   "sha256": "06e639037ca6dbe0600604aafcd147ac6e6d71b88400bd49d837cb85cd6dfad0"
+  },
+  {
+   "path": "Spel/game-language.js",
+   "source": "game-language.js",
+   "bytes": 7021,
+   "sha256": "d6825506e81cdfc4a6c6307306d5f1379a6c088f24e1d5a50f1cd6d02647e050"
+  },
+  {
+   "path": "Spel/home-computer.js",
+   "source": "home-computer.js",
+   "bytes": 14842,
+   "sha256": "f266185bf150331bcc3e7689dca78f42d99b4a76d2024cf04e075168691a4fc1"
+  },
+  {
+   "path": "Spel/home-dos.js",
+   "source": "home-dos.js",
+   "bytes": 8100,
+   "sha256": "c8dd814d7d3930832616937e06f6cbce974b536d49119bf5082f2056f6df3b6e"
+  },
+  {
+   "path": "Spel/home-flyer.js",
+   "source": "home-flyer.js",
+   "bytes": 4797,
+   "sha256": "64cb9eb6578a534fe366674a91cc4302300d6a7f9e335fc46d9a55850d473574"
+  },
+  {
+   "path": "Spel/home-radio.js",
+   "source": "home-radio.js",
+   "bytes": 2710,
+   "sha256": "9ff7eb308e58c63adc8cb803d62b4727df4284ebb05c852cc1a80d95a471b958"
+  },
+  {
+   "path": "Spel/home-retro-content.js",
+   "source": "home-retro-content.js",
+   "bytes": 50736,
+   "sha256": "2f78722e3a8085f34b8294a2d9b3df1e11deb87aa937d977335b0c37616d26d9"
+  },
+  {
+   "path": "Spel/home-retro.js",
+   "source": "home-retro.js",
+   "bytes": 2439,
+   "sha256": "a16d2a1525b897c769190a759009952efe700edf5410cfe038da482adc02d81c"
+  },
+  {
+   "path": "Spel/home-ritueel.js",
+   "source": "home-ritueel.js",
+   "bytes": 5150,
+   "sha256": "3cb2610f89d41ad2c828cba9220521031dcd50c57e471af6259afa308c453ab2"
+  },
+  {
+   "path": "Spel/home-winamp.js",
+   "source": "home-winamp.js",
+   "bytes": 6825,
+   "sha256": "774eed51518fb5515756461fdfc7dee41700c773ee3209b7021d71c84b6fa5f6"
+  },
+  {
+   "path": "Spel/index.html",
+   "source": "index.html",
+   "bytes": 316,
+   "sha256": "44ce810e90489f92e9e780b23273b7b67d96d23f7946955a615ce677d038ef9a"
+  },
+  {
+   "path": "Spel/ingame-shell.js",
+   "source": "ingame-shell.js",
+   "bytes": 10525,
+   "sha256": "416ea17a082c3cbf7862d27c730646042361b3a7438f032ce95da6fd6f20df4a"
+  },
+  {
+   "path": "Spel/koren-optreden.js",
+   "source": "koren-optreden.js",
+   "bytes": 4950,
+   "sha256": "09c81dd0fa6b19a8dc6b6b83d06891280ec441be260a34d2e9b200c1a7cadbf3"
+  },
+  {
+   "path": "Spel/metal-ritueel.js",
+   "source": "metal-ritueel.js",
+   "bytes": 5939,
+   "sha256": "f98236adbe1221e28a6ec12cc59a47e1d13377354ded8429c97d96503a5719b0"
+  },
+  {
+   "path": "Spel/money-closeup.js",
+   "source": "money-closeup.js",
+   "bytes": 5910,
+   "sha256": "9a1573982de9b4591c780bbf012e65e60e3c9d19a0ced31e8f42ab857faf8e1a"
+  },
+  {
+   "path": "Spel/opening-ritueel.js",
+   "source": "opening-ritueel.js",
+   "bytes": 3130,
+   "sha256": "54482ebd8ee6b778dd1b9aae8a1bcea1b144d722a836e59680756ce2259cb4b6"
+  },
+  {
+   "path": "Spel/opening-tussenscene.js",
+   "source": "opening-tussenscene.js",
+   "bytes": 3062,
+   "sha256": "e51ce5a30cff544b0eda76c0c34785fd9a2a6c0d7a37b2da6b0b6abea9b6d6a4"
+  },
+  {
+   "path": "Spel/overlay-layouts/stationsbord.json",
+   "source": "overlay-layouts/stationsbord.json",
+   "bytes": 3172,
+   "sha256": "3c5b9f0b5cd2af8f0f1541cffd33296d8695d813ed3c0bd84ac944d1410fa5ba"
+  },
+  {
+   "path": "Spel/overlay-layouts/woonkamer-flyer.json",
+   "source": "overlay-layouts/woonkamer-flyer.json",
+   "bytes": 249,
+   "sha256": "2d3b4fc7fe9758b1a17df2224eed6f2b14051b07caf2559e29c7fade0b3d5e8c"
+  },
+  {
+   "path": "Spel/pc-closeup.js",
+   "source": "pc-closeup.js",
+   "bytes": 3309,
+   "sha256": "6be01fa53d45aa08d706970e0cc44084eca2378725180e6c24e1503ff3147abc"
+  },
+  {
+   "path": "Spel/photo-closeup.js",
+   "source": "photo-closeup.js",
+   "bytes": 6310,
+   "sha256": "f9f23106aa2bebf59a08dc56317ac50f8112de18df2b2f5df56f8b10ebb8321b"
+  },
+  {
+   "path": "Spel/rave-ritueel.js",
+   "source": "rave-ritueel.js",
+   "bytes": 5796,
+   "sha256": "892682a36369add4141d83f50c42582772158819afb5e2de821ce26ce50508cc"
+  },
+  {
+   "path": "Spel/ritueel-beeldvullend.js",
+   "source": "ritueel-beeldvullend.js",
+   "bytes": 1374,
+   "sha256": "a9a249c5292e8815b532928f2ceaea47332606d1a3fc4bb9a62b7879a7bc984c"
+  },
+  {
+   "path": "Spel/ritueel-core.js",
+   "source": "ritueel-core.js",
+   "bytes": 6461,
+   "sha256": "8c977d042d0cdfb00eb2f42a9075682253b5a83d9ab34830aeb6a9619da0e91f"
+  },
+  {
+   "path": "Spel/ritueel-japans.js",
+   "source": "ritueel-japans.js",
+   "bytes": 1220,
+   "sha256": "4fe43f0951cc07e63aa2fd939635a0899a5c3a37f6f42458a38a120589259db6"
+  },
+  {
+   "path": "Spel/ritueel-locaties.js",
+   "source": "ritueel-locaties.js",
+   "bytes": 11423,
+   "sha256": "cea4df224622ef59bed8ec6596c648609be7ec5dc11cbedbb3295b18b68769e4"
+  },
+  {
+   "path": "Spel/ritueel-mechanicaproef.js",
+   "source": "ritueel-mechanicaproef.js",
+   "bytes": 17973,
+   "sha256": "0c6fdfbd68002ac2a0a5a33253f2b77b927c7aae52706e211aa066129b4daeab"
+  },
+  {
+   "path": "Spel/ritueel-renderer.js",
+   "source": "ritueel-renderer.js",
+   "bytes": 4330,
+   "sha256": "893bb2b489533d450b62513407fa9460a9886f1a9da7de03960ab67a28d19412"
+  },
+  {
+   "path": "Spel/ritueel-tekst.js",
+   "source": "ritueel-tekst.js",
+   "bytes": 5017,
+   "sha256": "43814eb98cf61961fed8e1f370c025e77a179732843b4c832344885cae909645"
+  },
+  {
+   "path": "Spel/rugzak-closeup.js",
+   "source": "rugzak-closeup.js",
+   "bytes": 12236,
+   "sha256": "1419c2cf837a24eabe93e26dc6968e37e45ca1f55b3bea105966dd317250337e"
+  },
+  {
+   "path": "Spel/skate-ritueel.js",
+   "source": "skate-ritueel.js",
+   "bytes": 5955,
+   "sha256": "cc9c93fcb8a727d20dd83f9f59f064ae30b6a60e91ec8994e688ceb3dbef4d4e"
+  },
+  {
+   "path": "Spel/sprites/cafe-clean-background.webp",
+   "source": "sprites/cafe-clean-background.webp",
+   "bytes": 160030,
+   "sha256": "e5909c83abda2548d0b836847b51234468cae208a0d6581a6d8c7a1ec39e197a"
+  },
+  {
+   "path": "Spel/sprites/camping-clean.webp",
+   "source": "sprites/camping-clean.webp",
+   "bytes": 134680,
+   "sha256": "c54f0b7767aee594b6f2b2ea201129f8e0f487745f48576e1f01dc1f474cdcbf"
+  },
+  {
+   "path": "Spel/sprites/city-social-a.png",
+   "source": "sprites/city-social-a.png",
+   "bytes": 1276284,
+   "sha256": "37773962df23e1d156199cb49cadfbc75dce7f1c7d6fbcab702f99b0682113f2"
+  },
+  {
+   "path": "Spel/sprites/city-social-b.png",
+   "source": "sprites/city-social-b.png",
+   "bytes": 1491675,
+   "sha256": "225637111f5d74ac558f20666de60cfd2367a2b1c9441ab557af43930d0334d8"
+  },
+  {
+   "path": "Spel/sprites/frames.json",
+   "source": "sprites/frames.json",
+   "bytes": 962,
+   "sha256": "ef2b2417cfb8dd3add921983f4f97ce234c49b0be2228290f6347ff41a350223"
+  },
+  {
+   "path": "Spel/sprites/gabbers-action-sheet.png",
+   "source": "sprites/gabbers-action-sheet.png",
+   "bytes": 1511769,
+   "sha256": "4cef7a6f3d0dfcf28479745b22bfbca7df68bea60ff9e448e685d0a8ea4d4942"
+  },
+  {
+   "path": "Spel/sprites/gabbers-actions-transparent.webp",
+   "source": "sprites/gabbers-actions-transparent.webp",
+   "bytes": 243590,
+   "sha256": "64432c3aa677d2e09d6d17311e8741fdc2c8021038054ab42eca48a1ae16845b"
+  },
+  {
+   "path": "Spel/sprites/home-computer-closeup.webp",
+   "source": "sprites/home-computer-closeup.webp",
+   "bytes": 519394,
+   "sha256": "911f6fe341861177b5e00d590ba3512bf00cb185f578a56d8e53600fb264fc2c"
+  },
+  {
+   "path": "Spel/sprites/home-computer.webp",
+   "source": "sprites/home-computer.webp",
+   "bytes": 186142,
+   "sha256": "e8fcce954c5e60bc98401aad82d142ea0c76c3b630c4428ffa10876574bb8d1c"
+  },
+  {
+   "path": "Spel/sprites/koren-band.webp",
+   "source": "sprites/koren-band.webp",
+   "bytes": 65310,
+   "sha256": "7b54732ec0a690bd32bf749ee9f3be9af6fe972a9b78fef21c5a20f629c1de94"
+  },
+  {
+   "path": "Spel/sprites/koren-bassist.webp",
+   "source": "sprites/koren-bassist.webp",
+   "bytes": 23236,
+   "sha256": "248cd4e6cf527dcccff3dbcd33681c9f8ae5a03ec72696215d9a0bcc3e88531a"
+  },
+  {
+   "path": "Spel/sprites/koren-drummer-arm-links.webp",
+   "source": "sprites/koren-drummer-arm-links.webp",
+   "bytes": 4872,
+   "sha256": "5345b02a91bf130be32751bf79dbd5f8b5eb85c49b3a066d4cc4933f1cafc5c5"
+  },
+  {
+   "path": "Spel/sprites/koren-drummer-arm-rechts.webp",
+   "source": "sprites/koren-drummer-arm-rechts.webp",
+   "bytes": 4770,
+   "sha256": "845d3c322dc9b3d45bf37b7520b668dd97adc6282b6cb2f80bff607fcdee3ff4"
+  },
+  {
+   "path": "Spel/sprites/koren-drummer-body.webp",
+   "source": "sprites/koren-drummer-body.webp",
+   "bytes": 20002,
+   "sha256": "e543f56214a740cc237484939ec7986eaee6d21d7e36659db8980494f030e24a"
+  },
+  {
+   "path": "Spel/sprites/koren-drumstel.webp",
+   "source": "sprites/koren-drumstel.webp",
+   "bytes": 40124,
+   "sha256": "549174ec431c4951595fe5e343743785322d860bb9d7f8b28010bacbc5692b89"
+  },
+  {
+   "path": "Spel/sprites/koren-gitarist.webp",
+   "source": "sprites/koren-gitarist.webp",
+   "bytes": 26756,
+   "sha256": "68df0413a8abb4870d31ee824e3cae69b588f8da7160f9788287d2b76a8adc09"
+  },
+  {
+   "path": "Spel/sprites/koren-zanger.webp",
+   "source": "sprites/koren-zanger.webp",
+   "bytes": 31966,
+   "sha256": "8ca232e450a41013659f2ba3069356b27e364c9ee08a109328b6bc082a1f8bf7"
+  },
+  {
+   "path": "Spel/sprites/money-closeup.webp",
+   "source": "sprites/money-closeup.webp",
+   "bytes": 958342,
+   "sha256": "d6285451651704e4e141687be54c7e167047b887c509d24165325b90312b8ece"
+  },
+  {
+   "path": "Spel/sprites/pc-closeup.webp",
+   "source": "sprites/pc-closeup.webp",
+   "bytes": 1003586,
+   "sha256": "f9482c0a6a9e65dbdda333d857c37db19ff08f93a6a942f7dff70c5f72bae580"
+  },
+  {
+   "path": "Spel/sprites/photo-family.webp",
+   "source": "sprites/photo-family.webp",
+   "bytes": 1178452,
+   "sha256": "547044d5fb250f8df8cf92b722bea2e10794a98c3d58444b73099e9fc5fbac27"
+  },
+  {
+   "path": "Spel/sprites/photo-festival.webp",
+   "source": "sprites/photo-festival.webp",
+   "bytes": 1044614,
+   "sha256": "e2b98b8e41a70b00cef98a47ab7d501c3f75f97e7f2afdc70966fd356651a3f2"
+  },
+  {
+   "path": "Spel/sprites/photo-inline.webp",
+   "source": "sprites/photo-inline.webp",
+   "bytes": 1028938,
+   "sha256": "a628b7c2de3797fddb74abdb1b426624e46af61cfef02fbc9698a4be87df99ba"
+  },
+  {
+   "path": "Spel/sprites/photo-room-family.png",
+   "source": "sprites/photo-room-family.png",
+   "bytes": 4012,
+   "sha256": "1773a675ab3a511e93724171136d103f0497faf4fd1d25bcd48fb1134d72d037"
+  },
+  {
+   "path": "Spel/sprites/photo-room-festival.png",
+   "source": "sprites/photo-room-festival.png",
+   "bytes": 3534,
+   "sha256": "3e527c140b81062c7c85a12eedf3c5704517807a3da6fbfcb29da6bf95c86e0b"
+  },
+  {
+   "path": "Spel/sprites/photo-room-inline.png",
+   "source": "sprites/photo-room-inline.png",
+   "bytes": 3969,
+   "sha256": "e709730b29fceb5196650d6ee690126a7b2ff779de4179c83a6dc36aa3c96360"
+  },
+  {
+   "path": "Spel/sprites/photo-room-vriendin.png",
+   "source": "sprites/photo-room-vriendin.png",
+   "bytes": 3983,
+   "sha256": "b090af0e160f7e905f3143bbf9b576172ba72a646af438e5da56bb5aa10bc2df"
+  },
+  {
+   "path": "Spel/sprites/photo-vriendin.webp",
+   "source": "sprites/photo-vriendin.webp",
+   "bytes": 1332092,
+   "sha256": "12142aecb64eb8c451233681d96ce41060ee66484fc8c4a016730c551231fed9"
+  },
+  {
+   "path": "Spel/sprites/player-prone.webp",
+   "source": "sprites/player-prone.webp",
+   "bytes": 19410,
+   "sha256": "d668abf4bd2504649dffbd773867b2ca94caa7a89c08e1d4c9bbd05ddaebbfa7"
+  },
+  {
+   "path": "Spel/sprites/player-sofa-clean.webp",
+   "source": "sprites/player-sofa-clean.webp",
+   "bytes": 566608,
+   "sha256": "1d8218d5bd0c431e5ab61b1921bfb7577094a4f9a2f0b3fcd1a984caba7d52f5"
+  },
+  {
+   "path": "Spel/sprites/player-sofa-sheet.png",
+   "source": "sprites/player-sofa-sheet.png",
+   "bytes": 1419342,
+   "sha256": "9ed4b7401103ed292b5e9f75e49e11af290c5a33d6e00cebfc55c3759c9805e6"
+  },
+  {
+   "path": "Spel/sprites/player-sofa.webp",
+   "source": "sprites/player-sofa.webp",
+   "bytes": 596914,
+   "sha256": "f214ba8e4ea568133397f43faf5f8e672e6feaf5af0bdbdf11edf164fa66bc17"
+  },
+  {
+   "path": "Spel/sprites/rugzak-camo.webp",
+   "source": "sprites/rugzak-camo.webp",
+   "bytes": 468560,
+   "sha256": "9ac675fd0ce56f44a795e3fbf7b822eb609a25afdd591de47c13cb57c866f11a"
+  },
+  {
+   "path": "Spel/sprites/rugzak-open-camo.webp",
+   "source": "sprites/rugzak-open-camo.webp",
+   "bytes": 392672,
+   "sha256": "01eec1637b8bf4e90e83231addd8c8b7344f2f72f6fb45f0fd19011b0dba2127"
+  },
+  {
+   "path": "Spel/sprites/side-transparent.webp",
+   "source": "sprites/side-transparent.webp",
+   "bytes": 619778,
+   "sha256": "ad8cfb1348657064031c473e10f1eaaa82b08a0a6e899b3b7c6933305e46eeaa"
+  },
+  {
+   "path": "Spel/sprites/sluisdam-map.webp",
+   "source": "sprites/sluisdam-map.webp",
+   "bytes": 290620,
+   "sha256": "dc390b574e6e9717482cc7a114411fc3be3d659b953de8530eedb750a9e4e652"
+  },
+  {
+   "path": "Spel/sprites/social-actions-clean.webp",
+   "source": "sprites/social-actions-clean.webp",
+   "bytes": 931932,
+   "sha256": "6379965f7593983c0f0601f66034a19c3e849f18009ede5e1514d87a55cf3e47"
+  },
+  {
+   "path": "Spel/sprites/social-actions.webp",
+   "source": "sprites/social-actions.webp",
+   "bytes": 971288,
+   "sha256": "76a66dc370e09a9300bdbf2f6f45ffd74ad63e4be3f31ae77cc2ec0066e027d6"
+  },
+  {
+   "path": "Spel/sprites/stationsbord-enkel.webp",
+   "source": "sprites/stationsbord-enkel.webp",
+   "bytes": 338686,
+   "sha256": "1910b24952ff191d36402725787867234497b046de95ed12bd6046e81f6c41f7"
+  },
+  {
+   "path": "Spel/sprites/ticket-machine-closeup.webp",
+   "source": "sprites/ticket-machine-closeup.webp",
+   "bytes": 108056,
+   "sha256": "5f0d9c923d9cad10537a883ecf7c678851841501c307a2b4cf23e4fc65b9de72"
+  },
+  {
+   "path": "Spel/sprites/top-transparent.webp",
+   "source": "sprites/top-transparent.webp",
+   "bytes": 523350,
+   "sha256": "6e70475ab3a0f8431ed33874501d9c6bb0d8c88720a3c5cab57fed247ca27bc8"
+  },
+  {
+   "path": "Spel/sprites/travel-social.png",
+   "source": "sprites/travel-social.png",
+   "bytes": 1465062,
+   "sha256": "fc4424d8fabbd9be42d7b5088806fbee24d86b20fe2a5e14fa25958f0ee1440c"
+  },
+  {
+   "path": "Spel/sprites/woonkamer-bios-pixelart.gif",
+   "source": "sprites/woonkamer-bios-pixelart.gif",
+   "bytes": 86471,
+   "sha256": "87216200d830ff61d5b6323072dc4a3e52221a8f3b11102b89970402629f9e3d"
+  },
+  {
+   "path": "Spel/sprites/youth-computer.webp",
+   "source": "sprites/youth-computer.webp",
+   "bytes": 220,
+   "sha256": "2ea34e9c198679f8a0909c5e65a65b6ea019314d82243616f813a694032d437c"
+  },
+  {
+   "path": "Spel/startscherm.js",
+   "source": "startscherm.js",
+   "bytes": 17800,
+   "sha256": "cd8fecc3496bfd68017d9c020ba4679ea4abdbd7280cd88d3aa9070f234479bd"
+  },
+  {
+   "path": "Spel/stationsbord-closeup.js",
+   "source": "stationsbord-closeup.js",
+   "bytes": 16621,
+   "sha256": "402ce295828575e92bdfacba82d3b2070235995f60dc6b91f5c2fafdf4855166"
+  },
+  {
+   "path": "Spel/testmenu.js",
+   "source": "testmenu.js",
+   "bytes": 6297,
+   "sha256": "2caa524c997eb1c52e2ee8eab024f223bdcae44ceb1402daf6f6863f124b03a2"
+  },
+  {
+   "path": "Spel/ticket-machine-content.js",
+   "source": "ticket-machine-content.js",
+   "bytes": 11310,
+   "sha256": "19f0c1427439e0ae7d486568c9e1cc0c94027982ec60659a86b93cc43c1d7d55"
+  },
+  {
+   "path": "Spel/ticket-machine-game.js",
+   "source": "ticket-machine-game.js",
+   "bytes": 3588,
+   "sha256": "0113019626b831ccda222176317195df388ccbe584826e2e426a7567666f3569"
+  },
+  {
+   "path": "Spel/trein-ritueel.js",
+   "source": "trein-ritueel.js",
+   "bytes": 5898,
+   "sha256": "caef230f23c22ef942dcdfe64c25aba24c10b1664448a4f5956a4611ea258e76"
+  },
+  {
+   "path": "Spel/wereld-presentatie.js",
+   "source": "wereld-presentatie.js",
+   "bytes": 3758,
+   "sha256": "b35d3657cd31e77de6a07dd2af0a660a20dcbe79e9bd383fe7ccd42866b78ba6"
+  }
+ ]
+}

@@ -1,0 +1,51 @@
+GANJA QUEST - COMPLEET SPEELPAKKET V5.1
+
+WINDOWS 11 - GEEN PYTHON NODIG
+1. Rechtsklik op de gedownloade ZIP en kies Alles uitpakken.
+2. Open de uitgepakte map en dubbelklik op START.html.
+3. F11 maakt de browser schermvullend; Escape opent het spelmenu.
+
+BELANGRIJK
+Niet starten vanuit de ZIP. Laat START.html en de map Spel bij elkaar.
+Alle benodigde illustraties, sprites, audio, vertalingen en v5-updates
+zitten in dit pakket. Geen eerdere bewaarpakketten of updates nodig.
+Je hoeft geen bestanden samen te voegen of scripts uit te voeren.
+
+VOORTGANG MEENEMEN
+Exporteer je save in de oude versie via het spelmenu: Download save.
+Importeer dat JSON-bestand via het spelmenu in deze nieuwe versie.
+Browseropslag is niet automatisch onderdeel van deze ZIP.
+Saves uit v5 blijven geldig: het saveformaat is niet gewijzigd.
+
+TAAL EN GELUID
+Nederlands en English via Instellingen. Japans is een redactionele beta.
+Geluid via startinstellingen of het pauzemenu; M schakelt geluid om.
+
+WAT IS ER NIEUW IN V5.1
+- Opgeruimd: twaalf scriptbestanden stonden dubbel (dezelfde code zit al
+  in Ganjagame-klassiek.html). Ze zijn verwijderd: 3,4 MB kleiner, zelfde spel.
+- Geluid: het ritueel is niet langer stil. Grinder, vloeitje, rollen en
+  aansteken hebben nu eigen effecten; er zijn twee nieuwe geluiden
+  (aansteker, trekje) bijgekomen in de bestaande audiomixer.
+- Vertaling: korte UI-labels die in het Engels nog Nederlands bleven zijn
+  aangevuld, en samengestelde regels (bijv. "Week 1 - Sluisdam") worden nu
+  deel voor deel vertaald.
+- PAKKET-MANIFEST.json is opnieuw berekend; alle bestanden zijn te
+  controleren met de SHA-256 hashes in dat bestand.
+
+DIT IS EEN SPEELPAKKET
+Unieke ontwikkelbronnen, uploads, werkvarianten en oude testhistorie
+blijven apart bewaard in de Drive-archiefmap en de bronwerkruimte.
+Dit pakket vervangt geen volledige ontwikkelbackup.
+
+TESTGRENZEN
+De huidige bronversie heeft een echte 115-stappenronde tot Mais doorlopen.
+Zie Spel/DESIGNCONTROLE-HELE-GAME.md voor testscope en beperkingen.
+Het uitgepakte pakket wordt afzonderlijk op laden en afhankelijkheden getest.
+Er is geen echte Windows 11/Edge-uitvoering op de testserver mogelijk.
+
+CREDITS
+Originele gesynthetiseerde spelmuziek; geen authentieke MT-32-emulatieclaim.
+Mais-optreden: Blind (Korn), aangeleverde MIDI-bewerking: Nincam;
+drums/bewerking: NeoSoleil. Niet-talige synthetische zangpartij.
+De gebruiker heeft toestemming voor de aangeleverde cover bevestigd.

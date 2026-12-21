@@ -1,0 +1,20 @@
+# Testgereedschap en build-uitvoer horen niet in de repo.
+node_modules/
+release/
+dist/
+google_drive/
+test/unmatched-*.json
+__pycache__/
+*.pyc
+
+# Grote mediabestanden staan in de Drive-map "final assets", niet in git.
+# De game blijft hier staan om te testen; dit houdt de repo licht.
+Spel/sprites/*.webp
+Spel/sprites/*.png
+Spel/sprites/*.gif
+Spel/achtergronden-herstel/*.webp
+Spel/assets/**/*.png
+Spel/assets/**/*.webp
+Spel/assets/fonts/*.ttf
+Spel/audio/**/*.mp3
+Spel/Opening-skatepark-stijlcorrectie.png

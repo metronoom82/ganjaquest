@@ -1,0 +1,297 @@
+<!doctype html><html lang="nl"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Het Ritueel — spriteproef</title><style>*{box-sizing:border-box}body{margin:0;background:#101911;color:#e8dfc3;font:14px system-ui}main{position:relative;max-width:1376px;margin:auto}#bg{display:block;width:100%}#joint{position:absolute;left:31%;top:57%;width:28%;height:auto;filter:drop-shadow(1px 5px 3px #0007);transform:scaleX(-1);animation:none}@keyframes settle{to{transform:translateY(-2px) scaleX(-1)}}footer{padding:12px 18px;max-width:1000px;margin:auto}button{font:inherit;background:#283a29;border:1px solid #8b9264;color:inherit;padding:6px 12px}@media(prefers-reduced-motion:reduce){#joint{animation:none}}
+[hidden]{display:none!important}
+#paperPack{position:absolute;left:63%;top:57%;width:14%;height:16%;padding:0;border:0;background:transparent;cursor:pointer;transform:rotate(0deg)}
+#paperPack:focus-visible{outline:2px solid #e5d983;outline-offset:3px}#paperPack:hover{background:#f9e6a008}
+#paper{position:absolute;left:31%;top:57%;width:28%;height:auto;filter:drop-shadow(1px 3px 2px #0005);pointer-events:none}
+footer p{margin:6px 0}footer button{margin-right:8px}
+
+#paper{pointer-events:auto;cursor:pointer;transform-origin:center;transition:transform .3s ease,opacity .25s ease}
+#timing{position:absolute;left:35%;top:79%;width:26%;height:10px;border:1px solid #b9bd8a77;background:#152017dc;border-radius:2px;pointer-events:none}
+#zone{position:absolute;left:40%;width:20%;height:100%;background:#bcc98b99}
+#needle{position:absolute;top:-4px;bottom:-4px;width:2px;background:#f1e9cf;left:0}
+#paper:focus-visible{outline:1px solid #d8d8a4;outline-offset:5px}
+#joint{pointer-events:none}
+
+#paper path{transition:d .28s ease,fill .2s ease,opacity .2s ease}
+#paper.good{filter:drop-shadow(0 0 4px #c4ce8c99)}#paper.miss{animation:wobble .22s linear}
+#timing.good{border-color:#d1e0a4}#timing.miss{border-color:#b68a67}
+@keyframes wobble{25%{translate:-3px 0}75%{translate:3px 0}}
+#progress{position:absolute;left:42%;top:82%;display:flex;gap:9px;pointer-events:none}
+#progress i{width:6px;height:6px;border:1px solid #cac8a580;border-radius:50%;background:#152017}
+#progress i[data-result="raak"]{background:#c0cd8e}#progress i[data-result="naast"]{background:#b48768}
+@media(prefers-reduced-motion:reduce){#paper path{transition:none}#paper.miss{animation:none}}
+
+#joint{top:59.1%;opacity:0;transition:opacity 420ms ease-in-out;transform:scaleX(-1);animation:none}
+#paper.resolving{pointer-events:none;filter:drop-shadow(1px 3px 2px #0005)}
+@media(prefers-reduced-motion:reduce){#joint,#paper{transition:none!important}}
+#rolling{position:absolute;left:31%;top:56.1%;width:28%;height:auto;transform:scaleX(-1);pointer-events:none;filter:drop-shadow(1px 3px 2px #0005);transition:opacity 420ms ease-in-out}
+#rolling{transform:none!important;opacity:1!important;transition:none!important;pointer-events:auto;cursor:pointer}#rolling:focus-visible{outline:1px solid #d8d8a4;outline-offset:3px}#rolling.good{filter:drop-shadow(0 0 4px #c4ce8c99)}#rolling.miss{animation:wobble .22s linear}@media(prefers-reduced-motion:reduce){#rolling.miss{animation:none}}
+#lighterWheel,#lighterGas{position:absolute;padding:0;border:0;background:transparent;touch-action:none;cursor:pointer;border-radius:50%;}
+#lighterWheel{left:65.7%;top:50.8%;width:3%;height:4.4%}
+#lighterGas{left:64.5%;top:54.7%;width:3.2%;height:3.7%}
+#lighterWheel:disabled,#lighterGas:disabled{cursor:default}
+#lighterWheel:focus-visible,#lighterGas:focus-visible{outline:1px solid #eadca5;outline-offset:2px}
+#lighterFlame{position:absolute;left:66.5%;top:45.2%;width:2.6%;height:8%;pointer-events:none;filter:drop-shadow(0 0 5px #f5b84b88);transform-origin:50% 100%;animation:flameWaver .17s ease-in-out infinite alternate}
+#lighterSpark{position:absolute;left:66%;top:50.3%;width:3%;height:4%;pointer-events:none}
+@keyframes flameWaver{to{transform:scaleX(.88) scaleY(1.04) rotate(2deg)}}
+@media(prefers-reduced-motion:reduce){#lighterFlame{animation:none}}
+
+#lighterPickup{position:absolute;left:57.5%;top:50.3%;width:12%;height:11%;padding:0;border:0;background:transparent;cursor:pointer}#lighterPickup:disabled{pointer-events:none}
+#lighterRig{position:absolute;left:73%;top:34%;width:14%;aspect-ratio:120/280;filter:drop-shadow(4px 6px 5px #0009);z-index:5}
+#lighterArt{display:block;width:100%;height:100%;pointer-events:none}
+#lighterRig #lighterWheel{left:15%;top:2%;width:39%;height:17%;cursor:ns-resize}
+#lighterRig #lighterGas{left:54%;top:18%;width:37%;height:14%}
+#lighterRig #lighterFlame{left:51%;top:-18%;width:30%;height:29%}
+#lighterRig #lighterSpark{left:14%;top:0%;width:40%;height:20%}
+#putLighterBack{position:absolute;right:-12%;top:0;border:1px solid #a8a37b66;background:#162117;color:#e6dfc2;border-radius:3px;padding:2px 7px;font:16px system-ui;cursor:pointer}
+#lighterRig #lighterWheel:hover{background:#e6ddb112}#lighterRig #lighterGas:hover{background:#e6ddb118}
+#lighterRig.is-pressing #lighterArt{translate:0 1px}
+
+#lighterRig{left:65%;top:48%;width:26%;aspect-ratio:700/393}
+#lighterArt{object-fit:contain}
+#lighterRig #lighterWheel{left:88%;top:16%;width:12%;height:18%;cursor:ns-resize}
+#lighterRig #lighterGas{left:85%;top:34%;width:12%;height:18%}
+#lighterRig #lighterFlame{left:77%;top:-21%;width:13%;height:41%}
+#lighterRig #lighterSpark{left:87%;top:10%;width:14%;height:25%}
+#lighterRig.sparking #lighterArt{filter:brightness(1.06)}
+#putLighterBack{right:-5%;top:-9%}
+
+/* Exact crop and coordinates from the approved background: no duplicate or camera change. */
+#lighterRig{left:57.0494%;top:50.1302%;width:12.3547%;aspect-ratio:170/90;filter:none}
+#lighterRig #lighterArt{width:100%;height:100%;object-fit:fill;translate:none!important}
+#lighterRig.sparking #lighterArt{filter:none}
+#lighterRig #lighterWheel{left:83%;top:13%;width:17%;height:31%}
+#lighterRig #lighterGas{left:77%;top:37%;width:23%;height:32%}
+#lighterRig #lighterFlame{left:69%;top:-45%;width:17%;height:65%}
+#lighterRig #lighterSpark{left:79%;top:5%;width:25%;height:40%}
+#putLighterBack{right:-18%;top:-23%;font-size:12px}
+
+#lighterVacancy{position:absolute;left:56.686%;top:49.479%;width:13.445%;height:auto;pointer-events:none}
+#lighterRig{left:55.4%;top:60.2%;width:12.3547%;aspect-ratio:170/90;filter:drop-shadow(1px 3px 2px #0005)}
+#lighterRig #lighterArt{transform:scaleX(-1)}
+#lighterRig #lighterWheel{left:0%;top:13%;width:18%;height:31%}
+#lighterRig #lighterGas{left:0%;top:37%;width:23%;height:32%}
+#lighterRig #lighterFlame{left:9%;top:-10%;width:17%;height:30%;transform:rotate(-78deg);transform-origin:50% 100%;animation:none}
+#lighterRig #lighterSpark{left:-3%;top:6%;width:25%;height:40%}
+#putLighterBack{right:-12%;top:15%}
+
+/* Lighter held upright: ignition head above the red body. */
+#lighterRig{left:54.3%;top:63%;width:12.3547%;aspect-ratio:170/90;transform:rotate(69deg);transform-origin:18% 26%}
+#lighterRig #lighterFlame{left:9%;top:-13%;width:17%;height:42%;transform:rotate(-69deg);transform-origin:50% 100%;animation:none}
+#putLighterBack{transform:rotate(-69deg);right:0%;top:100%}
+
+/* Purpose-drawn frontal upright lighter, not a rotated tabletop sprite. */
+#lighterRig{left:54.8%;top:65%;width:4.8%;aspect-ratio:260/650;transform:none;filter:drop-shadow(2px 3px 2px #0005)}
+#lighterRig #lighterArt{transform:none;object-fit:fill}
+#lighterRig #lighterWheel{left:34%;top:0%;width:42%;height:15%}
+#lighterRig #lighterGas{left:63%;top:12%;width:37%;height:15%}
+#lighterRig #lighterFlame{left:6%;top:-17%;width:35%;height:23%;transform:none;animation:none}
+#lighterRig #lighterSpark{left:28%;top:-5%;width:49%;height:18%}
+#putLighterBack{transform:none;right:-55%;top:30%}
+
+#jointEmber{position:absolute;left:55.65%;top:61.35%;width:.65%;height:3.5%;border-radius:40% 55% 45% 35%;pointer-events:none;background:radial-gradient(ellipse at 50% 60%,#ffc77a 0%,#d96b30 30%,#923d23 65%,#493c2b 95%);box-shadow:0 0 5px #e97b3340;animation:emberPulse 3.8s ease-in-out infinite;z-index:3}
+#jointEmber.heating{filter:brightness(1.4);box-shadow:0 0 8px #ffae5855}
+#jointSmoke{position:absolute;left:55.7%;top:61.5%;width:1.3%;height:1%;pointer-events:none;z-index:4}
+#jointSmoke i{position:absolute;bottom:0;left:20%;width:90%;height:55px;border-left:2px solid #c8c7af;filter:blur(2px);border-radius:50%;opacity:0;transform-origin:bottom;animation:smokeDrift 5.4s linear infinite}
+#jointSmoke i:nth-child(2){animation-delay:1.8s}#jointSmoke i:nth-child(3){animation-delay:3.6s}
+@keyframes emberPulse{0%,100%{opacity:.72}50%{opacity:1}}
+@keyframes smokeDrift{0%{opacity:0;transform:translate(0,0) scale(.35) rotate(-9deg)}15%{opacity:.2}55%{opacity:.14;transform:translate(-8px,-38px) scale(.9) rotate(14deg)}100%{opacity:0;transform:translate(13px,-95px) scale(1.7) rotate(-12deg)}}
+@media(prefers-reduced-motion:reduce){#jointEmber{animation:none}#jointSmoke i{animation:none;opacity:.12;transform:translateY(-15px);height:35px}#jointSmoke i:nth-child(n+2){display:none}}
+
+#jointMotion{position:absolute;inset:0;pointer-events:none;transform-origin:34% 63%;z-index:3}
+#jointMotion #rolling{pointer-events:auto}#jointMotion.is-lit #rolling{cursor:pointer}
+#jointMotion.taking-draw{animation:takeDraw 3.4s ease-in-out both}
+#jointMotion.taking-draw #jointEmber{filter:brightness(1.65);box-shadow:0 0 10px #f7a04b90}
+#exhaleSmoke{position:absolute;left:37%;top:75%;width:25%;height:16%;pointer-events:none;z-index:7}
+#exhaleSmoke i{position:absolute;left:30%;bottom:0;width:38%;height:70%;border-radius:50%;background:radial-gradient(ellipse,#c3c2b44a, #bbbca620 40%,transparent 70%);filter:blur(7px);opacity:0;animation:exhaleCloud 3.6s ease-out both}
+#exhaleSmoke i:nth-child(2){animation-delay:.3s;left:45%}#exhaleSmoke i:nth-child(3){animation-delay:.65s;left:20%}
+@keyframes takeDraw{0%,100%{transform:translate(0,0) scale(1)}30%,65%{transform:translate(0,17%) scale(1.6)}}
+@keyframes exhaleCloud{0%{opacity:0;transform:translate(0,0) scale(.35)}18%{opacity:.65}100%{opacity:0;transform:translate(25%,-150%) scale(2.4)}}
+@media(prefers-reduced-motion:reduce){#jointMotion.taking-draw{animation:none}#exhaleSmoke i{animation:none;opacity:.12}}
+
+#ashtray{position:absolute;left:30%;top:48.4%;width:33%;height:23%;pointer-events:none;filter:drop-shadow(1px 4px 3px #0006);z-index:1}
+#fallenAsh{position:absolute;left:30%;top:53%;width:33%;height:19%;pointer-events:none;z-index:2}
+
+/* Rest inside the bowl, not across its front wall. */
+#jointMotion{transform:none}
+#jointMotion.in-ashtray{transform:translate(2%,-4%)}
+@keyframes takeDraw{0%,100%{transform:translate(2%,-4%) scale(1)}30%,65%{transform:translate(0,17%) scale(1.6)}}
+#jointEmber{left:55.65%;top:61.75%;width:.48%;height:2.65%;border-radius:0;background:transparent url("assets/ritueel/brandpunt-realistisch.png") center/100% 100% no-repeat;box-shadow:none;animation:coalBreathe 5s ease-in-out infinite;filter:brightness(.8)}
+#jointEmber.heating{filter:brightness(1.12);box-shadow:none}
+#jointMotion.taking-draw #jointEmber{filter:brightness(1.35) saturate(1.15);box-shadow:none}
+@keyframes coalBreathe{0%,100%{opacity:.78}50%{opacity:.98}}
+#lighterRig{left:56.8%;top:61%}
+@media(prefers-reduced-motion:reduce){#jointEmber{animation:none}}
+
+#placeJoint[hidden]{display:none!important}
+#placeJoint{position:fixed;bottom:16px;right:115px;z-index:25;padding:9px 13px;background:#293325;color:#eee4bf;border:1px solid #a59a6b;border-radius:4px;cursor:pointer}
+#placementPanel{position:fixed;left:16px;top:16px;z-index:30;max-width:340px;padding:14px;background:#182017f2;border:1px solid #a59a6b;border-radius:5px;color:#eee4bf;font:14px/1.5 system-ui;box-shadow:0 4px 20px #0008;text-align:left}
+#placementPanel p{margin:7px 0}#placementPanel button{padding:6px 9px;margin-top:9px;cursor:pointer}#placementValues{font:13px monospace;user-select:all}
+#jointPlacement{position:absolute;inset:0;pointer-events:none;transform-origin:48% 59%;z-index:3}
+#jointPlacement.editing #rolling{cursor:move;touch-action:none;outline:1px dashed #e8dba5;outline-offset:4px}
+#jointPlacement.editing #jointMotion{animation:none!important}
+
+#jointPlacement.settling,#jointPlacement.settling #jointMotion{transition:transform 1.25s cubic-bezier(.35,.05,.25,1)}
+#ashtray.arriving,#fallenAsh.arriving{animation:trayAppear .55s ease-out both}
+@keyframes trayAppear{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){#jointPlacement.settling,#jointPlacement.settling #jointMotion{transition:none}#ashtray.arriving,#fallenAsh.arriving{animation:none}}
+
+#jointPlacement{transition:transform .65s ease-in-out}
+#jointPlacement.draw-horizontal{transform:translate(0,0) rotate(0deg)!important}
+#jointPlacement.editing{transition:none}
+@media(prefers-reduced-motion:reduce){#jointPlacement{transition:none}}
+
+#ritualThought{position:absolute;left:23%;bottom:13%;width:54%;margin:0;text-align:center;pointer-events:none;z-index:9;color:#eadfc5;font:italic clamp(14px,1.4vw,20px)/1.5 Georgia,serif;text-shadow:0 2px 4px #000,0 0 12px #111;animation:thoughtAppear 1s ease-out both}
+@keyframes thoughtAppear{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){#ritualThought{animation:none}}
+html:lang(ja) body,html:lang(ja) button,html:lang(ja) select{font-family:"Yu Gothic","Hiragino Kaku Gothic ProN","Noto Sans CJK JP",Meiryo,system-ui,sans-serif;line-height:1.55}html:lang(ja) #storyText,html:lang(ja) #wieltjePanel{overflow-wrap:anywhere;word-break:normal}</style><main><img id="bg" src="assets/ritueel/tafel-frontaal.png" alt="Geschilderd tafeldecor"><img hidden id="joint" src="assets/ritueel/joint-los.png" alt="Losse realistische joint-sprite"><svg id="paper" tabindex="0" role="button" hidden viewBox="0 0 400 100" aria-label="Vloeitje — klik voor timing"><defs><linearGradient id="p" x2="0" y2="1"><stop stop-color="#f1e7cd" stop-opacity=".9"/><stop offset=".48" stop-color="#cfc3a3" stop-opacity=".72"/><stop offset="1" stop-color="#e9dfc2" stop-opacity=".88"/></linearGradient><linearGradient id="rollShade" x2="0" y2="1"><stop stop-color="#ece1c3"/><stop offset=".48" stop-color="#b4a789"/><stop offset="1" stop-color="#84785d"/></linearGradient><pattern id="f" width="9" height="5" patternUnits="userSpaceOnUse"><path d="M0 1h4m2 3h3" stroke="#fff4d6" stroke-opacity=".2" stroke-width=".5"/></pattern></defs><path id="sheetBase" d="M18 13L378 15L392 82L5 79Z" fill="url(#p)" stroke="#e2d7b8" stroke-opacity=".65"/><path id="paperTexture" d="M18 13L378 15L392 82L5 79Z" fill="url(#f)"/><path id="foldShadow" d="M12 54L386 56" fill="none" stroke="#84765b" stroke-opacity=".25" stroke-width="2"/><path id="frontFold" d="M5 79L392 82L391 81L6 78Z" fill="url(#rollShade)" stroke="#e2d7b8" stroke-opacity=".6"/><path id="gumEdge" d="M18 13L378 15L380 24L16 22Z" fill="#eee4bf" opacity=".45"/></svg><button id="paperPack" aria-label="Pak een vloeitje uit het Smoking Blue-pakje" title="Pak een vloeitje"></button><canvas tabindex="0" role="button" id="rolling" width="560" height="160" hidden aria-label="Rolanimatie"></canvas><div id="timing" hidden aria-hidden="true"><span id="zone"></span><span id="needle"></span></div><div id="progress" hidden aria-hidden="true"><i></i><i></i><i></i></div><button id="lighterPickup" disabled aria-label="Pak de rode aansteker" title="Pak de aansteker"></button><img id="ashtray" hidden src="assets/ritueel/asbak.png" alt="Geschilderde keramische asbak"><canvas id="fallenAsh" width="440" height="140" hidden aria-hidden="true"></canvas><div id="jointEmber" hidden aria-hidden="true"></div><div id="jointSmoke" hidden aria-hidden="true"><i></i><i></i><i></i></div><img id="lighterVacancy" hidden src="assets/ritueel/lege-aanstekerplek.png" alt=""><section id="lighterRig" hidden aria-label="Aansteker close-up"><img id="lighterArt" src="assets/ritueel/aansteker-frontaal.png" alt="Geschilderde rode wegwerpaansteker"><button id="lighterWheel" disabled aria-label="Draai het wieltje met je muiswiel" title="Muiswiel draaien"></button><button id="lighterGas" disabled aria-label="Houd het gasknopje ingedrukt" title="Linkermuisknop vasthouden"></button><svg id="lighterSpark" hidden viewBox="0 0 50 50" aria-hidden="true"><path d="M25 3L28 20L44 10L32 25L48 29L30 30L32 47L23 32L8 43L19 27L3 22L21 21Z" fill="#ffe4a0"/></svg><svg id="lighterFlame" hidden viewBox="0 0 40 100" aria-hidden="true"><path d="M20 97C-6 89 8 53 16 8C18 39 42 57 35 83Q31 98 20 97" fill="#f5bb50"/><path d="M20 95C6 87 13 64 20 40C20 61 33 75 27 90Z" fill="#fff1b3"/><path d="M15 96Q13 83 20 78Q27 86 25 97Z" fill="#718ed2"/></svg><button id="putLighterBack" aria-label="Leg aansteker terug">×</button></section></main><footer><strong>Het Ritueel — interactieproef</strong><p id="status" aria-live="polite">Klik op het Smoking Blue-pakje om een vloeitje neer te leggen.</p><button id="reset">Opnieuw</button><button id="placeJoint" type="button" hidden>Joint plaatsen</button><aside id="placementPanel" hidden><strong>Joint plaatsen</strong><p>Sleep de joint naar de juiste plek. Muiswiel = draaien.<br>Pijltjes = verplaatsen · Shift + pijltjes = draaien.</p><label for="placementAngle">Draaien: </label><input id="placementAngle" type="range" min="-180" max="180" step="1" value="0" style="width:190px;vertical-align:middle"><br><button type="button" id="rotateLeft">↶ 5°</button> <button type="button" id="rotateRight">↷ 5°</button><br><output id="placementValues"></output><br><button id="placementSave">Plaatsing bewaren</button> <button id="placementCancel">Annuleren</button><p id="placementNote">Geef de positie en hoek aan mij door als hij goed ligt.</p></aside></footer><script src="ritueel-locaties.js?v=19"></script><script>
+(()=>{'use strict';
+const presentationProfile=window.ritualLocations.preview(new URLSearchParams(location.search).get('location')||(new URLSearchParams(location.search).get('opening')==='1'?'skate-opening':'home'));
+document.querySelector('main').dataset.ritualLocation=presentationProfile.id;
+document.getElementById('bg').src=presentationProfile.background;
+const inGame=new URLSearchParams(location.search).get('ingame')==='1';
+let ritualOutput=null,closingAudio=false;
+const outsideOpening=['lap','standing'].includes(presentationProfile.mode);
+let openingInterrupted=false;
+function hostSettings(){try{return inGame&&parent!==window?(presentationProfile.id==='skate-later'?parent.skateRitual:presentationProfile.id==='metal'?parent.metalRitual:presentationProfile.id==='train-permitted'?parent.trainRitual:presentationProfile.id==='rave'?parent.raveRitual:presentationProfile.id==='camping'?parent.campingRitual:presentationProfile.id==='cafe'?parent.cafeRitual:parent.homeRitual)?.settings():null}catch{return null}}
+
+const canvas=document.getElementById('rolling'),ctx=canvas.getContext('2d'),status=document.getElementById('status'),meter=document.getElementById('timing'),needle=document.getElementById('needle'),pack=document.getElementById('paperPack'),dots=document.getElementById('progress'),image=new Image();
+image.src='assets/ritueel/rollen-sprites-10.png';let burnPixels=0,drawCount=0,spent=false;
+let phase='empty',index=0,step=0,scores=[],raf=0,timer=null,feedback=null,startTime=0;
+function draw(n){if(phase==='animating')foley('paper');index=n;canvas.dataset.frame=n+1;ctx.clearRect(0,0,560,160);if(image.complete&&image.naturalWidth)ctx.drawImage(image,(n%5)*560,Math.floor(n/5)*160,560,160,0,0,560,160);if(n===9&&burnPixels){const edge=512-burnPixels;ctx.clearRect(edge,0,560-edge,160);ctx.save();ctx.globalCompositeOperation='source-atop';ctx.fillStyle='#514d40';ctx.fillRect(edge-7,45,7,70);for(let j=0;j<170;j++){const v=58+(j*47%105);ctx.fillStyle='rgba('+v+','+(v-3)+','+(v-12)+',.85)';ctx.fillRect(edge-8+(j*13%8),50+(j*17%60),.6+(j%3)*.5,.6+(j%4)*.4)}for(let j=0;j<20;j++){ctx.clearRect(edge-1-(j%2),50+j*3,3,1)}ctx.restore()}}image.onload=()=>draw(index);
+function reset(){if(editingPlacement)closePlacement();burnPixels=0;drawCount=0;spent=false;resetLighter();cancelAnimationFrame(raf);clearTimeout(timer);clearTimeout(feedback);phase='empty';applyPlacement();step=0;scores=[];draw(0);canvas.hidden=true;canvas.classList.remove('good','miss');meter.hidden=true;dots.hidden=true;dots.querySelectorAll('i').forEach(e=>delete e.dataset.result);pack.disabled=false;status.textContent='Klik op het Smoking Blue-pakje om een vloeitje neer te leggen.'}
+function position(t){return (Math.sin((t-startTime)/470)+1)/2}
+function tick(t){if(phase!=='timing')return;needle.style.left=position(t)*100+'%';raf=requestAnimationFrame(tick)}
+function resume(){phase='timing';startTime=performance.now();meter.hidden=false;status.textContent='Moment '+(step+1)+' van 3 — klik of druk Spatie in het lichte vak.';raf=requestAnimationFrame(tick)}
+function playTo(target){phase='animating';cancelAnimationFrame(raf);meter.hidden=true;function next(){if(phase!=='animating')return;if(index<target){draw(index+1);timer=setTimeout(next,220);return}if(step===3){phase='done';applyPlacement();wheel.disabled=false;gas.disabled=false;pickup.disabled=false;rig.hidden=false;vacancy.hidden=false;status.textContent='Klaar — '+scores.filter(v=>v==='raak').length+'/3 raak. Beweeg je muis boven de aansteker en draai je muiswiel. Houd daarna links ingedrukt op het zwarte knopje.'}else resume()}next()}
+function hit(){if(phase==='ready'){dots.hidden=false;if(index===0)draw(1);resume();return}if(phase!=='timing')return;const good=Math.abs(position(performance.now())-.5)<=.10;scores.push(good?'raak':'naast');dots.children[step].dataset.result=good?'raak':'naast';step++;canvas.classList.remove('good','miss');void canvas.offsetWidth;canvas.classList.add(good?'good':'miss');clearTimeout(feedback);feedback=setTimeout(()=>canvas.classList.remove('good','miss'),350);status.textContent=good?'Raak.':'Net ernaast.';playTo([0,3,6,9][step])}
+pack.onclick=()=>{if(phase!=='empty')return;foley('paper');phase='ready';pack.disabled=true;canvas.hidden=false;draw(0);canvas.focus();status.textContent='Vloeitje ligt klaar. Klik of druk Spatie om te beginnen.'};canvas.onclick=()=>{if(editingPlacement)return;if(phase==='done')takeDraw();else hit()};
+document.addEventListener('keydown',e=>{if(editingPlacement)return;if(e.key==='Escape'){reset();pack.focus()}else if([' ','Enter'].includes(e.key)&&e.target===canvas){e.preventDefault();if(phase==='done')takeDraw();else hit()}});document.getElementById('reset').onclick=reset;
+const wheel=document.getElementById('lighterWheel'),gas=document.getElementById('lighterGas'),flame=document.getElementById('lighterFlame'),spark=document.getElementById('lighterSpark'),rig=document.getElementById('lighterRig'),pickup=document.getElementById('lighterPickup'),vacancy=document.getElementById('lighterVacancy');
+let wheelAngle=0,armedUntil=0,wheelStart=null,sparkTimer=null,expiryTimer=null,audio=null,holding=false;
+// Original procedural foley: filtered noise, no borrowed recordings or voices.
+const activeFoley=new Set();
+function stopFoley(){for(const source of activeFoley){try{source.stop()}catch{}}activeFoley.clear()}
+function foley(kind){const host=hostSettings();if(closingAudio||document.hidden||host?.muted)return;try{audio||=new(window.AudioContext||window.webkitAudioContext)();audio.resume().catch(()=>{});const cfg={paper:[.19,1900,.045,1.5],wheel:[.12,3100,.065,2.5],click:[.045,650,.12,1],step:[.16,170,.1,.8],inhale:[1.5,820,.035,.65],exhale:[2.1,1150,.045,.55]}[kind];if(!cfg)return;const[d,f,rawVolume,q]=cfg,volume=rawVolume*(host?host.volume:1),n=Math.ceil(audio.sampleRate*d),buffer=audio.createBuffer(1,n,audio.sampleRate),data=buffer.getChannelData(0);for(let i=0;i<n;i++){let t=i/audio.sampleRate,envelope;if(kind==='paper')envelope=.25+.75*Math.pow(Math.sin(t*75),4);else if(kind==='wheel')envelope=.25+.75*Math.pow(Math.sin(t*260),8);else if(kind==='click')envelope=Math.exp(-t*100);else envelope=.8+.2*Math.sin(t*9);data[i]=(Math.random()*2-1)*envelope}const source=audio.createBufferSource(),filter=audio.createBiquadFilter(),gain=audio.createGain();source.buffer=buffer;filter.type='bandpass';filter.frequency.value=f;filter.Q.value=q;source.connect(filter);filter.connect(gain);if(!ritualOutput){ritualOutput=audio.createGain();ritualOutput.connect(audio.destination)}gain.connect(ritualOutput);const now=audio.currentTime,fade=(kind==='inhale'||kind==='exhale')?.3:.006;gain.gain.setValueAtTime(0,now);gain.gain.linearRampToValueAtTime(volume,now+fade);gain.gain.setValueAtTime(volume,now+d*.6);gain.gain.linearRampToValueAtTime(0,now+d);activeFoley.add(source);source.onended=()=>{activeFoley.delete(source);source.disconnect();filter.disconnect();gain.disconnect()};source.start();source.stop(now+d+.02)}catch{}}
+function sound(turn){foley(turn?'wheel':'click')}
+const ember=document.getElementById('jointEmber'),smoke=document.getElementById('jointSmoke');
+const ashtray=document.getElementById('ashtray'),fallenAsh=document.getElementById('fallenAsh'),ashCtx=fallenAsh.getContext('2d');
+function scatterAsh(){ashCtx.clearRect(0,0,440,140);for(let k=0;k<drawCount*24;k++){const x=120+((k*73)%170),y=55+((k*37)%34),v=65+(k*29%65);ashCtx.fillStyle='rgba('+v+','+(v-2)+','+(v-9)+',.72)';ashCtx.beginPath();ashCtx.ellipse(x,y,.4+(k%4)*.35,.3+(k%3)*.23,k,0,Math.PI*2);ashCtx.fill()}}
+let settling=false,transferTimer=null,settleTimer=null;
+let ignitionTimer=null,jointLit=false;
+const motion=document.createElement('div');motion.id='jointMotion';canvas.before(motion);motion.append(canvas,ember,smoke);
+const placement=document.createElement('div');placement.id='jointPlacement';motion.before(placement);placement.append(motion);
+let editingPlacement=false,placementDrag=null,pose={...(presentationProfile.jointPose||{x:0,y:0,angle:0})},savedPose={...(presentationProfile.jointPose||{x:0,y:0,angle:0})};
+const panel=document.getElementById('placementPanel'),values=document.getElementById('placementValues');
+const placementStorageKey=presentationProfile.id==='home'?'ritueel-joint-plaatsing-v1':'ritueel-joint-plaatsing-'+presentationProfile.id+'-v1';
+try{const v=JSON.parse(localStorage.getItem(placementStorageKey));if(!inGame&&new URLSearchParams(location.search).get('plaatsing')==='1'&&v&&['x','y','angle'].every(k=>Number.isFinite(v[k])))pose={x:v.x,y:v.y,angle:v.angle}}catch{}
+function applyPlacement(){if(outsideOpening){placement.classList.toggle('outside-held',jointLit||phase==='interrupted');placement.style.transform='none';return}document.getElementById('placementAngle').value=pose.angle;placement.style.transform=(jointLit||spent||editingPlacement)?'translate('+pose.x+'%,'+pose.y+'%) rotate('+pose.angle+'deg)':'none';values.textContent='X: '+pose.x.toFixed(2)+'% · Y: '+pose.y.toFixed(2)+'% · hoek: '+pose.angle.toFixed(1)+'°';}
+function closePlacement(){editingPlacement=false;if(!jointLit&&!spent){motion.classList.remove('in-ashtray');ashtray.hidden=true;fallenAsh.hidden=true;}placementDrag=null;panel.hidden=true;placement.classList.remove('editing');applyPlacement()}
+document.getElementById('placementAngle').oninput=e=>{pose.angle=Number(e.target.value);applyPlacement()};document.getElementById('rotateLeft').onclick=()=>{pose.angle=Math.max(-180,pose.angle-5);applyPlacement()};document.getElementById('rotateRight').onclick=()=>{pose.angle=Math.min(180,pose.angle+5);applyPlacement()};
+applyPlacement();
+const placementToolEnabled=new URLSearchParams(location.search).get('plaatsing')==='1';document.getElementById('placeJoint').hidden=!placementToolEnabled;
+document.getElementById('placeJoint').onclick=()=>{if(editingPlacement)return;stopDraw();extinguish();clearTimeout(expiryTimer);savedPose={...pose};if(phase!=='done'){reset();cancelAnimationFrame(raf);clearTimeout(timer);phase='done';step=3;draw(9);canvas.hidden=false;pack.disabled=true;meter.hidden=true;dots.hidden=true;motion.classList.add('in-ashtray');ashtray.hidden=false;fallenAsh.hidden=false;pickup.disabled=false;wheel.disabled=false;gas.disabled=false;}rig.hidden=true;vacancy.hidden=true;editingPlacement=true;motion.classList.add('in-ashtray');ashtray.hidden=false;fallenAsh.hidden=false;placement.classList.add('editing');panel.hidden=false;applyPlacement();canvas.focus();status.textContent='Plaatsingsmodus: sleep de joint en draai met je muiswiel.'};
+document.getElementById('placementSave').onclick=()=>{closePlacement();try{localStorage.setItem(placementStorageKey,JSON.stringify(pose));status.textContent='Plaatsing lokaal bewaard. '+values.textContent+' — geef deze waarden aan mij door.'}catch{status.textContent='Plaatsing toegepast voor deze sessie. '+values.textContent}};
+document.getElementById('placementCancel').onclick=()=>{pose={...savedPose};closePlacement();status.textContent='Plaatsing geannuleerd.'};
+canvas.addEventListener('pointerdown',e=>{if(!editingPlacement||e.button!==0)return;e.preventDefault();const b=placement.parentElement.getBoundingClientRect();placementDrag={id:e.pointerId,x:e.clientX,y:e.clientY,px:pose.x,py:pose.y,w:b.width,h:b.height};canvas.setPointerCapture(e.pointerId)});
+canvas.addEventListener('pointermove',e=>{if(!placementDrag||e.pointerId!==placementDrag.id)return;pose.x=Math.max(-30,Math.min(30,placementDrag.px+(e.clientX-placementDrag.x)/placementDrag.w*100));pose.y=Math.max(-30,Math.min(30,placementDrag.py+(e.clientY-placementDrag.y)/placementDrag.h*100));applyPlacement()});
+canvas.addEventListener('pointerup',()=>placementDrag=null);canvas.addEventListener('pointercancel',()=>placementDrag=null);
+canvas.addEventListener('wheel',e=>{if(!editingPlacement)return;e.preventDefault();e.stopPropagation();pose.angle=Math.max(-180,Math.min(180,pose.angle+Math.sign(e.deltaY)*(e.shiftKey?.25:1)));applyPlacement()},{passive:false});
+document.addEventListener('keydown',e=>{if(!editingPlacement)return;if(e.key==='Escape'){pose={...savedPose};closePlacement();return}if(['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(e.key)){e.preventDefault();if(e.shiftKey)pose.angle+=(e.key==='ArrowLeft'||e.key==='ArrowUp')?-1:1;else if(e.key==='ArrowLeft')pose.x-=.1;else if(e.key==='ArrowRight')pose.x+=.1;else if(e.key==='ArrowUp')pose.y-=.1;else pose.y+=.1;applyPlacement()}},true);
+const exhale=document.createElement('div');exhale.id='exhaleSmoke';exhale.hidden=true;exhale.setAttribute('aria-hidden','true');exhale.innerHTML='<i></i><i></i><i></i>';motion.after(exhale);
+let drawing=false,drawTimers=[];
+function advanceBurn(){if(spent)return;drawCount++;burnPixels=Math.min(presentationProfile.burn.maxPixels,drawCount*presentationProfile.burn.pixelsPerDraw);spent=drawCount>=presentationProfile.drawLimit;scatterAsh();const shift=burnPixels/560*28;ember.style.left=(presentationProfile.emberAnchor-shift)+'%';smoke.style.left=(presentationProfile.smokeAnchor-shift)+'%';rig.style.left=(presentationProfile.lighterAnchor-(outsideOpening?0:shift))+'%';draw(9);if(spent){jointLit=false;ember.hidden=true;smoke.hidden=true;motion.classList.remove('is-lit');canvas.setAttribute('aria-label','Uitgedoofd peukje');pickup.disabled=true;wheel.disabled=true;gas.disabled=true;}}
+function stopDraw(){stopFoley();drawTimers.forEach(clearTimeout);drawTimers=[];drawing=false;placement.classList.remove('draw-horizontal');motion.classList.remove('taking-draw');exhale.hidden=true;}
+function takeDraw(){if(editingPlacement||settling||openingInterrupted)return;if(phase!=='done'||!jointLit||spent||drawing||document.hidden)return;drawing=true;if(inGame)thought.hidden=true;placement.classList.add('draw-horizontal');armedUntil=0;clearTimeout(expiryTimer);extinguish();rig.hidden=true;vacancy.hidden=true;foley('inhale');status.textContent='Je neemt een trekje…';motion.classList.remove('taking-draw');void motion.offsetWidth;motion.classList.add('taking-draw');
+drawTimers.push(setTimeout(()=>{exhale.hidden=false;foley('exhale');status.textContent='Je blaast rustig uit.'},2400));
+drawTimers.push(setTimeout(()=>{advanceBurn()},1800));
+drawTimers.push(setTimeout(()=>{motion.classList.remove('taking-draw');placement.classList.remove('draw-horizontal')},3400));
+drawTimers.push(setTimeout(()=>{stopDraw();if(outsideOpening){if(presentationProfile.storyHook&&drawCount>=presentationProfile.storyHook.afterDraw){openingInterrupted=true;phase='interrupted';status.textContent='Voetstappen stoppen vlak voor je. Je kijkt op.';window.parent.postMessage({type:presentationProfile.storyHook.event},location.origin==='null'?'*':location.origin);return}if(presentationProfile.storyHook&&drawCount===presentationProfile.storyHook.afterDraw-1){foley('step');setTimeout(()=>{if(!openingInterrupted)foley('step')},450);status.textContent='Voetstappen op het beton. Iemand komt dichterbij.';return}}if(inGame)showThought();status.textContent=spent?(outsideOpening?'Opgerookt. De joint is uit.':'Opgerookt. Er blijft een uitgedoofd peukje op het blad liggen.'):'Het uiteinde gloeit zacht. Klik op de joint voor nog een trekje ('+drawCount+'/6).' },6700));}
+
+function startIgnition(){clearTimeout(ignitionTimer);if(jointLit){ember.classList.add('heating');return}ignitionTimer=setTimeout(()=>{if(!holding||phase!=='done')return;jointLit=true;settling=true;motion.classList.add('is-lit');transferTimer=setTimeout(placeLitJoint,350);canvas.setAttribute('aria-label','Aangestoken joint — klik of druk Enter voor een trekje');ember.hidden=false;smoke.hidden=false;ember.classList.add('heating');status.textContent='Het uiteinde gloeit en rookt zacht. Laat het gasknopje los en klik op de joint voor een trekje.'},1100)}
+function placeLitJoint(){transferTimer=null;if(!presentationProfile.ashtray){settling=false;extinguish();rig.hidden=true;applyPlacement();status.textContent='De joint is aan. Klik erop voor een trekje.';return;}if(!jointLit||spent||phase!=='done')return;settling=true;armedUntil=0;clearTimeout(expiryTimer);extinguish();rig.hidden=true;vacancy.hidden=true;ashtray.hidden=false;fallenAsh.hidden=false;ashtray.classList.add('arriving');fallenAsh.classList.add('arriving');placement.classList.add('settling');void placement.offsetWidth;motion.classList.add('in-ashtray');applyPlacement();status.textContent=presentationProfile.integratedAshtray?'Je legt de joint op het blad, met het uiteinde boven de ingebouwde asbak.':'Je legt de aangestoken joint rustig in de asbak.';settleTimer=setTimeout(()=>{settling=false;placement.classList.remove('settling');ashtray.classList.remove('arriving');fallenAsh.classList.remove('arriving');status.textContent=presentationProfile.integratedAshtray?'De joint rust bij de ingebouwde asbak. Klik erop om een trekje te nemen.':'De joint ligt in de asbak. Klik erop om een trekje te nemen.'},1300)}
+function extinguish(){clearTimeout(ignitionTimer);ember.classList.remove('heating');flame.setAttribute('hidden','');holding=false;rig.classList.remove('is-pressing')}
+function resetLighter(){if(inGame)thought.hidden=true;clearTimeout(transferTimer);clearTimeout(settleTimer);settling=false;placement.classList.remove('settling');ashtray.classList.remove('arriving');fallenAsh.classList.remove('arriving');motion.classList.remove('in-ashtray');ashtray.hidden=true;fallenAsh.hidden=true;ashCtx.clearRect(0,0,440,140);stopDraw();ember.style.left='';smoke.style.left='';rig.style.left='';motion.classList.remove('is-lit');canvas.setAttribute('aria-label','Rolanimatie');clearTimeout(ignitionTimer);jointLit=false;ember.hidden=true;smoke.hidden=true;clearTimeout(sparkTimer);clearTimeout(expiryTimer);armedUntil=0;wheelStart=null;extinguish();spark.setAttribute('hidden','');wheel.disabled=true;gas.disabled=true;pickup.disabled=true;rig.hidden=true;vacancy.hidden=true;wheelAngle=0;rig.classList.remove('sparking');}
+function turn(){if(phase!=='done'||drawing||spent||settling)return;armedUntil=performance.now()+4000;spark.removeAttribute('hidden');clearTimeout(sparkTimer);sparkTimer=setTimeout(()=>{spark.setAttribute('hidden','');rig.classList.remove('sparking')},130);clearTimeout(expiryTimer);expiryTimer=setTimeout(()=>{if(!holding&&phase==='done')status.textContent='Draai het wieltje opnieuw en houd daarna het gasknopje ingedrukt.'},4000);sound(true);status.textContent='Vonk! Houd nu het gasknopje ingedrukt.';}
+function press(){if(phase!=='done'||drawing||spent||settling)return;sound(false);if(performance.now()>armedUntil||!armedUntil){extinguish();status.textContent='Geen vlam. Draai eerst het wieltje.';return}armedUntil=0;clearTimeout(expiryTimer);holding=true;rig.classList.add('is-pressing');flame.removeAttribute('hidden');startIgnition();status.textContent='Vlam aan — laat het gasknopje los om te doven.';}
+pickup.onclick=()=>{if(phase==='done'&&!drawing&&!spent&&!settling){rig.hidden=false;vacancy.hidden=false}};document.getElementById('putLighterBack').onclick=()=>{armedUntil=0;extinguish();rig.hidden=true;vacancy.hidden=true;status.textContent='Klik op de rode aansteker om hem weer te pakken.'};
+let lastWheel=-Infinity;
+rig.addEventListener('wheel',e=>{e.preventDefault();e.stopPropagation();if(phase!=='done'||rig.hidden||Math.abs(e.deltaY)<1)return;const now=performance.now();if(now-lastWheel<140)return;lastWheel=now;rig.classList.add('sparking');turn();},{passive:false});
+wheel.onkeydown=e=>{if(['ArrowDown','ArrowUp','ArrowRight','ArrowLeft'].includes(e.key)){e.preventDefault();turn()}};
+gas.onpointerdown=e=>{if(gas.disabled||e.button!==0)return;e.preventDefault();gas.focus({preventScroll:true});gas.setPointerCapture(e.pointerId);press()};
+gas.onpointerup=gas.onpointercancel=gas.onlostpointercapture=()=>{const was=holding;extinguish();if(was)status.textContent=jointLit?'De aansteker is uit. Het uiteinde blijft zacht gloeien en roken.':'Vlam uit. Houd hem iets langer tegen het uiteinde om het aan te steken.'};
+gas.onkeydown=e=>{if([' ','Enter'].includes(e.key)&&!e.repeat){e.preventDefault();press()}};gas.onkeyup=e=>{if([' ','Enter'].includes(e.key)){e.preventDefault();extinguish()}};gas.onblur=extinguish;
+window.addEventListener('blur',()=>{stopDraw();armedUntil=0;extinguish()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){stopDraw();armedUntil=0;extinguish()}if(document.hidden&&phase==='timing'){cancelAnimationFrame(raf);phase='ready';meter.hidden=true;status.textContent='Gepauzeerd — klik of druk Spatie om verder te gaan.'}});window.addEventListener('pagehide',()=>{cancelAnimationFrame(raf);clearTimeout(timer);clearTimeout(feedback);resetLighter();audio?.close().catch(()=>{})});
+const thought=document.createElement('p');thought.id='ritualThought';thought.hidden=true;thought.setAttribute('aria-live','polite');document.querySelector('main').append(thought);
+const quietLines=presentationProfile.thoughts||[
+ ['Buiten rijdt een auto voorbij. De vloer kraakt ergens in het portiek.','A car passes outside. Somewhere in the stairwell, a floorboard creaks.'],
+ ['Die plaat draaide vroeger ook al op deze bank.','I used to listen to that record on this sofa, too.'],
+ ['Het licht schuift langzaam over de rand van de tafel.','The light moves slowly across the edge of the table.'],
+ ['Ergens in huis slaat een leiding zacht tegen de muur.','Somewhere in the flat, a pipe taps against the wall.'],
+ ['Straks weer naar buiten. Nu hoor ik alleen de kamer.','Outside again in a moment. For now, just the sounds of the room.'],
+ ['Het peukje ligt in de asbak. Buiten gaat de straat gewoon verder.','The stub rests in the ashtray. Outside, life on the street carries on.']
+];
+function showThought(){thought.dataset.line=String(Math.max(0,Math.min(5,drawCount-1)));const line=quietLines[Number(thought.dataset.line)];thought.textContent=line[hostSettings()?.language==='en'?1:0];thought.hidden=true;void thought.offsetWidth;thought.hidden=false;}
+
+if(inGame){
+ document.getElementById('reset').hidden=true;document.getElementById('placeJoint').hidden=true;
+ const nlEnglish={"Je legt de joint op het blad, met het uiteinde boven de ingebouwde asbak.":"You rest the joint on the table, with its tip over the built-in ashtray.","De joint rust bij de ingebouwde asbak. Klik erop om een trekje te nemen.":"The joint rests by the built-in ashtray. Click it to take a draw.","Opgerookt. De joint is uit.":"Finished. The joint is out.","De joint is aan. Klik erop voor een trekje.":"The joint is lit. Click it to take a draw.","Klik op het Smoking Blue-pakje om een vloeitje neer te leggen.": "Click the Smoking Blue packet to lay down a paper.", "Vloeitje ligt klaar. Klik of druk Spatie om te beginnen.": "The paper is ready. Click or press Space to begin.", "Raak.": "Good timing.", "Net ernaast.": "Just missed.", "Vonk! Houd nu het gasknopje ingedrukt.": "Spark! Now hold down the gas lever.", "Geen vlam. Draai eerst het wieltje.": "No flame. Turn the wheel first.", "Vlam aan — laat het gasknopje los om te doven.": "Flame on — release the gas lever to extinguish it.", "Het uiteinde gloeit en rookt zacht. Laat het gasknopje los en klik op de joint voor een trekje.": "The tip glows and smokes gently. Release the gas lever, then click the joint to take a draw.", "Je legt de aangestoken joint rustig in de asbak.": "You gently place the lit joint in the ashtray.", "De joint ligt in de asbak. Klik erop om een trekje te nemen.": "The joint rests in the ashtray. Click it to take a draw.", "Je neemt een trekje…": "You take a draw…", "Je blaast rustig uit.": "You breathe out slowly.", "Opgerookt. Er blijft een uitgedoofd peukje op het blad liggen.": "Finished. An extinguished stub remains in the ashtray.", "De aansteker is uit. Het uiteinde blijft zacht gloeien en roken.": "The lighter is out. The tip keeps glowing and smoking gently.", "Vlam uit. Houd hem iets langer tegen het uiteinde om het aan te steken.": "Flame out. Hold it against the tip a little longer to light it.", "Draai het wieltje opnieuw en houd daarna het gasknopje ingedrukt.": "Turn the wheel again, then hold down the gas lever.", "Klik op de rode aansteker om hem weer te pakken.": "Click the red lighter to pick it up again.", "Gepauzeerd — klik of druk Spatie om verder te gaan.": "Paused — click or press Space to continue."};
+ function englishText(text){if(nlEnglish[text])return nlEnglish[text];let m=text.match(/^Moment (\d) van 3/);if(m)return 'Timing '+m[1]+' of 3 — click or press Space in the light zone.';m=text.match(/^Klaar — (\d)\/3 raak/);if(m)return 'Rolled — '+m[1]+'/3 well timed. Move over the lighter and scroll your mouse wheel, then hold the left mouse button on the black gas lever.';m=text.match(/nog een trekje \((\d)\/6\)/);if(m)return 'The tip glows gently. Click the joint for another draw ('+m[1]+'/6).';return text}
+ let nlStatus=status.textContent,lastText=null;
+ const labels={paperPack:['Pak een vloeitje uit het Smoking Blue-pakje','Take a paper from the Smoking Blue packet'],lighterPickup:['Pak de rode aansteker','Pick up the red lighter'],lighterWheel:['Draai het wieltje met je muiswiel','Turn the wheel using your mouse wheel'],lighterGas:['Houd het gasknopje ingedrukt','Hold the gas lever with the left mouse button'],putLighterBack:['Leg aansteker terug','Put the lighter back']};
+ function syncHost(){const h=hostSettings();if(!h)return;const isEnglish=h.language==='en';if(!thought.hidden){const line=quietLines[Number(thought.dataset.line)||0],text=h.language==='ja'?(window.gameI18n?.translate(line[0])||line[0]):line[isEnglish?1:0];if(thought.textContent!==text)thought.textContent=text}if(window.gameI18n?.language!==h.language)window.gameI18n?.setLanguage(h.language,{persist:false,notify:false});if(document.documentElement.lang!==h.language)document.documentElement.lang=h.language;if(status.textContent!==lastText&&!/[\u3040-\u9fff]/.test(status.textContent))nlStatus=status.textContent;const t=h.language==='ja'?(window.gameI18n?.translate(nlStatus)||nlStatus):isEnglish?englishText(nlStatus):nlStatus;if(status.textContent!==t)status.textContent=t;lastText=t;for(const[id,pair]of Object.entries(labels)){const el=document.getElementById(id);const label=h.language==='ja'?(window.gameI18n?.translate(pair[0])||pair[0]):pair[isEnglish?1:0];el.setAttribute('aria-label',label);el.title=label}if(h.muted)stopFoley()}
+ const languageObserver=new MutationObserver(syncHost);languageObserver.observe(status,{childList:true,characterData:true,subtree:true});syncHost();const settingsTimer=setInterval(syncHost,250);
+ window.ritualIntegration={fadeOut(seconds=.28){closingAudio=true;if(audio&&ritualOutput){const now=audio.currentTime;ritualOutput.gain.cancelScheduledValues(now);ritualOutput.gain.setValueAtTime(ritualOutput.gain.value,now);ritualOutput.gain.linearRampToValueAtTime(0,now+Math.max(0,seconds))}},stop(){stopDraw();stopFoley();clearTimeout(transferTimer);clearTimeout(settleTimer);clearTimeout(ignitionTimer);clearTimeout(timer);clearTimeout(expiryTimer);cancelAnimationFrame(raf);extinguish();languageObserver.disconnect();clearInterval(settingsTimer);audio?.close().catch(()=>{})}};
+}
+
+if(outsideOpening){
+ document.getElementById('bg').src=presentationProfile.background;document.title='Ganja Quest — '+presentationProfile.label.nl;
+ const style=document.createElement('style');style.textContent=`
+ main{overflow:hidden;max-width:min(1376px,calc((100dvh - 100px)*1.8085))}footer{position:relative;z-index:15;min-height:90px;background:#101911}#timing{left:37%;top:86%;width:26%}#progress{left:48%;top:90%}#openingLighterPatch{position:absolute;left:62.169117647058826%;top:52.59308510638297%;width:11.323529411764707%;height:21.27659574468085%;pointer-events:none}
+ #ashtray,#fallenAsh,#lighterVacancy,#placeJoint,#placementPanel{display:none!important}
+ #paperPack{left:21%;top:40%;width:16%;height:20%}
+ #lighterPickup{left:62%;top:52%;width:12%;height:22%}
+ #jointPlacement{transform-origin:50% 75%}
+ #jointPlacement.outside-held,#jointPlacement.draw-horizontal{transform:translate(0,-15%) rotate(-90deg)!important}
+ #jointPlacement #jointMotion{transform:translate(5%,12%);transform-origin:45% 75%}
+ #jointPlacement #jointMotion.taking-draw{animation:outsideDraw 3.4s ease-in-out both}
+ #lighterRig{left:59.8%;top:71%}
+ #exhaleSmoke{top:80%}
+ @keyframes outsideDraw{0%,100%{transform:translate(5%,12%) scale(1)}30%,65%{transform:translate(5%,12%) scale(1.45)}}
+ @media(prefers-reduced-motion:reduce){#jointPlacement #jointMotion.taking-draw{animation:none}}
+ `;document.head.append(style);
+ const lighterAnchor=presentationProfile.propAnchors?.lighter;if(lighterAnchor){rig.style.left=lighterAnchor.left+'%';rig.style.top=lighterAnchor.top+'%'}
+ if(presentationProfile.lighterPatch){const lighterPatch=document.createElement('img');lighterPatch.id='openingLighterPatch';lighterPatch.src=presentationProfile.lighterPatch;lighterPatch.alt='';lighterPatch.hidden=true;document.getElementById('bg').after(lighterPatch);
+ const patchBounds=presentationProfile.lighterPatchBounds;if(patchBounds)for(const key of ['left','top','width','height'])lighterPatch.style[key]=patchBounds[key]+'%';const pickupBounds=presentationProfile.propAnchors?.pickup;if(pickupBounds)for(const key of ['left','top','width','height'])pickup.style[key]=pickupBounds[key]+'%';
+ const followLighter=()=>{lighterPatch.hidden=rig.hidden};new MutationObserver(followLighter).observe(rig,{attributes:true,attributeFilter:['hidden']});followLighter();}
+}
+// Approved table profile: exact mirrored home geometry, no baked-in ashtray.
+if(presentationProfile.ashtrayLayout){
+ const a=presentationProfile.ashtrayLayout,work=presentationProfile.workArea.canvas,rest=presentationProfile.restTranslation;
+ const style=document.createElement('style');style.textContent=`
+ #rolling{left:${work.left}%;top:${work.top}%;width:${work.width}%}
+ ${presentationProfile.integratedAshtray||presentationProfile.suppressAshtray?'#ashtray,#fallenAsh{display:none!important}':''}
+ #ashtray{left:${a.left}%;top:${a.top}%;width:${a.width}%;height:${a.height}%;transform:scaleX(-1)}
+ #fallenAsh{left:${a.left}%;top:${a.top+4.6}%;height:${Math.max(1,a.height-4)}%;transform:scaleX(-1)}
+ #jointPlacement{transform-origin:52% 59%}
+ #jointMotion.in-ashtray{transform:translate(${rest.x}%,${rest.y}%)}
+ @keyframes takeDraw{0%,100%{transform:translate(${rest.x}%,${rest.y}%) scale(1)}30%,65%{transform:translate(0,17%) scale(1.6)}}
+ #jointEmber{left:${presentationProfile.emberAnchor}%;top:${presentationProfile.emberTop??61.75}%}#jointSmoke{left:${presentationProfile.smokeAnchor}%;top:${presentationProfile.smokeTop??61.5}%}
+ #lighterRig{left:${presentationProfile.lighterAnchor}%;top:${presentationProfile.lighterTop??61}%}#lighterVacancy{display:none!important}
+ `;document.head.append(style);
+ const anchor=(el,position)=>{for(const key of ['left','top','width','height'])if(Number.isFinite(position[key]))el.style[key]=position[key]+'%'};
+ anchor(pack,presentationProfile.propAnchors.pack);anchor(pickup,presentationProfile.propAnchors.tableLighter);
+ const prop=(button,src)=>{const img=document.createElement('img');img.src=src;img.alt='';img.draggable=false;img.style.cssText='width:100%;height:100%;object-fit:contain;pointer-events:none';button.append(img);return img};
+ prop(pack,presentationProfile.tableProps.pack);const tableLighter=prop(pickup,presentationProfile.tableProps.lighter);
+ const follow=()=>tableLighter.hidden=!rig.hidden;new MutationObserver(follow).observe(rig,{attributes:true,attributeFilter:['hidden']});follow();
+ document.title='Ganja Quest — '+presentationProfile.label.nl;
+ if(presentationProfile.mode==='standing'){const standing=document.createElement('style');standing.textContent=`
+ #bg{transform:scale(1.35);transform-origin:50% 68%}#rolling{height:auto}#jointPlacement #jointMotion{transform:none}#jointPlacement.outside-held #rolling{height:auto}
+ #paperPack:disabled{visibility:hidden}#jointPlacement.outside-held{transform:translate(10%,8%) rotate(-90deg)!important}
+ #lighterRig{left:${presentationProfile.lighterAnchor}%;top:${presentationProfile.lighterTop}%}
+ `;document.head.append(standing)}
+}
+window.ritualMechanicsBridge={prepare(){reset();phase='preparing';canvas.hidden=false;pack.disabled=true;draw(0)},frame(n){draw(Math.max(0,Math.min(9,n)))},ready(){phase='done';step=3;draw(9);applyPlacement();wheel.disabled=false;gas.disabled=false;pickup.disabled=false;rig.hidden=false;vacancy.hidden=false;canvas.setAttribute('aria-label','Joint — na aansteken klik om een trekje te nemen')},reset};
+reset();
+})();</script><script src="game-language-ja.js?v=6"></script><script src="ritueel-japans.js?v=3"></script><script src="ritueel-tekst.js?v=3"></script><script src="ritueel-core.js?v=4"></script><script src="ritueel-renderer.js?v=3"></script><script src="ritueel-mechanicaproef.js?v=17"></script><script src="ritueel-beeldvullend.js?v=2"></script></html>

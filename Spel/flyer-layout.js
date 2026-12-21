@@ -1,0 +1,1 @@
+window.flyerLayout={"version": 1, "scene": "woonkamer-flyer", "points": [{"x": 26.8, "y": 21.1}, {"x": 35.9, "y": 24.2}, {"x": 35.8, "y": 48}, {"x": 26.7, "y": 47.5}]};
