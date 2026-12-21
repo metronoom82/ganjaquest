@@ -4,8 +4,8 @@
   {
    "path": "LEESMIJ.txt",
    "source": "LEESMIJ.txt",
-   "bytes": 2455,
-   "sha256": "7d6991e4b699c21dcdd771732167702808be3bbde09a696c6330912fb5e4c2bb"
+   "bytes": 2534,
+   "sha256": "b9e2545c88f8fcf5789a2674791b9aa84a8ed97709467ea1a0e91b360dbb69ae"
   },
   {
    "path": "START.html",
@@ -16,20 +16,20 @@
   {
    "path": "Spel/Ganjagame-klassiek.html",
    "source": "Ganjagame-klassiek.html",
-   "bytes": 204567,
-   "sha256": "07030fe39f22eaa8fb5aab6188fb7863cc34b2cb112f9682d88ea7e5d33ff066"
+   "bytes": 204616,
+   "sha256": "0bc482a832e59604000f8d230e06bd7c9d667a0a03fc371ecaafd57ec59d0992"
   },
   {
    "path": "Spel/Kaartjesautomaat-proef.html",
    "source": "Kaartjesautomaat-proef.html",
-   "bytes": 11167,
-   "sha256": "5f877fb1554c31ddb143ea7c891a619a6b4db9f8362cfa9f81e3738406a84725"
+   "bytes": 11215,
+   "sha256": "20708e28498edb3652705530bda5a511e0eebadb8895c0a20ecaf94e314b5179"
   },
   {
    "path": "Spel/Opening-skatepark-spel.html",
    "source": "Opening-skatepark-spel.html",
-   "bytes": 3627,
-   "sha256": "78fd67bb81c66636a073d552b8b48f54325a0dfa668b34e013328be8560260a4"
+   "bytes": 3675,
+   "sha256": "a0d38a74174b38691f10d2363ad215bf4a1162f0ff27b37caf1c4fab3fa0e39f"
   },
   {
    "path": "Spel/Opening-skatepark-stijlcorrectie.png",
@@ -40,8 +40,8 @@
   {
    "path": "Spel/Ritueel-spriteproef.html",
    "source": "Ritueel-spriteproef.html",
-   "bytes": 50554,
-   "sha256": "f4cf2a97e4c723341d4e07e5b01106f2ef8ee2ea9f123435a1eb2b34524e65c0"
+   "bytes": 50602,
+   "sha256": "2e41882f89e067a9e49a11710d7390f79ec0193cbcae54d4256cf6ff6ba37465"
   },
   {
    "path": "Spel/achtergronden-herstel/ASSETS.json",
@@ -550,14 +550,14 @@
   {
    "path": "Spel/cafe-ritueel.js",
    "source": "cafe-ritueel.js",
-   "bytes": 5864,
-   "sha256": "a42c45d67af12c270b9b5395c4dfa47580028d5a11b8c1bc2e8b702f665a93e3"
+   "bytes": 5756,
+   "sha256": "f59ec085ba96798a2c736388f8a0294d8db7b4de7c5a1093e0d83cd5ed685883"
   },
   {
    "path": "Spel/camping-ritueel.js",
    "source": "camping-ritueel.js",
-   "bytes": 5876,
-   "sha256": "a7631bf048ade9b4bf86ea0f8cf1dca2ad02afbce69e7de970aaba2a6bbde7c8"
+   "bytes": 5775,
+   "sha256": "80d5ea433e96e658c8c9a3ef9518c8462aa80bc55a652d5442edb18534400fca"
   },
   {
    "path": "Spel/demo-controller.js",
@@ -584,22 +584,28 @@
    "sha256": "6aa0ed14bc0199427467ddee6178573a90b49ebef28c68925a324fc563e819af"
   },
   {
+   "path": "Spel/game-language-ar.js",
+   "source": "game-language-ar.js",
+   "bytes": 40855,
+   "sha256": "fadc132412064e59a79cdcd9a8c14e9848bbdc11367c0f020ef2f4caebb08847"
+  },
+  {
    "path": "Spel/game-language-data.js",
    "source": "game-language-data.js",
-   "bytes": 88738,
-   "sha256": "39f99e1b447d28b26ba1b82afb04d5a40220a3629968d0a655d97ab053468ac3"
+   "bytes": 90943,
+   "sha256": "ab30247f1a03494125b562b47e0586e3bc24e0788d424d3f3b1119472e4411de"
   },
   {
    "path": "Spel/game-language-ja.js",
    "source": "game-language-ja.js",
-   "bytes": 238938,
-   "sha256": "06e639037ca6dbe0600604aafcd147ac6e6d71b88400bd49d837cb85cd6dfad0"
+   "bytes": 239510,
+   "sha256": "51cb34d5ce00aa5c5ad6b934a2ac3141100737346f44f38dcde93eea7468e5f6"
   },
   {
    "path": "Spel/game-language.js",
    "source": "game-language.js",
-   "bytes": 7666,
-   "sha256": "f842250499aa4b68893724c550dec0bf5acb8396f7e88a5c95601fd1ddddc890"
+   "bytes": 10294,
+   "sha256": "a48b5e84b7f6495c1cf8b6f60dc913078ced35da109ab98b2c59edde51394cd3"
   },
   {
    "path": "Spel/home-computer.js",
@@ -640,14 +646,14 @@
   {
    "path": "Spel/home-ritueel.js",
    "source": "home-ritueel.js",
-   "bytes": 5150,
-   "sha256": "3cb2610f89d41ad2c828cba9220521031dcd50c57e471af6259afa308c453ab2"
+   "bytes": 5040,
+   "sha256": "ba3058cba5c4a2624bb25c23b840f237a1493af200d24d889271daa1c36a0e2c"
   },
   {
    "path": "Spel/home-winamp.js",
    "source": "home-winamp.js",
-   "bytes": 6825,
-   "sha256": "774eed51518fb5515756461fdfc7dee41700c773ee3209b7021d71c84b6fa5f6"
+   "bytes": 6858,
+   "sha256": "c0428f1c00568cc98224b98d18aa2e9ff7ea0caa6ff5b63b83e45570aca101c3"
   },
   {
    "path": "Spel/index.html",
@@ -670,8 +676,8 @@
   {
    "path": "Spel/metal-ritueel.js",
    "source": "metal-ritueel.js",
-   "bytes": 5939,
-   "sha256": "f98236adbe1221e28a6ec12cc59a47e1d13377354ded8429c97d96503a5719b0"
+   "bytes": 5820,
+   "sha256": "d35978b0b624c2b4cf0c109d3f0341b40f9dc83365bd9262283ab9b8126103c6"
   },
   {
    "path": "Spel/money-closeup.js",
@@ -682,8 +688,8 @@
   {
    "path": "Spel/opening-ritueel.js",
    "source": "opening-ritueel.js",
-   "bytes": 3130,
-   "sha256": "54482ebd8ee6b778dd1b9aae8a1bcea1b144d722a836e59680756ce2259cb4b6"
+   "bytes": 3062,
+   "sha256": "09f397d98a00f1f1de0273fdfe0db1f82846a6a2c73bacee30f88431e9de25cb"
   },
   {
    "path": "Spel/opening-tussenscene.js",
@@ -718,8 +724,8 @@
   {
    "path": "Spel/rave-ritueel.js",
    "source": "rave-ritueel.js",
-   "bytes": 5796,
-   "sha256": "892682a36369add4141d83f50c42582772158819afb5e2de821ce26ce50508cc"
+   "bytes": 5700,
+   "sha256": "b641ed9b2d29b84009e26205691938ae37af85306918f08c052f68aaf245c682"
   },
   {
    "path": "Spel/ritueel-beeldvullend.js",
@@ -772,8 +778,8 @@
   {
    "path": "Spel/skate-ritueel.js",
    "source": "skate-ritueel.js",
-   "bytes": 5955,
-   "sha256": "cc9c93fcb8a727d20dd83f9f59f064ae30b6a60e91ec8994e688ceb3dbef4d4e"
+   "bytes": 5844,
+   "sha256": "59fa760aae914668d43806c70040f9e51cde3df8ac5fb45cd7e3c18721cff15d"
   },
   {
    "path": "Spel/sprites/cafe-clean-background.webp",
@@ -1036,8 +1042,8 @@
   {
    "path": "Spel/startscherm.js",
    "source": "startscherm.js",
-   "bytes": 17800,
-   "sha256": "cd8fecc3496bfd68017d9c020ba4679ea4abdbd7280cd88d3aa9070f234479bd"
+   "bytes": 17864,
+   "sha256": "36ee917b8f42627c0f929ff34b22d26a21114e1482295d0610a2625cafedd2e8"
   },
   {
    "path": "Spel/stationsbord-closeup.js",
@@ -1066,8 +1072,8 @@
   {
    "path": "Spel/trein-ritueel.js",
    "source": "trein-ritueel.js",
-   "bytes": 5898,
-   "sha256": "caef230f23c22ef942dcdfe64c25aba24c10b1664448a4f5956a4611ea258e76"
+   "bytes": 5788,
+   "sha256": "19e88b7bb9d600fed3cfc78d3665cfae7244d85b69d4e84910de6f1b4ccbb572"
   },
   {
    "path": "Spel/wereld-presentatie.js",

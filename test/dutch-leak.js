@@ -11,7 +11,7 @@ const vc = new VirtualConsole(); vc.on('jsdomError', () => {});
     beforeParse(w){ w.HTMLMediaElement.prototype.play=()=>Promise.resolve(); w.HTMLMediaElement.prototype.pause=()=>{}; w.HTMLMediaElement.prototype.load=()=>{};
       Object.defineProperty(w.HTMLMediaElement.prototype,'readyState',{get:()=>4}); try{w.localStorage.clear();}catch(e){} } });
   const w = dom.window; await new Promise(r => setTimeout(r, 2500));
-  if (w.gameI18n) { w.gameI18n.setLanguage('en', { persist:false }); await new Promise(r => setTimeout(r, 300)); }
+  if (w.gameI18n) { w.gameI18n.setLanguage(process.env.GAME_LANG||'en', { persist:false }); await new Promise(r => setTimeout(r, 300)); }
   const click = el => el && el.dispatchEvent(new w.MouseEvent('click', { bubbles:true, cancelable:true, view:w }));
   const sel = w.document.getElementById('testSceneSelect'), play = w.document.getElementById('playTestScene');
   const seen = new Set(); const offenders = [];
@@ -46,7 +46,7 @@ const vc = new VirtualConsole(); vc.on('jsdomError', () => {});
   const pct = totalChars ? (100 * dutchChars / totalChars) : 0;
   console.log(`schermteksten beoordeeld: ${seen.size} | ${totalChars} tekens`);
   console.log(`nog Nederlands: ${offenders.length} teksten, ${dutchChars} tekens = ${pct.toFixed(1)}%`);
-  require('fs').writeFileSync(path.resolve(__dirname,'dutch-left-en.json'), JSON.stringify({totalChars, dutchChars, offenders}, null, 1));
+  require('fs').writeFileSync(path.resolve(__dirname,'dutch-left-'+(process.env.GAME_LANG||'en')+'.json'), JSON.stringify({totalChars, dutchChars, offenders}, null, 1));
   console.log('\nduidelijkste resten:');
   offenders.sort((a, b) => b.length - a.length).slice(0, 12).forEach(t => console.log('  ·', t.slice(0, 95)));
   process.exit(0);

@@ -11,7 +11,7 @@ const vc = new VirtualConsole(); vc.on('jsdomError', () => {});
       Object.defineProperty(w.HTMLMediaElement.prototype,'readyState',{get:()=>4}); try{w.localStorage.clear();}catch(e){} } });
   const w = dom.window; await new Promise(r => setTimeout(r, 2500));
   if (!w.gameI18n) { console.error('geen gameI18n'); process.exit(1); }
-  w.gameI18n.setLanguage('en', { persist:false });
+  w.gameI18n.setLanguage(process.env.GAME_LANG||'en', { persist:false });
   const gaps = new Map();
   const orig = w.gameI18n.translate.bind(w.gameI18n);
   w.gameI18n.translate = t => {
@@ -38,7 +38,7 @@ const vc = new VirtualConsole(); vc.on('jsdomError', () => {});
     if (leave && !leave.disabled) click(leave);
   }
   const list = [...gaps.entries()].sort((a,b)=>b[0].length-a[0].length);
-  require('fs').writeFileSync(path.resolve(__dirname,'dutch-sources-en.json'), JSON.stringify(list, null, 1));
+  require('fs').writeFileSync(path.resolve(__dirname,'dutch-sources-'+(process.env.GAME_LANG||'en')+'.json'), JSON.stringify(list, null, 1));
   console.log('onvertaalde bronteksten:', list.length);
   list.slice(0, 40).forEach(([t,n]) => console.log('  ·', (n>1?`(${n}x) `:'')+t.slice(0,110)));
   process.exit(0);

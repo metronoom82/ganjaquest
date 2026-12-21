@@ -37,7 +37,8 @@ heeft geen dependencies en geen internet nodig.
 - **Geluid:** `Spel/game-audio.js` (muziek, effecten, omgeving, mixer) en
   `Spel/audio/music/*.mp3`.
 - **Vertalingen:** `Spel/game-language-data.js` (Engels),
-  `Spel/game-language-ja.js` (Japans), `Spel/game-language.js` (de motor).
+  `Spel/game-language-ja.js` (Japans), `Spel/game-language-ar.js` (Arabisch,
+  rechts-naar-links) en `Spel/game-language.js` (de motor).
 
 ## Afspraken
 

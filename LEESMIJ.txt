@@ -18,7 +18,8 @@ Browseropslag is niet automatisch onderdeel van deze ZIP.
 Saves uit v5 blijven geldig: het saveformaat is niet gewijzigd.
 
 TAAL EN GELUID
-Nederlands en English via Instellingen. Japans is een redactionele beta.
+Nederlands, English, Japans en Arabisch (rechts-naar-links) via Instellingen.
+Alle vier zijn doorgetoetst op alle 32 scènes; zie docs/VERTAALGATEN.md.
 Geluid via startinstellingen of het pauzemenu; M schakelt geluid om.
 
 WAT IS ER NIEUW IN V5.1

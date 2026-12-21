@@ -3,7 +3,7 @@
 if(window.gameI18n)return;
 let dict=window.gameEnglishDraft||{};const memory=new WeakMap(),attributes=new WeakMap(),unmatched=new Set(),samples=new Map();
 let language='nl';
-try{language=(['nl','en','ja'].includes(JSON.parse(localStorage.getItem('ganjagame-menu-v1')||'{}').language)?JSON.parse(localStorage.getItem('ganjagame-menu-v1')||'{}').language:'nl')}catch{}
+try{language=(['nl','en','ja','ar'].includes(JSON.parse(localStorage.getItem('ganjagame-menu-v1')||'{}').language)?JSON.parse(localStorage.getItem('ganjagame-menu-v1')||'{}').language:'nl')}catch{}
 try{if(parent!==window&&parent.gameI18n)language=parent.gameI18n.language}catch{}
 const machine=/Kaartjesautomaat-proef/.test(location.pathname)||window.frameElement?.dataset.game==='1';
 const selector=machine||/Ritueel-spriteproef/.test(location.pathname)?'body':'#gameTitleScreen,#briefingCard,#choiceMenuDock,#classicPager,#storyBubble,#storyText,#storyTitle,#sceneTitle,#sceneSubtitle,#classicLog,#classicChoices,#wieltjeBubble,#wieltjePanel,#worldActionCloud,#worldClickStatus,#eventActionCloud,#parkActionCloud,#conductorCloud,#homeComputerCloseup,#homeComputerBoot,#pcCloseup,#moneyCloseup,#bagCloseup,#bagNotice,#photoCloseup,#homeFlyerCloseup,#departureBoardCloseup,#tools,#soundButton,.world-target,.train-dialogue-target,#testModeFlag,.event-target,.park-action-target,.park-hint,#sceneHint';
@@ -12,29 +12,78 @@ const escape=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
 // Boundaries stop a short UI word from matching inside an unrelated word.
 let keys=Object.keys(dict).filter(k=>k.trim().length>=2&&k!==dict[k]).sort((a,b)=>b.length-a.length);
 let chunks=new RegExp(keys.map(k=>(/^[\p{L}\p{N}]/u.test(k)?'(?<![\\p{L}\\p{N}])':'')+escape(k)+(/[\p{L}\p{N}]$/u.test(k)?'(?![\\p{L}\\p{N}])':'')).join('|'),'gu');
-function selectDictionary(){dict=language==='ja'?(window.gameJapaneseDraft||{}):(window.gameEnglishDraft||{});keys=Object.keys(dict).filter(k=>k.trim().length>=2&&k!==dict[k]&&(language!=='ja'||k.length<=64)).sort((a,b)=>b.length-a.length);if(language==='ja')keys=keys.slice(0,500);chunks=new RegExp(keys.map(k=>(/^[\p{L}\p{N}]/u.test(k)?'(?<![\\p{L}\\p{N}])':'')+escape(k)+(/[\p{L}\p{N}]$/u.test(k)?'(?![\\p{L}\\p{N}])':'')).join('|'),'gu')}
+const DICTS={en:()=>window.gameEnglishDraft||{},ja:()=>window.gameJapaneseDraft||{},ar:()=>window.gameArabicDraft||{}};
+// Vroeger gebruikte het Japans alleen regels tot 64 tekens en de eerste 500
+// trefwoorden. Daardoor bleven 305 lange alinea's en ruim 2.000 regels ongebruikt.
+function selectDictionary(){dict=language==='nl'?{}:(DICTS[language]||DICTS.en)();keys=Object.keys(dict).filter(k=>k.trim().length>=2&&k!==dict[k]).sort((a,b)=>b.length-a.length);chunks=new RegExp(keys.map(k=>(/^[\p{L}\p{N}]/u.test(k)?'(?<![\\p{L}\\p{N}])':'')+escape(k)+(/[\p{L}\p{N}]$/u.test(k)?'(?![\\p{L}\\p{N}])':'')).join('|'),'gu')}
 selectDictionary();
-let expanded=language==='ja';
+// Arabisch leest rechts naar links: tekst en keuzeknoppen spiegelen mee.
+if(typeof document!=='undefined'&&document.head){
+ const rtl=document.createElement('style');rtl.id='rtlStyle';
+ rtl.textContent='html[dir="rtl"] #storyText,html[dir="rtl"] #classicLog,html[dir="rtl"] #storyTitle,'+
+  'html[dir="rtl"] #sceneTitle,html[dir="rtl"] #sceneSubtitle,html[dir="rtl"] #briefingCard,'+
+  'html[dir="rtl"] .choice,html[dir="rtl"] .settings-card,html[dir="rtl"] #classicChoices button,'+
+  'html[dir="rtl"] #classicPager p{text-align:right}';
+ document.head.append(rtl);
+}
+let expanded=language==='ja'||language==='ar';
 function scope(){return expanded?'body':selector}
+function chunkOut(text){let m=0;const out=text.replace(chunks,key=>{m+=key.length;return dict[key]});return {out,matched:m};}
+function translateCore(text, depth){
+ const exact=Object.prototype.hasOwnProperty.call(dict,text)?dict[text]:null;
+ if(exact!==null)return {out:exact,matched:text.length};
+ if(language==='ja'){const f=window.gameJapaneseFormat?.(text);if(f!==null&&f!==undefined)return {out:f,matched:text.length};}
+ if(language==='ar'){const f=window.gameArabicFormat?.(text);if(f!==null&&f!==undefined)return {out:f,matched:text.length};}
+ const trimmed=text.trim();
+ if(trimmed!==text&&Object.prototype.hasOwnProperty.call(dict,trimmed)){
+  const i=text.indexOf(trimmed);
+  return {out:text.slice(0,i)+dict[trimmed]+text.slice(i+trimmed.length),matched:trimmed.length};
+ }
+ const whole=chunkOut(text);
+ if(whole.out!==text&&whole.matched/text.length>=0.6)return whole;
+ // Opgebouwde UI-regels ("Week 1 · Sluisdam") zijn losse segmenten; als de hele regel
+ // maar half matcht, vertaal dan segment voor segment.
+ if(text.indexOf('·')!==-1&&depth<2){
+  const parts=text.split('·');let changed=0;
+  const conv=parts.map(part=>{const ws=/^\s*/.exec(part)[0],we=/\s*$/.exec(part)[0],core=part.trim();
+   if(!core)return part;const r=translateCore(core,depth+1);if(r.out!==core)changed++;return ws+r.out+we;});
+  if(changed>=Math.ceil(parts.length/2))return {out:conv.join('·'),matched:text.length};
+ }
+ if(whole.out!==text)return whole;
+ // Keuzeregels krijgen een nummer voor het label ("1. Bescherm jezelf");
+ // het woordenboek kent alleen het label zelf.
+ const numbered=text.trim().match(/^(\d{1,2})\.\s+(.+)$/);
+ if(numbered){const rest=numbered[2].trim();
+  if(Object.prototype.hasOwnProperty.call(dict,rest))return {out:numbered[1]+'. '+dict[rest],matched:text.length};
+  if(language==='ar'){const f=window.gameArabicFormat?.(numbered[1]+'. '+rest);if(f)return {out:f,matched:text.length};}}
+ return {out:text,matched:0};
+}
+// Voor Japans en Arabisch is achtergebleven Latijnse tekst het signaal dat er nog
+// Nederlands staat. Eigennamen tellen niet mee.
+const NAMES=/^(Bikkel|Wieltje|Toeter|Lepel|Bandje|Duit|Mais|Graai|Stekker|Hakkie|Beukie|Vlinder|Stempel|Sluisdam|Rotgors|Zandhoek|Wisselburg|Ganja|Quest|Trick|run|DOS|rave|skate|Skate|inline|Inline|Rave|mais|rave)$/;
+function latinLeft(s){return (String(s).match(/[A-Za-zÀ-ž]{3,}/g)||[]).filter(w=>!NAMES.test(w)).length;}
 function translate(value){
  const original=String(value);if(language==='nl')return original;
- const text=original.replace(/\s+/g,' ');if(language==='ja'){const formatted=window.gameJapaneseFormat?.(text);if(formatted!==null&&formatted!==undefined)return formatted;}
- if(Object.prototype.hasOwnProperty.call(dict,text))return dict[text];
- const trimmed=text.trim();
- if(Object.prototype.hasOwnProperty.call(dict,trimmed))return text.slice(0,text.indexOf(trimmed))+dict[trimmed]+text.slice(text.indexOf(trimmed)+trimmed.length);
- let matched=0;
- const out=text.replace(chunks,key=>{matched+=key.length;return dict[key]});
- // Half vertaalde lappen lezen slechter dan gewoon Nederlands: als een lange alinea
- // maar voor een klein deel matcht, laat hem staan en meld hem als gat.
- if(text.length>60&&matched/text.length<0.6)return text;
- // Samengestelde regels ("Week 1 · Sluisdam") vallen buiten de hele-regel-trefwoorden;
- // vertaal dan segment voor segment zodat opgebouwde UI-teksten wel meelopen.
- if(out===text&&/·/.test(text)){const parts=text.split('·'),conv=parts.map(part=>{const t=part.trim();if(!t)return part;if(Object.prototype.hasOwnProperty.call(dict,t))return part.replace(t,()=>dict[t]);return part.replace(chunks,k=>dict[k])}),joined=conv.join('·');if(joined!==text)return joined;}
- // Keuzeregels krijgen een nummer voor het label ("1. Bescherm jezelf");
- // het woordenboek kent alleen het label zelf. Haal dat nummer eraf en probeer opnieuw.
- if(out===text){const numbered=text.trim().match(/^(\d{1,2})\.\s+(.+)$/);if(numbered){const rest=numbered[2].trim();if(Object.prototype.hasOwnProperty.call(dict,rest))return numbered[1]+'. '+dict[rest];}}
- if(out===text&&/[a-zA-ZÀ-ž]{3}/.test(text)&&unmatched.size<2000)unmatched.add(text);
- return out;
+ const text=original.replace(/\s+/g,' ');
+ let r=translateCore(text,0);
+ // Een lange lap die maar voor een klein deel matcht: probeer het per zin. Lukt dat,
+ // dan is de lap als geheel vertaald; anders blijft hij Nederlands (beter dan mengtaal).
+ // Een lange lap die maar half matcht, of waarin in het Japans/Arabisch nog
+ // Latijnse woorden staan: probeer het per zin en houd het beste resultaat.
+ const shouldSplit=text.length>60&&(r.out===text||r.matched/text.length<0.6||(language!=='en'&&latinLeft(r.out)>0));
+ if(shouldSplit){
+  const parts=text.split(/(?<=[.!?])\s+/);
+  if(parts.length>1){
+   const conv=parts.map(p=>translateCore(p,1).out);
+   const done=conv.filter((p,i)=>p!==parts[i]).length;
+   const cand=conv.join(' ');
+   if(language==='en'){if(done>=Math.ceil(parts.length/2))return cand;}
+   else if(latinLeft(cand)<latinLeft(r.out))r={out:cand,matched:text.length};
+  }
+ }
+ if(text.length>60&&(r.out===text||r.matched/text.length<0.6))return text;
+ if(r.out===text&&/[a-zA-ZÀ-ž]{3}/.test(text)&&unmatched.size<2000)unmatched.add(text);
+ return r.out;
 }
 function visit(root){
  const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);const nodes=[];let node;
@@ -67,11 +116,11 @@ function visit(root){
 let observer;
 function refresh(){
  if(!document.body)return;
- observer?.disconnect();document.querySelectorAll(scope()).forEach(visit);document.documentElement.lang=language;
+ observer?.disconnect();document.querySelectorAll(scope()).forEach(visit);document.documentElement.lang=language;document.documentElement.dir=language==='ar'?'rtl':'ltr';
  observer?.observe(document.body,{childList:true,subtree:true,characterData:true});
 }
 function setLanguage(value,{persist=true,notify=true}={}){
- language=['nl','en','ja'].includes(value)?value:'nl';if(language==='ja')expanded=true;selectDictionary();
+ language=['nl','en','ja','ar'].includes(value)?value:'nl';if(language==='ja')expanded=true;selectDictionary();
  if(persist)try{const p=JSON.parse(localStorage.getItem('ganjagame-menu-v1')||'{}');p.language=language;localStorage.setItem('ganjagame-menu-v1',JSON.stringify(p))}catch{}
  refresh();for(const frame of document.querySelectorAll('#objectCloseup iframe'))try{frame.contentWindow.gameI18n?.setLanguage(language,{persist:false,notify:false})}catch{}
  if(notify)window.dispatchEvent(new CustomEvent('game-language-change',{detail:{language}}));

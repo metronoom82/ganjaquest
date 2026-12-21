@@ -1,0 +1,2102 @@
+[
+ [
+  "Tekst herlezen",
+  407
+ ],
+ [
+  "Laatste gebeurtenis",
+  407
+ ],
+ [
+  "Thuis",
+  400
+ ],
+ [
+  "Skatepark",
+  389
+ ],
+ [
+  "Jeugdhonk",
+  387
+ ],
+ [
+  "Station",
+  370
+ ],
+ [
+  "Café · Toeter",
+  370
+ ],
+ [
+  "Pauze",
+  352
+ ],
+ [
+  "Spelen",
+  352
+ ],
+ [
+  "Opslaan",
+  352
+ ],
+ [
+  "WERKTITEL",
+  352
+ ],
+ [
+  "Conducteur",
+  352
+ ],
+ [
+  "Nieuwe run",
+  352
+ ],
+ [
+  "Geluid: uit",
+  352
+ ],
+ [
+  "♪ Geluid aan",
+  352
+ ],
+ [
+  "Instellingen",
+  352
+ ],
+ [
+  "Verder spelen",
+  352
+ ],
+ [
+  "Download save",
+  352
+ ],
+ [
+  "Importeer save",
+  352
+ ],
+ [
+  "Volledig scherm",
+  352
+ ],
+ [
+  "Speel testscène",
+  352
+ ],
+ [
+  "Laden / hervatten",
+  352
+ ],
+ [
+  "Terug naar mijn spel",
+  352
+ ],
+ [
+  "Aankomst / uitstappen",
+  352
+ ],
+ [
+  "Startmenu / Main menu",
+  352
+ ],
+ [
+  "Dienblad — het ritueel",
+  352
+ ],
+ [
+  "Tafeltje — het ritueel",
+  352
+ ],
+ [
+  "Bankhoek — het ritueel",
+  352
+ ],
+ [
+  "Deur naar de rookcoupé",
+  352
+ ],
+ [
+  "Bij de tent — het ritueel",
+  352
+ ],
+ [
+  "Locaties 0/6 · eindes 0/4",
+  352
+ ],
+ [
+  "Start volledige rondleiding",
+  352
+ ],
+ [
+  "Stop / herstel beginsituatie",
+  352
+ ],
+ [
+  "SKATES • STRAAT • NACHTTREINEN",
+  352
+ ],
+ [
+  "TESTSCÈNE · opslaan geblokkeerd",
+  352
+ ],
+ [
+  "Computer · persoonlijk overzicht",
+  352
+ ],
+ [
+  "Rand van de ramp — rustig moment",
+  352
+ ],
+ [
+  "Buiten naast de deur — het ritueel",
+  352
+ ],
+ [
+  "Geluid uit · schakel in met de bestaande geluidknop.",
+  352
+ ],
+ [
+  "Een nacht door de stad. Oude vrienden. De laatste trein.",
+  352
+ ],
+ [
+  "Test/autoplay: opslaan geblokkeerd; eigen save blijft intact.",
+  352
+ ],
+ [
+  "Tijdelijk testspel · geen autosave. Je kunt deze scène normaal doorspelen.",
+  352
+ ],
+ [
+  "Klik op Start. De demo kan tientallen minuten duren; pas de snelheid aan of pauzeer om te lezen.",
+  352
+ ],
+ [
+  "Escape: spelmenu · I: rugzak · K: computer · M: geluid · Klik in het beeld om gesprekken te vervolgen.",
+  352
+ ],
+ [
+  "Een gesimuleerde cursor klikt de echte spelknoppen aan. De echte spelacties bepalen geld en worpen; ook de nieuwe gesprekken worden aangeklikt. Na de eerste run worden gemarkeerde checkpoints hernomen voor alternatieve eindes. Je normale save wordt niet gewijzigd.",
+  352
+ ],
+ [
+  "Originele numeriek gesynthetiseerde spelmuziek. Mais: Blind (Korn), aangeleverd MIDI-arrangement: Nincam; drums/bewerking NeoSoleil. Zangpartij vervangen door niet-talige synthstem. Geen MT-32-emulatie of imitatie van een echte zangstem. Gebruiker bevestigt dat de MIDI-cover legaal gebruikt mag worden.",
+  352
+ ],
+ [
+  "De week begint. Je hebt één kans.",
+  350
+ ],
+ [
+  "Verder → · of klik in het beeld",
+  341
+ ],
+ [
+  "Verder →",
+  271
+ ],
+ [
+  "← Vorige",
+  260
+ ],
+ [
+  "€120 bij je · €0 gespaard · schuld €50.",
+  241
+ ],
+ [
+  "Op weg naar Zandhoek",
+  88
+ ],
+ [
+  "€120 · schuld €50 · vertraging 0 min",
+  88
+ ],
+ [
+  "Stempel",
+  66
+ ],
+ [
+  "5. Terug",
+  66
+ ],
+ [
+  "1. Neem een klusje",
+  66
+ ],
+ [
+  "3. Praat met iemand",
+  66
+ ],
+ [
+  "Kaartje, alstublieft.",
+  66
+ ],
+ [
+  "2. Kleine deal (€10–55)",
+  66
+ ],
+ [
+  "Week 1 · één bezoek per plek",
+  66
+ ],
+ [
+  "Wat wil je doen?",
+  55
+ ],
+ [
+  "Wisselburg · Zandhoek",
+  44
+ ],
+ [
+  "Sluisdam",
+  36
+ ],
+ [
+  "Zandhoek · het festival",
+  33
+ ],
+ [
+  "Ticket gekocht · de kust is dichtbij",
+  33
+ ],
+ [
+  "Voordeur",
+  30
+ ],
+ [
+  "6. Week afsluiten (huur €15)",
+  29
+ ],
+ [
+  "Camping · regen op het tentdoek",
+  28
+ ],
+ [
+  "Keuzes →",
+  26
+ ],
+ [
+  "Water",
+  22
+ ],
+ [
+  "Rotgors",
+  22
+ ],
+ [
+  "Eén kans",
+  22
+ ],
+ [
+  "Rustplek",
+  22
+ ],
+ [
+  "Treindeur",
+  22
+ ],
+ [
+  "Naar Mais",
+  22
+ ],
+ [
+  "4. Naar Mais",
+  22
+ ],
+ [
+  "Kaartjesautomaat",
+  22
+ ],
+ [
+  "Eten / campingklus",
+  22
+ ],
+ [
+  "1. Eten geregeld ✓",
+  22
+ ],
+ [
+  "2. Water geregeld ✓",
+  22
+ ],
+ [
+  "Metal club",
+  19
+ ],
+ [
+  "Fotolijstje",
+  19
+ ],
+ [
+  "Festivalflyer",
+  19
+ ],
+ [
+  "De straat",
+  18
+ ],
+ [
+  "De Vrije Lepel",
+  18
+ ],
+ [
+  "Week / toekomst",
+  18
+ ],
+ [
+  "Week 1 · Sluisdam",
+  18
+ ],
+ [
+  "1. Skatepark · contact",
+  18
+ ],
+ [
+  "3. Jeugdhonk · contact",
+  18
+ ],
+ [
+  "4. Thuis: sparen / uitgeven",
+  18
+ ],
+ [
+  "5. Trein naar Rotgors (€15)",
+  18
+ ],
+ [
+  "2. Koffieshop / café · contact",
+  18
+ ],
+ [
+  "€120 bij je · €0 gespaard · schuld €50. Klik op een plek op de kaart. Via Station koop je een stadskaartje.",
+  18
+ ],
+ [
+  "Koffieshop / café",
+  17
+ ],
+ [
+  "Aggressive inline",
+  16
+ ],
+ [
+  "1. Vooruit rijden",
+  16
+ ],
+ [
+  "5. Een soul grind",
+  16
+ ],
+ [
+  "3. Een 180 draaien",
+  16
+ ],
+ [
+  "4. Een 360 draaien",
+  16
+ ],
+ [
+  "2. Achteruit rijden",
+  16
+ ],
+ [
+  "Inlinewedstrijd · Bikkel rijdt eerst",
+  16
+ ],
+ [
+  "Inlinewedstrijd. Jouw beurt 1 van 3. Bikkel blijft voor.",
+  16
+ ],
+ [
+  "Einde",
+  13
+ ],
+ [
+  "Trick-run",
+  13
+ ],
+ [
+  "1. Begin opnieuw",
+  13
+ ],
+ [
+  "Duit",
+  11
+ ],
+ [
+  "Proloog",
+  11
+ ],
+ [
+  "Wieltje",
+  11
+ ],
+ [
+  "Spaarpot",
+  11
+ ],
+ [
+  "Telefoon",
+  11
+ ],
+ [
+  "De trein",
+  11
+ ],
+ [
+  "Bagagerek",
+  11
+ ],
+ [
+  "Controleur",
+  11
+ ],
+ [
+  "Huurenvelop",
+  11
+ ],
+ [
+  "Schuldbrief",
+  11
+ ],
+ [
+  "9. Naar Mais",
+  11
+ ],
+ [
+  "De weegschaal",
+  11
+ ],
+ [
+  "4. Zoek Lepel",
+  11
+ ],
+ [
+  "8. Rust (0/2)",
+  11
+ ],
+ [
+  "3. Rust (0/2)",
+  11
+ ],
+ [
+  "Reisinformatie",
+  11
+ ],
+ [
+  "1. Zoek Bikkel",
+  11
+ ],
+ [
+  "3. Zoek Toeter",
+  11
+ ],
+ [
+  "5. Zoek Bandje",
+  11
+ ],
+ [
+  "De eerste trein",
+  11
+ ],
+ [
+  "2. Zoek Wieltje",
+  11
+ ],
+ [
+  "Sluisdam · nacht",
+  11
+ ],
+ [
+  "Week 1 · Rotgors",
+  11
+ ],
+ [
+  "Kaartje of keten",
+  11
+ ],
+ [
+  "Zitplek / rusten",
+  11
+ ],
+ [
+  "1. Begin de nacht",
+  11
+ ],
+ [
+  "Rotgors · de rave",
+  11
+ ],
+ [
+  "Raam / rookverbod",
+  11
+ ],
+ [
+  "3. Rust genomen ✓",
+  11
+ ],
+ [
+  "Bikkel · skatepark",
+  11
+ ],
+ [
+  "3. Betaal €15 huur",
+  11
+ ],
+ [
+  "Naar vertrekperron",
+  11
+ ],
+ [
+  "7. Koop water (€2)",
+  11
+ ],
+ [
+  "De nacht gaat door",
+  11
+ ],
+ [
+  "2. Geluid aan / uit",
+  11
+ ],
+ [
+  "4. Bewaar je kalmte",
+  11
+ ],
+ [
+  "4. Repareer de radio",
+  11
+ ],
+ [
+  "4. Help in de keuken",
+  11
+ ],
+ [
+  "Stempel · conducteur",
+  11
+ ],
+ [
+  "€1.000 · twee levens",
+  11
+ ],
+ [
+  "1. Kies het festival",
+  11
+ ],
+ [
+  "3. Nog even nadenken",
+  11
+ ],
+ [
+  "Spaarpot en geldzaken",
+  11
+ ],
+ [
+  "5. Terug naar de week",
+  11
+ ],
+ [
+  "1. Beleefd antwoorden",
+  11
+ ],
+ [
+  "1. Luister naar Lepel",
+  11
+ ],
+ [
+  "← Terug naar woonkamer",
+  11
+ ],
+ [
+  "1. Bekijk de reisroute",
+  11
+ ],
+ [
+  "Wachten bij het bankje",
+  11
+ ],
+ [
+  "Laatste kaartcontrole,",
+  11
+ ],
+ [
+  "1. Metal club · contact",
+  11
+ ],
+ [
+  "4. Bezoek de buitenrave",
+  11
+ ],
+ [
+  "Terug. Het beton is nog",
+  11
+ ],
+ [
+  "3. Aankomst in Sluisdam",
+  11
+ ],
+ [
+  "2. Ga rustig in gesprek",
+  11
+ ],
+ [
+  "Reiziger bij het bankje",
+  11
+ ],
+ [
+  "3. Ga naar de geluidsman",
+  11
+ ],
+ [
+  "3. De straat · gevaarlijk",
+  11
+ ],
+ [
+  "Snackpauze bij het bankje",
+  11
+ ],
+ [
+  "1. Neem de volgende trein",
+  11
+ ],
+ [
+  "3. Stap zonder kaartje in",
+  11
+ ],
+ [
+  "6. Koop festivaleten (€4)",
+  11
+ ],
+ [
+  "1. Stop €50 in de spaarpot",
+  11
+ ],
+ [
+  "4. Los schuld af (max €50)",
+  11
+ ],
+ [
+  "1. Doorgaand kaartje (€24)",
+  11
+ ],
+ [
+  "2. De Vrije Lepel · contact",
+  11
+ ],
+ [
+  "4. Oefen een inline-landing",
+  11
+ ],
+ [
+  "4. Los de computerpuzzel op",
+  11
+ ],
+ [
+  "2. Stop €100 in de spaarpot",
+  11
+ ],
+ [
+  "2. Vertel over je contacten",
+  11
+ ],
+ [
+  "Intiem loodsfeest · Rotgors",
+  11
+ ],
+ [
+  "2. Vertrek naar het station",
+  11
+ ],
+ [
+  "3. Zonder kaartje instappen",
+  11
+ ],
+ [
+  "5. Rust uit tot de controle",
+  11
+ ],
+ [
+  "1. Lees vertrekbord (1 min)",
+  11
+ ],
+ [
+  "De achterlichten verdwijnen",
+  11
+ ],
+ [
+  "2. Praat met Hakkie & Beukie",
+  11
+ ],
+ [
+  "2. Probeer je leven te fixen",
+  11
+ ],
+ [
+  "Festivalflyer naast de plant",
+  11
+ ],
+ [
+  "Thuis · vertrek voorbereiden",
+  11
+ ],
+ [
+  "3. Help een reiziger (5 min)",
+  11
+ ],
+ [
+  "4. Ga naar het vertrekperron",
+  11
+ ],
+ [
+  "1. Koop tweede kaartje (€12)",
+  11
+ ],
+ [
+  "1. Help met bagage beveiligen",
+  11
+ ],
+ [
+  "2. Koop een snack (€3, 4 min)",
+  11
+ ],
+ [
+  "BUDMASTER PRIME · milestone 1",
+  11
+ ],
+ [
+  "4. Zoek aanwijzingen op flyers",
+  11
+ ],
+ [
+  "2. Alleen eerste traject (€12)",
+  11
+ ],
+ [
+  "2. Kijk naar de reisinformatie",
+  11
+ ],
+ [
+  "Terug. Goed. Er is werk of er is",
+  11
+ ],
+ [
+  "De spaarpot staat naast de flyer",
+  11
+ ],
+ [
+  "2. Vraag een reisvoorschot (€12)",
+  11
+ ],
+ [
+  "1. Controle afronden en aankomen",
+  11
+ ],
+ [
+  "5. Trein terug naar Sluisdam (€15)",
+  11
+ ],
+ [
+  "1. Laat je kaartje zien / handel af",
+  11
+ ],
+ [
+  "2. Stel eerst vragen — oefen Straatpraat",
+  11
+ ],
+ [
+  "3. Bedank voor de deal — zoek eerlijk werk",
+  11
+ ],
+ [
+  "3. Ga naar de toegestane rookcoupé (sfeer)",
+  11
+ ],
+ [
+  "1. Vraag wie je kan helpen — contact Wieltje",
+  11
+ ],
+ [
+  "4. Probeer stiekem te roken buiten de rookcoupé",
+  11
+ ],
+ [
+  "Bij je: €120 · Spaarpot: €0 · Schuld: €50 · Week 1",
+  11
+ ],
+ [
+  "Klik op de spaarpot, telefoon, huurenvelop of schuldbrief.",
+  11
+ ],
+ [
+  "Metalclub. Een soundcheck dreunt door. Bandje sorteert flyers.",
+  11
+ ],
+ [
+  "Koffieshop. Kopjes op de bar, kratten erachter. Toeter kijkt op.",
+  11
+ ],
+ [
+  "De Vrije Lepel. Beslagen ramen, een grote pan, afwas bij de spoelbak.",
+  11
+ ],
+ [
+  "Een scooter verdwijnt om de hoek. Iemand wacht bij het hek. Hier is geen vast contact.",
+  11
+ ],
+ [
+  "Na de wedstrijd zitten jullie op de rand van de ramp. Bikkel haalt een zakje tevoorschijn.",
+  11
+ ],
+ [
+  "€120 bij je · €0 gespaard · schuld €50. Klik op het bankje om te wachten op de volgende trein.",
+  11
+ ],
+ [
+  "Festival. Zoek wie je hebt uitgenodigd. Eten, water en rust blijven nodig. Gevonden: nog niemand.",
+  11
+ ],
+ [
+  "€120 bij je · €0 gespaard · schuld €50. Klik op de gele automaat voor kaartjes, of op de treindeur voor instappen.",
+  11
+ ],
+ [
+  "Een intieme loods. De bas drukt tegen je borst. Lepel staat aan de zijkant; Stekker en de gabbers tussen het publiek.",
+  11
+ ],
+ [
+  "€120 bij je · €0 gespaard · schuld €50. Klik op de automaat voor het tweede kaartje, of op de treindeur om in te stappen.",
+  11
+ ],
+ [
+  "€120 bij je · €0 gespaard · schuld €50. Klik op de spaarpot/tafel voor geldzaken, of op de voordeur om naar buiten te gaan.",
+  11
+ ],
+ [
+  "€120 bij je · €0 gespaard · schuld €50. Bekijk de route via de flyer aan de muur naast de plant. Klik op de voordeur voor vertrek.",
+  11
+ ],
+ [
+  "€120 bij je · €0 gespaard · schuld €50. Klik op het bagagerek, de reisinformatie, je zitplek of het raam. Elke keuze vervolgt de reis.",
+  11
+ ],
+ [
+  "€120 bij je · €0 gespaard · schuld €50. Klik op het vertrekbord, het bankje of de doorgang naar het perron. Je bestaande overstaptijd blijft gelden.",
+  11
+ ],
+ [
+  "De deal",
+  10
+ ],
+ [
+  "Sluisdam · vertrek",
+  10
+ ],
+ [
+  "Waar gaat het geld heen?",
+  10
+ ],
+ [
+  "Wisselburg · overstappen",
+  10
+ ],
+ [
+  "De bas, de soep, de onthulling",
+  10
+ ],
+ [
+  "Mais",
+  9
+ ],
+ [
+  "Het skatepark",
+  9
+ ],
+ [
+  "2. Blijf helder",
+  9
+ ],
+ [
+  "1. Bescherm jezelf",
+  9
+ ],
+ [
+  "1. Blijf bij de band",
+  9
+ ],
+ [
+  "De eindband · Zandhoek",
+  9
+ ],
+ [
+  "2. Bekijk de eindstand",
+  9
+ ],
+ [
+  "Hakkie & Beukie sluiten de uitgang af",
+  9
+ ],
+ [
+  "Hakkie en Beukie sluiten de uitgang af. Een klap doet je wankelen. Dit gevecht kun je niet winnen.",
+  9
+ ],
+ [
+  "Onderweg",
+  8
+ ],
+ [
+  "Een lange nacht",
+  8
+ ],
+ [
+  "Bij de eindband",
+  8
+ ],
+ [
+  "Ochtend · Sluisdam",
+  8
+ ],
+ [
+  "Trein naar Sluisdam",
+  8
+ ],
+ [
+  "Aankomst / coupédeur",
+  8
+ ],
+ [
+  "De laatste kilometers",
+  8
+ ],
+ [
+  "1. Aankomst in Sluisdam",
+  8
+ ],
+ [
+  "Instappen richting Zandhoek",
+  8
+ ],
+ [
+  "3. Vriendin · Vlinder bestaat",
+  8
+ ],
+ [
+  "1. Familie · zorg en verbondenheid",
+  8
+ ],
+ [
+  "4. Inline skaten · durf en beweging",
+  8
+ ],
+ [
+  "2. Festival · menigte en herinneringen",
+  8
+ ],
+ [
+  "€120 bij je · €0 gespaard · schuld €50. Klik op de coupédeur voor aankomst.",
+  8
+ ],
+ [
+  "€120 bij je · €0 gespaard · schuld €50. Klik op het fotolijstje op tafel om je foto te kiezen.",
+  8
+ ],
+ [
+  "De ochtend erna",
+  7
+ ],
+ [
+  "Een ander begin",
+  7
+ ],
+ [
+  "De stille weegschaal",
+  7
+ ],
+ [
+  "De stad schuift voorbij",
+  7
+ ],
+ [
+  "1. Kijk nog eens naar de flyer",
+  7
+ ],
+ [
+  "Het leven fixen",
+  6
+ ],
+ [
+  "Stempel controleert",
+  6
+ ],
+ [
+  "Contacten: Bikkel",
+  4
+ ],
+ [
+  "Schuld €50 · Huur €15/week",
+  4
+ ],
+ [
+  "€120 bij je · €0 in de spaarpot",
+  4
+ ],
+ [
+  "Uitgenodigd vóór vertrek:",
+  3
+ ],
+ [
+  "Elke plek één keer per week.",
+  3
+ ],
+ [
+  "en water.",
+  2
+ ],
+ [
+  "Rust: nodig.",
+  2
+ ],
+ [
+  "Mais · Zandhoek",
+  2
+ ],
+ [
+  "verkoopmethodes.",
+  2
+ ],
+ [
+  "Alleen uitgenodigde",
+  2
+ ],
+ [
+  "deal; deze prototype",
+  2
+ ],
+ [
+  "simuleert geen echte",
+  2
+ ],
+ [
+  "Vrienden gevonden: 5.",
+  2
+ ],
+ [
+  "Bezocht deze week: 0/3 in",
+  2
+ ],
+ [
+  "Nog €880 tot het spaardoel.",
+  2
+ ],
+ [
+  "vrienden zijn hier. Zoek je",
+  2
+ ],
+ [
+  "Werk of doe een kleine, abstracte",
+  2
+ ],
+ [
+  "vrienden vóór de band. Regel eten",
+  2
+ ],
+ [
+  "Eten: geregeld · Water: geregeld ·",
+  2
+ ],
+ [
+  "Op je aggressive inlines rol je het",
+  2
+ ],
+ [
+  "skatepark in. Je kiest een trick op",
+  2
+ ],
+ [
+  "Je ving de klappen op met je armen en trok je terug. Bescherming helpt je later veilig landen en je spullen beschermen.",
+  2
+ ],
+ [
+  "mee.",
+  1
+ ],
+ [
+  "open.",
+  1
+ ],
+ [
+  "naam.",
+  1
+ ],
+ [
+  "hem.”",
+  1
+ ],
+ [
+  "WEEK 1",
+  1
+ ],
+ [
+  "thuis.",
+  1
+ ],
+ [
+  "kring.",
+  1
+ ],
+ [
+  "je mee.",
+  1
+ ],
+ [
+  "helpen.",
+  1
+ ],
+ [
+  "1 van 3.",
+  1
+ ],
+ [
+  "Rotgors.",
+  1
+ ],
+ [
+  "kaartje.",
+  1
+ ],
+ [
+  "een plan.",
+  1
+ ],
+ [
+  "je haat.”",
+  1
+ ],
+ [
+  "Sluisdam.",
+  1
+ ],
+ [
+  "reistijd.",
+  1
+ ],
+ [
+  "gebruiken.",
+  1
+ ],
+ [
+  "SCHULD €50",
+  1
+ ],
+ [
+  "‘Stempel,’",
+  1
+ ],
+ [
+  "de duinen.",
+  1
+ ],
+ [
+  "SPAARPOT €0",
+  1
+ ],
+ [
+  "zegt Lepel.",
+  1
+ ],
+ [
+  "ontspannen.",
+  1
+ ],
+ [
+  "een gesprek.",
+  1
+ ],
+ [
+  "het terrein.",
+  1
+ ],
+ [
+  "leeg achter.",
+  1
+ ],
+ [
+  "extra boete.",
+  1
+ ],
+ [
+  "in de coupé.",
+  1
+ ],
+ [
+  "Schuld: €50.",
+  1
+ ],
+ [
+  "tevoorschijn.",
+  1
+ ],
+ [
+  "beurt 1 van 3.",
+  1
+ ],
+ [
+  "mouwen steken.",
+  1
+ ],
+ [
+  "ken jij daar?”",
+  1
+ ],
+ [
+  "een coupédeur.",
+  1
+ ],
+ [
+  "blijft geldig.",
+  1
+ ],
+ [
+  "vertrekperron.",
+  1
+ ],
+ [
+  "Rust: genomen.",
+  1
+ ],
+ [
+  "ook een keuze.",
+  1
+ ],
+ [
+  "blijven praten.",
+  1
+ ],
+ [
+  "in het publiek.",
+  1
+ ],
+ [
+  "Wisselburg €12.",
+  1
+ ],
+ [
+  "hielp: niemand.",
+  1
+ ],
+ [
+  "groeit de afwas.",
+  1
+ ],
+ [
+  "vooraf bekijken.",
+  1
+ ],
+ [
+  "bewaar je kalmte.",
+  1
+ ],
+ [
+  "voor dit traject.",
+  1
+ ],
+ [
+  "ongewassen kopjes.",
+  1
+ ],
+ [
+  "Op de flyers staan",
+  1
+ ],
+ [
+  "route te bekijken.",
+  1
+ ],
+ [
+  "Het festivalbewijs",
+  1
+ ],
+ [
+  "€0 in de spaarpot.",
+  1
+ ],
+ [
+  "op extra looptijd.",
+  1
+ ],
+ [
+  "een les die blijft.",
+  1
+ ],
+ [
+  "TELEFOONBALANS €120",
+  1
+ ],
+ [
+  "trekken gebouwen en",
+  1
+ ],
+ [
+  "of €12 per traject.",
+  1
+ ],
+ [
+  "om wiet te verkopen.",
+  1
+ ],
+ [
+  "festival of je leven",
+  1
+ ],
+ [
+  "winst niet het punt.",
+  1
+ ],
+ [
+  "klaar. Een doorgaand",
+  1
+ ],
+ [
+  "kaartje niet geldig.",
+  1
+ ],
+ [
+  "De maïskolf-mascotte",
+  1
+ ],
+ [
+  "lichten worden goud.",
+  1
+ ],
+ [
+  "Eerst: het skatepark,",
+  1
+ ],
+ [
+  "Buiten wacht de stad.",
+  1
+ ],
+ [
+  "moet nog aan de kant.",
+  1
+ ],
+ [
+  "vraagt om je kaartje.",
+  1
+ ],
+ [
+  "een gesprek beginnen.",
+  1
+ ],
+ [
+  "de laatste kilometers",
+  1
+ ],
+ [
+  "Vrienden gevonden: 0.",
+  1
+ ],
+ [
+  "niemand uit je kring.",
+  1
+ ],
+ [
+  "daarna begint de reis.",
+  1
+ ],
+ [
+  "niet veilig vastgezet.",
+  1
+ ],
+ [
+  "ritprijs; je bestaande",
+  1
+ ],
+ [
+  "Je hebt je aansluiting",
+  1
+ ],
+ [
+  "veel bekende gezichten",
+  1
+ ],
+ [
+  "Test: leven herstellen",
+  1
+ ],
+ [
+  "wachten lege kratten en",
+  1
+ ],
+ [
+  "(€500). De treinreis is",
+  1
+ ],
+ [
+  "en terug verandert geen",
+  1
+ ],
+ [
+  "Wachten kost geen extra",
+  1
+ ],
+ [
+  "samenzijn bij aankomst.",
+  1
+ ],
+ [
+  "Je staat op tijd op het",
+  1
+ ],
+ [
+  "Geen geld? Je kunt hulp",
+  1
+ ],
+ [
+  "Het festival wacht niet",
+  1
+ ],
+ [
+  "€24. Wat overblijft neem",
+  1
+ ],
+ [
+  "park kan een opruimbeurt",
+  1
+ ],
+ [
+  "spullen klaar te zetten.",
+  1
+ ],
+ [
+  "Eerst €1.000 sparen, dan",
+  1
+ ],
+ [
+  "Je leven herstellen kost",
+  1
+ ],
+ [
+  "keuzes. Geld meenemen is",
+  1
+ ],
+ [
+  "wegen wat je achterliet.",
+  1
+ ],
+ [
+  "Schuld: €50. Reis: 0 min",
+  1
+ ],
+ [
+  "Je wordt wakker naast een",
+  1
+ ],
+ [
+  "Je kunt helpen, samen een",
+  1
+ ],
+ [
+  "computer. Op tafel liggen",
+  1
+ ],
+ [
+  "ramen. Lepel roert in een",
+  1
+ ],
+ [
+  "volgende reis weer tegen.",
+  1
+ ],
+ [
+  "Stekker heeft connecties.",
+  1
+ ],
+ [
+  "Sluisdam was geen toeval.",
+  1
+ ],
+ [
+  "De tijd loopt alleen door",
+  1
+ ],
+ [
+  "verboden. Verderop is een",
+  1
+ ],
+ [
+  "Je aansluiting is weg. De",
+  1
+ ],
+ [
+  "doorgaande kaartje blijft",
+  1
+ ],
+ [
+  "vragen: de ritprijs wordt",
+  1
+ ],
+ [
+  "nogmaals Naar Mais kiest.",
+  1
+ ],
+ [
+  "Vrienden bij de band: 0 ·",
+  1
+ ],
+ [
+  "Je bent arm. Aan het begin",
+  1
+ ],
+ [
+  "contact. Blijf opletten en",
+  1
+ ],
+ [
+  "“Op weg naar Sluisdam? Wie",
+  1
+ ],
+ [
+  "het bij de controle laten.",
+  1
+ ],
+ [
+  "Hakkie en Beukie duiken op",
+  1
+ ],
+ [
+  "blijft voor onderweg en op",
+  1
+ ],
+ [
+  "Zandhoek. Je kunt de route",
+  1
+ ],
+ [
+  "Stempel stelt zich voor en",
+  1
+ ],
+ [
+  "Je hebt een geldig kaartje",
+  1
+ ],
+ [
+  "minuten. Je festivalbewijs",
+  1
+ ],
+ [
+  "geldig. Je mist het vroege",
+  1
+ ],
+ [
+  "gemiste aansluiting blijft",
+  1
+ ],
+ [
+  "Met je mee: niemand uit je",
+  1
+ ],
+ [
+  "Je hebt Mais bereikt, maar",
+  1
+ ],
+ [
+  "volgende versie kan verder",
+  1
+ ],
+ [
+  "krijg je één kans: een deal",
+  1
+ ],
+ [
+  "die grens kies je: naar het",
+  1
+ ],
+ [
+  "Hakkie en Beukie sluiten je",
+  1
+ ],
+ [
+  "soundcheck. Bandje probeert",
+  1
+ ],
+ [
+  "Een scooter verdwijnt om de",
+  1
+ ],
+ [
+  "even tijd voor een praatje.",
+  1
+ ],
+ [
+  "Misschien kom je hem op een",
+  1
+ ],
+ [
+  "De conducteur loopt vandaag",
+  1
+ ],
+ [
+  "Ze herkennen je. De klap in",
+  1
+ ],
+ [
+  "apart €24; het overige geld",
+  1
+ ],
+ [
+  "kan leiden tot een boete en",
+  1
+ ],
+ [
+  "aankomst op of na minuut 0.",
+  1
+ ],
+ [
+  "Je avontuur gaat verder. De",
+  1
+ ],
+ [
+  "tuimelt over het podium. De",
+  1
+ ],
+ [
+  "Je onderarmen zijn beurs. Je",
+  1
+ ],
+ [
+  "kabels en een stapel stoelen",
+  1
+ ],
+ [
+  "Een klus, een computerpuzzel",
+  1
+ ],
+ [
+  "Vanachter de deur dreunt een",
+  1
+ ],
+ [
+  "grote pan; naast de spoelbak",
+  1
+ ],
+ [
+  "Help met een klus, draai mee",
+  1
+ ],
+ [
+  "kiezen. Festival: €500 + €24",
+  1
+ ],
+ [
+  "Je kunt een praatje maken of",
+  1
+ ],
+ [
+  "kost €500. De treinreis kost",
+  1
+ ],
+ [
+  "€1000: minimaal €1.000, maar",
+  1
+ ],
+ [
+  "Je festivalbewijs is gekocht",
+  1
+ ],
+ [
+  "geregeld; je spaarpot blijft",
+  1
+ ],
+ [
+  "Zonder geldig kaartje reizen",
+  1
+ ],
+ [
+  "schuld. Een gesprek maakt je",
+  1
+ ],
+ [
+  "Dit is je vertrekbeslissing;",
+  1
+ ],
+ [
+  "Je kunt rustig antwoorden of",
+  1
+ ],
+ [
+  "Extra acties kosten tijd. Je",
+  1
+ ],
+ [
+  "nog een kaartje nodig (€12).",
+  1
+ ],
+ [
+  "Eten: nodig · Water: nodig ·",
+  1
+ ],
+ [
+  "Je bent bij het podium. Zoek",
+  1
+ ],
+ [
+  "Schuld: €50. Wie je onderweg",
+  1
+ ],
+ [
+  "eeuwig. Maar soms is blijven",
+  1
+ ],
+ [
+  "Je hebt een reis gemaakt. De",
+  1
+ ],
+ [
+  "kost €500; de treinreis apart",
+  1
+ ],
+ [
+  "kunt dit niet winnen, maar je",
+  1
+ ],
+ [
+  "Bikkel neemt de leiding. Jouw",
+  1
+ ],
+ [
+  "Wieltje zit op de rand van de",
+  1
+ ],
+ [
+  "Naast hem ligt een bezem: het",
+  1
+ ],
+ [
+  "Bij De Vrije Lepel beslaan de",
+  1
+ ],
+ [
+  "wachten; hier kent niemand je",
+  1
+ ],
+ [
+  "Een conducteur controleert je",
+  1
+ ],
+ [
+  "door. Je hebt even tijd om de",
+  1
+ ],
+ [
+  "Lepel staat bij de soepketel.",
+  1
+ ],
+ [
+  "“De Vrije Lepel was nooit van",
+  1
+ ],
+ [
+  "Op dit moment: €120 op zak en",
+  1
+ ],
+ [
+  "Een reiziger krijgt de bagage",
+  1
+ ],
+ [
+  "In deze gewone coupé is roken",
+  1
+ ],
+ [
+  "juiste perron bereiken kost 5",
+  1
+ ],
+ [
+  "Zoek eerst de route, of reken",
+  1
+ ],
+ [
+  "kunt elke actie maar één keer",
+  1
+ ],
+ [
+  "Je kaartje is geldig. Je kunt",
+  1
+ ],
+ [
+  "Je reis: 0 min vertraging, €0",
+  1
+ ],
+ [
+  "Eerst spaar je €1.000. Pas bij",
+  1
+ ],
+ [
+  "herstellen. Het festivalbewijs",
+  1
+ ],
+ [
+  "vrij is. Geen overwinning, wel",
+  1
+ ],
+ [
+  "applaus op, maar vandaag is de",
+  1
+ ],
+ [
+  "waar die storing vandaan komt?",
+  1
+ ],
+ [
+  "of een gesprek: waar begin je?",
+  1
+ ],
+ [
+  "tegelijk flyers te sorteren en",
+  1
+ ],
+ [
+  "aanwijzingen voor de avond. Je",
+  1
+ ],
+ [
+  "in de keuken of maak tijd voor",
+  1
+ ],
+ [
+  "De flyer ligt naast de pot. De",
+  1
+ ],
+ [
+  "balans op je telefoon zegt wat",
+  1
+ ],
+ [
+  "trein, de rest neem je mee. Je",
+  1
+ ],
+ [
+  "stelt hij zich voor. Hij heeft",
+  1
+ ],
+ [
+  "seinen voorbij; verderop sluit",
+  1
+ ],
+ [
+  "“Graai wilde de keten breken,”",
+  1
+ ],
+ [
+  "Route: Sluisdam → Wisselburg →",
+  1
+ ],
+ [
+  "De trein naar Wisselburg staat",
+  1
+ ],
+ [
+  "Nog 8 minuten tot vertrek. Het",
+  1
+ ],
+ [
+  "Voor dit tweede traject heb je",
+  1
+ ],
+ [
+  "kiest hoe je de nacht doorkomt.",
+  1
+ ],
+ [
+  "denkt terug aan hoe je je hoofd",
+  1
+ ],
+ [
+  "Op tafel staat een herinnering.",
+  1
+ ],
+ [
+  "veilige landing oefenen of even",
+  1
+ ],
+ [
+  "Toeter tikt tegen een radio die",
+  1
+ ],
+ [
+  "Duit wijst naar een vastgelopen",
+  1
+ ],
+ [
+  "Je vindt een plek bij het raam.",
+  1
+ ],
+ [
+  "aparte, fictieve rookcoupé waar",
+  1
+ ],
+ [
+  "volgende trein vertrekt over 30",
+  1
+ ],
+ [
+  "Alleen gevonden vrienden tellen",
+  1
+ ],
+ [
+  "je eigen route. Een nieuwe reis",
+  1
+ ],
+ [
+  "de ramps en rails; Bikkel blijft",
+  1
+ ],
+ [
+  "Een riskantere trick levert meer",
+  1
+ ],
+ [
+  "Na de wedstrijd delen jullie een",
+  1
+ ],
+ [
+  "Bikkel naar zijn contacten, stel",
+  1
+ ],
+ [
+  "kunt ook direct je handen uit de",
+  1
+ ],
+ [
+  "Er ligt een klus, maar geen vast",
+  1
+ ],
+ [
+  "je bij je draagt; de spaarpot is",
+  1
+ ],
+ [
+  "Je kaartje zit in je zak. Buiten",
+  1
+ ],
+ [
+  "apart: €24 voor beide trajecten,",
+  1
+ ],
+ [
+  "Buiten schuift Sluisdam voorbij.",
+  1
+ ],
+ [
+  "Kies hoe je dit deel van de reis",
+  1
+ ],
+ [
+  "gehaald. In de verte verschijnen",
+  1
+ ],
+ [
+  "hier eventueel Bikkel voordat je",
+  1
+ ],
+ [
+  "vertraging, €0 boetes. Je volgde",
+  1
+ ],
+ [
+  "begint alleen via Begin opnieuw.",
+  1
+ ],
+ [
+  "in. Een klap doet je wankelen. Je",
+  1
+ ],
+ [
+  "fotolijstje, een festivalflyer en",
+  1
+ ],
+ [
+  "Je hoeft geen deal te doen. Vraag",
+  1
+ ],
+ [
+  "ramp en trekt zijn inlines strak.",
+  1
+ ],
+ [
+  "alleen maar kraakt. Achter de bar",
+  1
+ ],
+ [
+  "hoek. Bij het hek staat iemand te",
+  1
+ ],
+ [
+  "kaartje kost €24; een kaartje tot",
+  1
+ ],
+ [
+  "Je ziet tenten en festivalbandjes",
+  1
+ ],
+ [
+  "boetes. Je volgde je eigen route.",
+  1
+ ],
+ [
+  "Bij het hek roept Wieltje om hulp.",
+  1
+ ],
+ [
+  "Je trekt je terug zodra de uitgang",
+  1
+ ],
+ [
+  "nooit minder dan schuld plus huur.",
+  1
+ ],
+ [
+  "doen. Timing kan bij het instappen",
+  1
+ ],
+ [
+  "Bikkel neemt de leiding. Jouw beurt",
+  1
+ ],
+ [
+  "joint. Bikkel haalt een klein zakje",
+  1
+ ],
+ [
+  "Er is werk genoeg. Of kijk je eerst",
+  1
+ ],
+ [
+  "het ritueel wel is toegestaan; heen",
+  1
+ ],
+ [
+  "minuten. Je mist de aansluiting bij",
+  1
+ ],
+ [
+  "een voorschot bij je schuld, zonder",
+  1
+ ],
+ [
+  "kritische vragen of kies voor eerlijk",
+  1
+ ],
+ [
+  "de ramps en rails; Bikkel blijft voor.",
+  1
+ ],
+ [
+  "“Eén kans. Je hoeft niet te worden wie",
+  1
+ ],
+ [
+  "werk. De stad gaat hoe dan ook voor je",
+  1
+ ]
+]

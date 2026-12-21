@@ -1,59 +1,51 @@
 # Vertaalgaten
 
-Gemeten met twee tests die alle 32 scènes doorlopen:
+Vier talen: Nederlands (bron), Engels, Japans en Arabisch. Gemeten door alle 32
+scènes te doorlopen en elke schermtekst te beoordelen.
 
-- `node test/dutch-sources.js` — de gezaghebbende meting. Vangt elke tekst die de
-  vertaler als *bron* te zien krijgt en er nog Nederlands uit komt (ook half vertaald).
-- `node test/dutch-leak.js` — de schermmeting: hoeveel van de zichtbare tekst nog
-  Nederlands is als de taal op Engels staat.
+| taal | woordenboekregels | nog Nederlandse bronteksten | Nederlands op het scherm |
+|---|---|---|---|
+| Engels | 1.233 | **0** | **0,0%** (0 van 14.292 tekens) |
+| Japans | 2.540 | **0** | **0,0%** (0 van 9.919 tekens) |
+| Arabisch | 333 | **0** | **0,0%** (0 van 12.809 tekens) |
 
-## Engels — klaar
+De tijd dat hier "38 gaten" stond, is voorbij: dat waren geen ontbrekende
+vertalingen maar een pagineringsfout. Zie `docs/SCAN-RAPPORT.md` §3.3.
 
-| meting | uitkomst |
-|---|---|
-| onvertaalde bronteksten | **0** |
-| Nederlandse schermtekst | **0 tekens van 14.292 = 0,0%** |
+## Wat er onderweg gerepareerd is
 
-Vóór deze ronde was dat 32,7% Nederlands op het scherm. De laatste gaten zaten in
-de proloog, de reisroute (een template met een variabele), conducteur Stempel en
-de Lepel-dialoog — die staan in de bron als losse alinea's, dus elk fragment heeft
-een eigen woordenboekregel nodig.
+- **Vertalen vóór pagineren.** Het woordenboek staat op hele zinnen, de lezer
+  knipt in pagina's. Zonder deze stap matcht geen enkele pagina.
+- **De titelkaart** viel buiten het vertaalbereik en bleef in elke taal
+  Nederlands — inclusief het opschrift `WERKTITEL`.
+- **De paginacache** bevatte de taal niet, dus een open scherm bleef na een
+  taalwissel in de oude taal staan. En de hertekening-luisteraar stond op
+  `document` terwijl de taalmodule het event op `window` stuurt.
+- **Japans gebruikte maar 500 van de 2.540 regels** en sloeg alles boven de 64
+  tekens over. Precies de lange verhalende alinea's vielen dus weg. Beide
+  limieten zijn weg.
+- **Arabisch is erbij gekomen**, inclusief rechts-naar-links: `dir="rtl"`,
+  gespiegelde tekstuitlijning en een `gameArabicFormat` voor regels met cijfers.
+- **De hulpvensters** (rituelen, hoverlabels) hadden hun eigen `en()?…:…`-truc en
+  kenden daardoor alleen Nederlands en Engels. Ze lopen nu via dezelfde
+  vertaler, zodat Japans en Arabisch daar ook werken.
 
-## Japans — nog open
+## Arabisch: hoe compleet is het?
 
-Na dezelfde reparatie blijft er in het Japans dit over: **16 teksten, 639 tekens**
-(was 95 teksten / 3.125 tekens). Het zijn vooral lange verhalende alinea's:
+Het Arabisch dekt de volledige schermoppervlakte van een doorspeling: verhaal,
+keuzes, HUD, reislogica, rituelen en menus. Wat er nog niet in zit, zijn teksten
+die buiten de getoetste route vallen — bijvoorbeeld zeldzame einde-scenario's.
+De meting is eerlijk over wat er wél in zit: nul Nederlandse resten in de tour.
 
-- stelt hij zich voor. Hij heeft even tijd voor een praatje.
-- Inlinewedstrijd. Jouw beurt 1 van 3. Bikkel blijft voor.
-- Bij je: €120 · Spaarpot: €0 · Schuld: €50 · Week 1
-- Op dit moment: €120 op zak en €0 in de spaarpot.
-- Vrienden bij de band: 0 · niemand uit je kring.
-- Bikkel neemt de leiding. Jouw beurt 1 van 3.
-- Schuld: €50. Wie je onderweg hielp: niemand.
-- “Op weg naar Sluisdam? Wie ken jij daar?”
-- €120 bij je · €0 gespaard · schuld €50.
-- €0 bij je · €0 gespaard · schuld €50.
-- “De Vrije Lepel was nooit van hem.”
-- Met je mee: niemand uit je kring.
-- €120 bij je · €0 in de spaarpot
-- Bikkel neemt de leiding. Jouw
-- Je bent arm. Aan het begin
-- Trein naar Sluisdam
+Voor redactionele afwerking is een moedertaalspreker nodig: toon, aanspreekvorm
+en de keuze tussen formeel en informeel Arabisch zijn nog niet nagekeken.
 
-Twee dingen om te weten voordat je hieraan begint:
-
-1. De Japanse module slaat **regels langer dan 64 tekens over** en gebruikt maar
-   **500 woordenboekregels per ronde** (`selectDictionary` in `game-language.js`).
-   Precies de lange alinea's vallen dus buiten de vertaling. Dat is code, geen tekst.
-2. De rest vraagt een moedertaalspreker: toon en aanspreekvorm bepalen of het
-   natuurlijk leest.
-
-## Zo meet je het opnieuw
+## Opnieuw meten
 
 ```
-node test/dutch-sources.js   # 0 = geen enkel gat meer in het Engels
-node test/dutch-leak.js      # 0,0% = geen Nederlands op het scherm
-LANG_TEST=ja node test/scene-tour.js   # gatenlijst voor het Japans
+node test/dutch-sources.js            # Engels: 0 = geen enkel gat
+GAME_LANG=ja node test/dutch-sources.js
+GAME_LANG=ar node test/dutch-sources.js
+GAME_LANG=ar node test/dutch-leak.js  # schermmeting, 0,0% is het doel
+node test/screen-texts.js             # welke teksten komen er op het scherm
 ```
-

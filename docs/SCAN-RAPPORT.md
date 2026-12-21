@@ -232,3 +232,28 @@ Opnieuw bouwen na een wijziging:
 ```
 python3 tools/build-pakket.py --version complete-v5.2
 ```
+
+### 3.4 Japans en Arabisch (ronde 2)
+
+Het Japans bleek niet alleen een vertaalprobleem. De motor gebruikte maar **500
+van de 2.540 woordenboekregels** en sloeg elke regel **langer dan 64 tekens**
+over — precies de lange verhalende alinea's. Beide limieten zijn weg; daarmee
+gingen de Japanse gaten van 95 teksten naar 0.
+
+Daarna kwam het Arabisch erbij, met vier dingen die verder gaan dan een woordenboek:
+
+1. **Rechts-naar-links.** `document.documentElement.dir` schakelt mee, tekst en
+   keuzeknoppen spiegelen, en er is een aparte opmaaklaag voor cijfers en tellers
+   (`gameArabicFormat`) zodat bedragen en weeknummers leesbaar blijven.
+2. **Taalkeuze in het startmenu** met `العربية（تجريبية）`; de keuze wordt bewaard
+   en werkt ook na een herstart.
+3. **De hulpvensters deden niet mee.** De ritueel- en hoverlabels hadden een
+   eigen `en()?…:…`-truc en kenden alleen Nederlands en Engels. Ze lopen nu via
+   dezelfde vertaler; de oude Engelse bewoordingen zijn uit de vorige commit
+   overgenomen zodat er niets veranderde.
+4. **Zinsgewijze terugval.** Een lange regel die maar half matcht, wordt nu per
+   zin vertaald; in het Japans en Arabisch bepaalt het aantal achtergebleven
+   Latijnse woorden of dat resultaat beter is dan het geheel.
+
+Stand: Engels, Japans en Arabisch geven alle drie **0 onvertaalde bronteksten**
+en **0,0% Nederlands op het scherm** in de 32-scène-tour.
