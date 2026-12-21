@@ -144,7 +144,16 @@ kopiëren. Dat is ook de huisregel uit `ART_PREPRODUCTION_SKILL.md`: meten eerst
 
 ---
 
-## 7. Herhaalbaar
+## 7. De losse kopie in Drive voegt niets toe
+
+Op 21 december 22:15–22:18 UTC zijn dezelfde bestanden ook los naar Drive gekopieerd. Na
+vergelijking met de zips: alles wat nieuw leek (`back_*.png`, `*_prev.png`) zat er al in — de
+zips bevatten 306 PNG's, niet 299. Wat er écht alleen in de losse kopie staat zijn tien
+QA-platen (`n_*.png`, 8,2 MB) uit de delta-ronde: geannoteerde screenshots die per scène
+vastleggen welke lamp flikkert en waar stoom opstijgt. Die spec is waardevol, de bestanden
+niet. Zie [`DRIVE-VERSCHIL.md`](DRIVE-VERSCHIL.md).
+
+## 8. Herhaalbaar
 
 ```sh
 # de zes delen opnieuw ophalen (id's in budmaster/MANIFEST.md), dan:
