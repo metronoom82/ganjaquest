@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Locaties vergeleken — Budmaster Prime tegen Ganja Quest</title>
+<style>
+:root{--bg:#101713;--pane:#17201a;--lijn:#3b4a3a;--tekst:#e9e3cf;--zwak:#a8b39c;--goud:#d9bc7a;--groen:#8fd08a;--grijs:#9aa39a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tekst);font:16px/1.6 Georgia,serif}
+main{max-width:1000px;margin:0 auto;padding:40px 22px 80px}
+h1{font-size:30px;line-height:1.2;margin:0 0 6px;color:#f4e9cb}
+h1 span{color:var(--goud)}
+h2{font-size:21px;margin:44px 0 10px;color:var(--goud);border-bottom:1px solid var(--lijn);padding-bottom:8px}
+h3{font-size:17px;margin:26px 0 8px;color:#e7d9b1}
+p{margin:10px 0}
+code{background:#0b1210;border:1px solid var(--lijn);border-radius:4px;padding:1px 5px;font:13px/1.4 ui-monospace,monospace;color:#cfe0c6}
+.lead{color:var(--zwak);font-size:17px}
+.kaart{background:var(--pane);border:1px solid var(--lijn);border-radius:10px;padding:18px 20px;margin:18px 0}
+.kaart.goed{border-left:4px solid var(--groen)}
+.kaart.let{border-left:4px solid var(--goud)}
+table{width:100%;border-collapse:collapse;margin:14px 0;font-size:14.5px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid #26301f;vertical-align:top}
+th{color:var(--zwak);font:12px/1.3 system-ui,sans-serif;text-transform:uppercase;letter-spacing:.06em}
+tbody tr:hover{background:#1b241c}
+.badge{display:inline-block;font:11px/1 system-ui,sans-serif;letter-spacing:.04em;text-transform:uppercase;padding:4px 7px;border-radius:99px;white-space:nowrap}
+.b-dekt{background:#1e3a24;color:var(--groen);border:1px solid #2f5b38}
+.b-kand{background:#3a2f16;color:var(--goud);border:1px solid #5c4a1f}
+.b-nee{background:#232a23;color:var(--grijs);border:1px solid #38423a}
+.paar{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:14px 0}
+.paar figure{margin:0}
+.paar img{width:100%;border-radius:8px;border:1px solid var(--lijn);display:block;background:#000}
+.paar figcaption{font:12.5px/1.45 system-ui,sans-serif;color:var(--zwak);padding-top:7px}
+.rij{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:14px 0}
+.rij figure{margin:0}
+.rij img{width:100%;border-radius:6px;border:1px solid var(--lijn);display:block}
+.rij figcaption{font:12px/1.4 system-ui,sans-serif;color:var(--zwak);padding-top:5px}
+ul{margin:10px 0 10px 18px;padding:0}
+li{margin:5px 0}
+.kleintjes{font-size:13.5px;color:var(--zwak)}
+@media(max-width:700px){.paar{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main>
+
+<h1>Locaties vergeleken <span>/</span> Budmaster Prime tegen Ganja Quest</h1>
+<p class="lead">Eenentwintig plekken uit de Budmaster-set naast de zestien tekeningen die Ganja Quest zelf heeft (voor 21 schermen). Waar zit lore die wij missen, en waar is het gewoon dezelfde tekening?</p>
+
+<div class="kaart goed">
+  <p><b>De uitkomst.</b> Budmaster Prime en Ganja Quest vertellen <b>dezelfde wereld</b> — dezelfde steden, hetzelfde festival, dezelfde personages, hetzelfde fotolijstje, dezelfde weegschaal. Daarom zijn de beelden ook familie van elkaar: van de 21 Budmaster-plekken hebben er <b>19 al een eigen plek in Ganja Quest</b>, en waar ze verschillen is <b>ons</b> beeld het nieuwere (16:9 gevuld, zonder ingebakken personages).</p>
+  <p>Twee plekken zijn een echt gat in onze lore: <b>de weegschaal</b> (het keukentafereel bij ochtendgloren, het hart van het hele verhaal) en <b>de strandboulevard van Zandhoek</b>. Daarnaast zijn er drie skate-beelden die onze vier skate-scènes uit één tekening laten leven.</p>
+</div>
+
+<h2>Hoe ik dit heb gedaan</h2>
+<p>Drie bronnen naast elkaar, geen gevoel:</p>
+<ul>
+  <li><b>De bijbel</b> — <code>game_bible.md</code> uit de Budmaster-set (48 kB, de lore staat er per plek in: wie er staat, wat je er doet, welke vlaggen het zet).</li>
+  <li><b>De bestanden</b> — alle 30 achtergrondbestanden van Budmaster (21 plekken plus varianten), op naam, formaat en afmeting.</li>
+  <li><b>Het spel zelf</b> — Ganja Quest in jsdom geladen en per scène uitgeschreven: welke personages er staan, welke knoppen er zijn, welke tekst er hangt. Daarvoor zit er nu een hulpje in de repo: <code>node tools/scherm-inhoud.js home,spot:cafe</code>.</li>
+</ul>
+
+<h2>Dezelfde wereld, twee keer verteld</h2>
+<p>De bijbel noemt <b>Sluisdam → Vlaardam → Schierdam → Rotgors → Zandhoek</b>, de fotolijstkeuze die je skillz bepaalt, de weegschaal waar €1.000 je ticket óf je leven is, en de cast: Bikkel, Wieltje, Toeter, Duit, Lepel, Stekker, Bandje, Vlinder, Stempel, Hakkie &amp; Beukie, Graai. Ganja Quest heeft ze <b>allemaal</b>, inclusief de weegschaal, de spaarpot, de weeklimiet van één bezoek per plek en het ritueel op de R-toets. Budmaster is dus geen andere game met bruikbare plaatjes; het is <b>dezelfde game in een andere uitvoering</b>.</p>
+
+<table>
+<thead><tr><th>Budmaster-plek</th><th>Rol in de bijbel</th><th>Ganja Quest nu</th><th>Oordeel</th></tr></thead>
+<tbody>
+<tr><td>skatepark_night</td><td>Proloog: nacht, joint, Hakkie &amp; Beukie, de onwinbare klap</td><td><code>intro.webp</code> — gebruikt voor intro, beatdown en oefenen</td><td><span class="badge b-dekt">al gedekt</span></td></tr>
+<tr><td>fight_alley</td><td>Geen eigen plek in de bijbel: de klap is in het park</td><td><code>intro.webp</code></td><td><span class="badge b-nee">niet nodig</span></td></tr>
+<tr><td>contest_park</td><td>Skatewedstrijd tegen Bikkel, op het park</td><td><code>deal.webp</code> — hetzelfde dagbeeld voor skate, skatepark, contestStreet en deal</td><td><span class="badge b-kand">kandidaat</span></td></tr>
+<tr><td>contest_street</td><td>Straatcontest</td><td><code>deal.webp</code></td><td><span class="badge b-kand">kandidaat</span></td></tr>
+<tr><td>freerun_park</td><td>Vrij rollen door de stad</td><td><code>deal.webp</code> en voor Rotgors <code>street.webp</code></td><td><span class="badge b-kand">kandidaat</span></td></tr>
+<tr><td>morning_room</td><td>Ochtend thuis: fotolijstje, flyer, plan</td><td><code>woonkamer-mais-herbouwd.png</code></td><td><span class="badge b-nee">niet nodig</span></td></tr>
+<tr><td>vcr_room</td><td>De VCR-hoek thuis</td><td>close-up: <code>home-retro.js</code>, <code>home-dos.js</code>, <code>home-winamp.js</code></td><td><span class="badge b-nee">niet nodig</span></td></tr>
+<tr><td>home_street_night</td><td>De straat voor je huis</td><td>de hub toont de kaart van Sluisdam</td><td><span class="badge b-nee">niet nodig</span></td></tr>
+<tr><td>jeugdhonk</td><td>Wieltje: kleine beetjes, klusjesluik, CRT met Toeter-tapes</td><td><code>youth.webp</code> — met Duit, en met de computer die zij niet hebben</td><td><span class="badge b-dekt">al gedekt</span></td></tr>
+<tr><td>coffeeshop</td><td>Toeter: zakje-deal, speakers, stamgasten</td><td><code>cafe.webp</code></td><td><span class="badge b-dekt">al gedekt</span></td></tr>
+<tr><td>metal_club</td><td>Duit: grote deals, podium, jukebox</td><td><code>metal.webp</code> — met Bandje</td><td><span class="badge b-dekt">al gedekt</span></td></tr>
+<tr><td>kraakpand</td><td>De Vrije Lepel: Graai, soep, backstage-route, prikbord</td><td><code>soup.webp</code></td><td><span class="badge b-dekt">al gedekt</span></td></tr>
+<tr><td>straat_v2</td><td>Verkopen op straat, beroving, zwerver, snackluik</td><td><code>street.webp</code> — Straatpraat en snack €3, geen beroving</td><td><span class="badge b-dekt">al gedekt</span></td></tr>
+<tr><td>strand</td><td>De boulevard van Zandhoek, de verkoop-scène aan de kust</td><td><b>niets</b> — de kust bestaat alleen als festivalveld</td><td><span class="badge b-kand">kandidaat</span></td></tr>
+<tr><td>train_station</td><td>Perron, kaartmachine, Stempel</td><td><code>station.webp</code></td><td><span class="badge b-dekt">al gedekt</span></td></tr>
+<tr><td>train_interior (+clean, grimy)</td><td>De rit, de conducteur, de keten van twee checks</td><td><code>train.webp</code>, <code>trainClean</code>, <code>trainGrimy</code></td><td><span class="badge b-dekt">al gedekt</span></td></tr>
+<tr><td>rave_indoor (+rave_night)</td><td>De intieme loods, Stekker, de gabbers, de onthulling over Graai</td><td><code>rave.webp</code></td><td><span class="badge b-dekt">al gedekt</span></td></tr>
+<tr><td>festival_night (+v2, v3, v4, v5)</td><td>Het terrein, de bende verzamelen, Koren</td><td><code>festival.webp</code> + <code>camping.webp</code> + <code>podium.webp</code></td><td><span class="badge b-dekt">al gedekt</span></td></tr>
+<tr><td>weegschaal</td><td>De stille weegschaal: keukentafel bij ochtendgloren, bronzen weegschaal, glazen pot, envelop, bandje. Hier valt het einde.</td><td><code>homeMoney</code> op de woonkamerfoto: spaarpot en geldzaken</td><td><span class="badge b-kand">kandidaat</span></td></tr>
+<tr><td>draaitafel</td><td>Rollen aan de keukentafel, 's nachts</td><td>het ritueel verschijnt overál, op elk scherm (Dienblad — het ritueel)</td><td><span class="badge b-nee">niet nodig</span></td></tr>
+</tbody>
+</table>
+
+<h2>Het beeld: dezelfde tekening, andere uitsnede</h2>
+<p>Dit is de belangrijkste vondst, want hij bepaalt of overnemen überhaupt nut heeft. Twee willekeurige paren:</p>
+
+<div class="paar">
+  <figure>
+    <img src="locatie-vergelijk/hun-koffieshop.jpg" alt="Budmaster: koffieshop">
+    <figcaption><b>Budmaster</b> — <code>bg_coffeeshop.png</code>, 1195×896. Let op de twee figuren die <b>in de tekening zelf</b> zitten: die kunnen wij niet verplaatsen of aanspreken.</figcaption>
+  </figure>
+  <figure>
+    <img src="locatie-vergelijk/ons-cafe.jpg" alt="Ganja Quest: café">
+    <figcaption><b>Ganja Quest</b> — <code>cafe.webp</code>, 1376×768. Dezelfde kamer, zelfde jukebox, zelfde schoolbord. Maar leeg, breder, en met plaats voor Toeter als sprite.</figcaption>
+  </figure>
+</div>
+
+<div class="paar">
+  <figure>
+    <img src="locatie-vergelijk/hun-jeugdhonk.jpg" alt="Budmaster: jeugdhonk">
+    <figcaption><b>Budmaster</b> — <code>bg_jeugdhonk.png</code>, 1575×656. Boven en onder zit een lege band: dit canvas is breder dan de tekening, en de CRT-computer ontbreekt.</figcaption>
+  </figure>
+  <figure>
+    <img src="locatie-vergelijk/ons-jeugdhonk.jpg" alt="Ganja Quest: jeugdhonk">
+    <figcaption><b>Ganja Quest</b> — <code>youth.webp</code>, 1376×768. Zelfde hoek en meubels, maar het beeld is gevuld tot de randen en de computer staat er — precies het object waar Duit je naartoe stuurt.</figcaption>
+  </figure>
+</div>
+
+<p>Onze beelden zijn dus <b>de latere versie van dezelfde illustraties</b>: 16:9 in plaats van breed met dode banden, zonder ingebakken personages, en met de extra voorwerpen die onze scènes nodig hebben. Overnemen zou hier achteruitgaan.</p>
+
+<h3>Afmetingen, alle 30 bestanden</h3>
+<table>
+<thead><tr><th>formaat</th><th>aantal</th><th>betekenis</th></tr></thead>
+<tbody>
+<tr><td>1575 × 656</td><td>17</td><td>breed canvas met lege banden boven en onder — niet 16:9</td></tr>
+<tr><td>1195 × 896</td><td>9</td><td>bijna 4:3, meestal met personages erin</td></tr>
+<tr><td>1824 × 1376</td><td>1</td><td>dubbel formaat uitzondering (festival v5)</td></tr>
+<tr><td>1408 × 768 · 1264 × 846</td><td>2</td><td>weegschaal en rave, net naast 16:9</td></tr>
+<tr><td><b>1376 × 768</b></td><td><b>1</b></td><td>en dat is <code>bg_fight_alley</code> — de enige die al op ons formaat staat</td></tr>
+</tbody>
+</table>
+<p class="kleintjes">Elk overgenomen beeld moet dus opnieuw uitgesneden worden naar 1376×768, en bij de 1575×656-bestanden betekent dat kiezen wat er van boven en onder af gaat.</p>
+
+<h2>Waar de lore wél afwijkt</h2>
+<p>Niet in de beelden, maar in de invulling. Vier dingen die ik onderweg tegenkwam en die los van de locaties interessant zijn:</p>
+<ul>
+  <li><b>Wie woont waar.</b> In de bijbel zit <b>Wieltje</b> in het jeugdhonk en <b>Duit</b> in de metalclub. In Ganja Quest zit <b>Duit</b> in het jeugdhonk en <b>Bandje</b> in de metalclub; Wieltje staat bij het skatepark. Dat is geen fout, maar het is een bewuste of onbewuste herverdeling van de cast die de bijbel niet kent.</li>
+  <li><b>De backstage-route.</b> De bijbel laat je bij Graai in het kraakpand een backstage-route voor het festival verdienen. In onze code bestaat dat woord nergens — bij ons blijft het bij de onthulling dat Graai achter de klap zat.</li>
+  <li><b>De beroving op straat.</b> In de bijbel kan een straatdeal fout gaan: dan raak je de helft van het geld dat je bij je draagt kwijt ("de spaarpot is veilig thuis"). Bij ons heeft de straat Straatpraat en een snackluik, maar geen beroving.</li>
+  <li><b>Het ritueel.</b> De bijbel heeft zowel een keukentafel-scène als het ritueel op de R-toets. Ganja Quest heeft alleen het ritueel, bewust overal. Daarom hebben wij de draaitafel-foto niet nodig.</li>
+</ul>
+
+<h2>Wat ik zou overnemen — drie dingen, niet tien</h2>
+
+<h3>1. De weegschaal <span class="badge b-kand">sterk</span></h3>
+<div class="paar">
+  <figure>
+    <img src="locatie-vergelijk/hun-weegschaal.jpg" alt="Budmaster: de weegschaal">
+    <figcaption><code>bg_weegschaal.png</code>, 1408×768 — keukentafel bij ochtendgloren, bronzen weegschaal, glazen pot, envelop, het bandje van het festival.</figcaption>
+  </figure>
+  <figure>
+    <img src="locatie-vergelijk/ons-woonkamer.jpg" alt="Ganja Quest: woonkamer">
+    <figcaption>Wat wij nu hebben voor dat moment: de gewone woonkamer, met de spaarpot als een knop in de kamer.</figcaption>
+  </figure>
+</div>
+<p>Dit is het enige beeld in de hele set dat een <b>verhaalpunt</b> toevoegt in plaats van een kamer. De bijbel noemt de weegschaal het hart van het spel: één pot, twee levens, en het ticket kost precies het geld dat je leven ook zou fixen. Wij vertellen dat nu met een knop in de woonkamer. Een eigen ochtendtafereel met die weegschaal, de pot en de envelop zou dat moment de plek geven die het verdient. Formaat (1408×768) zit al bijna goed.</p>
+
+<h3>2. De strandboulevard van Zandhoek <span class="badge b-kand">sterk</span></h3>
+<img src="locatie-vergelijk/hun-strand.jpg" alt="Budmaster: strandboulevard" style="width:100%;border-radius:8px;border:1px solid #3b4a3a;margin:8px 0">
+<p class="kleintjes"><code>bg_strand.png</code>, 1575×656 — de boulevard bij nacht.</p>
+<p>In de lore is Zandhoek <b>de kust</b>, de plek waar de reis eindigt en waar gehandeld wordt. Bij ons bestaat Zandhoek alleen als festivalveld: je komt aan en je staat meteen tussen de tenten. Een boulevard geeft de aankomst een plek, en het is de enige plek uit de bijbel die bij ons <b>helemaal geen beeld</b> heeft.</p>
+
+<h3>3. De skate-beelden <span class="badge b-kand">zwakker</span></h3>
+<div class="rij">
+  <figure><img src="locatie-vergelijk/hun-skatepark-nacht.jpg" alt="nacht"><figcaption>skatepark_night — de proloog bij nacht</figcaption></figure>
+  <figure><img src="locatie-vergelijk/hun-contest-park.jpg" alt="contest"><figcaption>contest_park — de wedstrijd tegen Bikkel</figcaption></figure>
+  <figure><img src="locatie-vergelijk/hun-freerun-park.jpg" alt="freerun"><figcaption>freerun_park — vrij rollen</figcaption></figure>
+  <figure><img src="locatie-vergelijk/ons-skatepark-dag.jpg" alt="ons"><figcaption>en het onze: één dagbeeld voor skate, skatepark, contestStreet en deal</figcaption></figure>
+</div>
+<p>Wij hebben <b>vier</b> skate-scènes die alle vier dezelfde tekening gebruiken. Dat is niet fout — de dagopname is mooi en past — maar het is wel de plek waar de bijbel ons voor is: nacht, wedstrijd en vrij rollen zijn bij Budmaster drie verschillende gezichten.</p>
+
+<h3>Wat ik zou laten, en waarom</h3>
+<ul>
+  <li><b>draaitafel</b> — het ritueel hoort overal te kunnen, dat is een keuze uit de bijbel zelf.</li>
+  <li><b>morning_room, vcr_room, home_street_night</b> — ons huis is rijker: woonkamer met computer, DOS, Winamp en VCR als close-ups.</li>
+  <li><b>koffieshop, jeugdhonk, metal_club, kraakpand, straat, trein, rave, festival</b> — al gedekt, en ons beeld is de nieuwere versie. De coffeeshop-versie van Budmaster heeft zelfs twee mensen in de bank gebakken.</li>
+  <li><b>fight_alley</b> — de bijbel zet de klap in het park, niet in een steeg.</li>
+</ul>
+
+<h2>Wat het kost</h2>
+<p>Van de 21 plekken zijn er 19 al gedekt en is er 1 echt gat (strand) plus 1 verhaalbeeld dat wij missen (weegschaal). Over de volle set overnemen zou <b>33 MB</b> aan beelden toevoegen waarvan het grootste deel een oudere uitsnede is van wat we al hebben — en elke overgenomen plaat moet nog door de handen om hem 16:9 te maken en de ingebakken figuren kwijt te raken.</p>
+<div class="kaart let">
+  <p><b>Mijn advies:</b> alleen de weegschaal en de strandboulevard overnemen, als aparte commits, en de skate-beelden pas bekijken als de rest staat. De Budmaster-set is geen voorraad nieuwe locaties; het is dezelfde wereld in een eerdere tekening.</p>
+</div>
+
+<p class="kleintjes">Gemaakt op 21 december 2026. Bronnen: <code>game_bible.md</code> uit de Budmaster-set, de 30 achtergrondbestanden, en Ganja Quest zelf via <code>tools/scherm-inhoud.js</code>. De beelden hierboven zijn thumbnails (1000 px, jpeg) van de originelen.</p>
+
+</main>
+</body>
+</html>
