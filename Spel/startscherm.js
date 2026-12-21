@@ -1,6 +1,6 @@
 /* Main menu: presentation/settings only; game saves and source illustrations stay intact. */
 (()=>{'use strict';
-if(!window.__DIALOGUE_PRODUCTION||/kijkdemo/i.test(location.pathname)||new URLSearchParams(location.search).has('test')||new URLSearchParams(location.search).has('playthrough'))return;
+if(!window.__DIALOGUE_PRODUCTION||/kijkdemo/i.test(location.pathname)||new URLSearchParams(location.search).has('test')||new URLSearchParams(location.search).has('playthrough')||new URLSearchParams(location.search).has('scene'))return;
 const main=document.querySelector('main');if(!main)return;
 let prefs={language:'nl',resolution:'auto'};try{Object.assign(prefs,JSON.parse(localStorage.getItem('ganjagame-menu-v1')||'{}'))}catch{}
 function savePrefs(){try{localStorage.setItem('ganjagame-menu-v1',JSON.stringify(prefs))}catch{}}

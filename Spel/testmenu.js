@@ -25,4 +25,14 @@ const oldPersist=persistGame;persistGame=function(...args){if(window.__sceneTest
 for(const el of tools.querySelectorAll('.savebar button,.savebar input'))el.addEventListener('click',e=>{if(window.__sceneTestActive){e.preventDefault();e.stopImmediatePropagation();saveStatus('Verlaat eerst de test via Terug naar mijn spel.');}},true);
 const script=document.createElement('script');script.src='demo-controller.js?v=8';script.onload=()=>{document.head.append(css);const panel=document.getElementById('demoPanel');document.getElementById('autoplayHost').append(panel);if(new URLSearchParams(location.search).has('playthrough')){tools.open=true;document.getElementById('autoplayMenu').open=true;}};document.body.append(script);
 window.sceneTests={launch,restore,scenes};
+// Direct een scène in: ...html?scene=home (het startscherm wordt dan overgeslagen).
+const gevraagd=new URLSearchParams(location.search).get('scene');
+if(gevraagd){
+  if(!scenes.some(([id])=>id===gevraagd)){console.warn('Onbekende scène in ?scene=:',gevraagd,'— kies uit:',scenes.map(([id])=>id).join(', '));}
+  else{
+    const start=()=>{try{launch(gevraagd)}catch(err){console.error('Startscène mislukt:',err)}};
+    if(document.readyState==='complete')setTimeout(start,300);
+    else window.addEventListener('load',()=>setTimeout(start,300),{once:true});
+  }
+}
 })();
