@@ -1,0 +1,253 @@
+{
+ "bron": "/tmp/budmaster/deel5_bgc",
+ "bestanden": [
+  {
+   "naam": "ref_assets/back_home.png",
+   "type": ".png",
+   "bytes": 42644
+  },
+  {
+   "naam": "ref_assets/bd_scene_gang.png",
+   "type": ".png",
+   "bytes": 2282369
+  },
+  {
+   "naam": "ref_assets/bd_scene_idle.png",
+   "type": ".png",
+   "bytes": 2268875
+  },
+  {
+   "naam": "ref_assets/bg_contest_park.png",
+   "type": ".png",
+   "bytes": 1904098
+  },
+  {
+   "naam": "ref_assets/bg_freerun_park.png",
+   "type": ".png",
+   "bytes": 2000442
+  },
+  {
+   "naam": "ref_assets/bg_freerun_park_prev.png",
+   "type": ".png",
+   "bytes": 349152
+  },
+  {
+   "naam": "ref_assets/bg_jeugdhonk.png",
+   "type": ".png",
+   "bytes": 2120144
+  },
+  {
+   "naam": "ref_assets/bg_metal_club.png",
+   "type": ".png",
+   "bytes": 2150732
+  },
+  {
+   "naam": "ref_assets/bg_skatepark_night.png",
+   "type": ".png",
+   "bytes": 1774190
+  },
+  {
+   "naam": "ref_assets/bg_skatepark_night_prev.png",
+   "type": ".png",
+   "bytes": 308995
+  },
+  {
+   "naam": "ref_assets/bg_strand.png",
+   "type": ".png",
+   "bytes": 1834154
+  },
+  {
+   "naam": "ref_assets/bg_train_interior.png",
+   "type": ".png",
+   "bytes": 2053067
+  },
+  {
+   "naam": "ref_assets/bg_train_interior_clean.png",
+   "type": ".png",
+   "bytes": 1959051
+  },
+  {
+   "naam": "ref_assets/bg_train_station.png",
+   "type": ".png",
+   "bytes": 2209252
+  },
+  {
+   "naam": "ref_assets/fixes_review_sheet.png",
+   "type": ".png",
+   "bytes": 1252665
+  },
+  {
+   "naam": "ref_assets/probe_draw.png",
+   "type": ".png",
+   "bytes": 87425
+  },
+  {
+   "naam": "ref_assets/sceneshot_contest.png",
+   "type": ".png",
+   "bytes": 1135077
+  },
+  {
+   "naam": "ref_assets/sceneshot_skatepark_night.png",
+   "type": ".png",
+   "bytes": 1279390
+  },
+  {
+   "naam": "ref_assets/skaterun_v11.png",
+   "type": ".png",
+   "bytes": 877155
+  },
+  {
+   "naam": "ref_assets/sprite_fixed_preview.png",
+   "type": ".png",
+   "bytes": 114563
+  },
+  {
+   "naam": "ref_assets/sprites2_contactsheet.png",
+   "type": ".png",
+   "bytes": 519482
+  },
+  {
+   "naam": "ref_assets/tray.png",
+   "type": ".png",
+   "bytes": 496533
+  }
+ ],
+ "beelden": [
+  {
+   "naam": "ref_assets/back_home.png",
+   "bytes": 42644,
+   "breedte": 960,
+   "hoogte": 540
+  },
+  {
+   "naam": "ref_assets/bd_scene_gang.png",
+   "bytes": 2282369,
+   "breedte": 1575,
+   "hoogte": 656
+  },
+  {
+   "naam": "ref_assets/bd_scene_idle.png",
+   "bytes": 2268875,
+   "breedte": 1575,
+   "hoogte": 656
+  },
+  {
+   "naam": "ref_assets/bg_contest_park.png",
+   "bytes": 1904098,
+   "breedte": 1575,
+   "hoogte": 656
+  },
+  {
+   "naam": "ref_assets/bg_freerun_park.png",
+   "bytes": 2000442,
+   "breedte": 1575,
+   "hoogte": 656
+  },
+  {
+   "naam": "ref_assets/bg_freerun_park_prev.png",
+   "bytes": 349152,
+   "breedte": 640,
+   "hoogte": 266
+  },
+  {
+   "naam": "ref_assets/bg_jeugdhonk.png",
+   "bytes": 2120144,
+   "breedte": 1575,
+   "hoogte": 656
+  },
+  {
+   "naam": "ref_assets/bg_metal_club.png",
+   "bytes": 2150732,
+   "breedte": 1575,
+   "hoogte": 656
+  },
+  {
+   "naam": "ref_assets/bg_skatepark_night.png",
+   "bytes": 1774190,
+   "breedte": 1575,
+   "hoogte": 656
+  },
+  {
+   "naam": "ref_assets/bg_skatepark_night_prev.png",
+   "bytes": 308995,
+   "breedte": 640,
+   "hoogte": 266
+  },
+  {
+   "naam": "ref_assets/bg_strand.png",
+   "bytes": 1834154,
+   "breedte": 1575,
+   "hoogte": 656
+  },
+  {
+   "naam": "ref_assets/bg_train_interior.png",
+   "bytes": 2053067,
+   "breedte": 1195,
+   "hoogte": 896
+  },
+  {
+   "naam": "ref_assets/bg_train_interior_clean.png",
+   "bytes": 1959051,
+   "breedte": 1195,
+   "hoogte": 896
+  },
+  {
+   "naam": "ref_assets/bg_train_station.png",
+   "bytes": 2209252,
+   "breedte": 1575,
+   "hoogte": 656
+  },
+  {
+   "naam": "ref_assets/fixes_review_sheet.png",
+   "bytes": 1252665,
+   "breedte": 1316,
+   "hoogte": 820
+  },
+  {
+   "naam": "ref_assets/probe_draw.png",
+   "bytes": 87425,
+   "breedte": 1920,
+   "hoogte": 1080
+  },
+  {
+   "naam": "ref_assets/sceneshot_contest.png",
+   "bytes": 1135077,
+   "breedte": 1920,
+   "hoogte": 1080
+  },
+  {
+   "naam": "ref_assets/sceneshot_skatepark_night.png",
+   "bytes": 1279390,
+   "breedte": 1920,
+   "hoogte": 1080
+  },
+  {
+   "naam": "ref_assets/skaterun_v11.png",
+   "bytes": 877155,
+   "breedte": 960,
+   "hoogte": 540
+  },
+  {
+   "naam": "ref_assets/sprite_fixed_preview.png",
+   "bytes": 114563,
+   "breedte": 440,
+   "hoogte": 480
+  },
+  {
+   "naam": "ref_assets/sprites2_contactsheet.png",
+   "bytes": 519482,
+   "breedte": 1200,
+   "hoogte": 960
+  },
+  {
+   "naam": "ref_assets/tray.png",
+   "bytes": 496533,
+   "breedte": 800,
+   "hoogte": 600
+  }
+ ],
+ "dubbel": [],
+ "zelfde_naam_andere_inhoud": [],
+ "functies_nieuw": [],
+ "schermen_nieuw": []
+}
