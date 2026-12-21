@@ -55,12 +55,29 @@ Twee manieren om het alsnog te doen, beide één handeling:
 2. **Zet de bestanden in de werkmap** (`/home/user/ganjaquest/budmaster/`), dan
    pakt de scanner ze ook.
 
-Daarna is het één commando per deel:
+Daarna is het één commando per deel, dat uitpakt, scant en vastlegt:
+
+```sh
+python3 tools/importeer-budmaster.py budmaster/ --commit     # alle zips, op deelnummer
+python3 tools/importeer-budmaster.py budmaster/deel1_gamecode.zip --commit
+python3 tools/importeer-budmaster.py budmaster/deel2_sprites.zip --commit --met-bestanden
+```
+
+`importeer-budmaster.py` pakt het deel uit naar `budmaster/deel<N>_<naam>/`, laat de
+scanner erop los, schrijft het verslag naar `docs/budmaster-deel<N>.md` plus de ruwe
+uitslag naar `budmaster/scan-deel<N>.json`, en legt precies dat ene deel als eigen commit
+vast. Zo blijft de geschiedenis per deel leesbaar en groeit de repo niet in één klap met
+106 MB. De zips en de uitgepakte bestanden blijven buiten git; alleen met
+`--met-bestanden` gaan de uitgepakte bestanden mee.
+
+Wat er per deel klaarstaat — namen, maten, Drive-id's — staat in
+[`budmaster/MANIFEST.md`](../budmaster/MANIFEST.md).
+
+Alleen scannen kan ook, zonder iets vast te leggen:
 
 ```sh
 python3 tools/scan-budmaster.py budmaster/BUDMASTER_full_20261117_deel1_gamecode.zip
 python3 tools/scan-budmaster.py budmaster/                       # hele map in één keer
-python3 tools/scan-budmaster.py deel1.zip --json docs/budmaster-scan.json
 ```
 
 De scanner leest alleen en verplaatst niets. Hij levert:

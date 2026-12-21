@@ -22,3 +22,5 @@ Spel/Opening-skatepark-stijlcorrectie.png
 # Budmaster-bronbestanden: lokaal neerzetten, niet committen
 budmaster/*
 !budmaster/LEESMIJ.txt
+!budmaster/MANIFEST.md
+!budmaster/scan-deel*.json

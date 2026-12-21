@@ -23,6 +23,7 @@ heeft geen dependencies en geen internet nodig.
 | `Spel/` | de game: HTML, scripts, beeld, muziek, vertalingen |
 | `Spel/PAKKET-MANIFEST.json` | byteaantal + SHA-256 per bestand (wordt gegenereerd) |
 | `tools/build-pakket.py` | bouwt manifest en release-zip, verifieert alles |
+| `tools/importeer-budmaster.py` | haalt een Budmaster-deel binnen: uitpakken, scannen, verslag in `docs/`, één commit per deel |
 | `tools/scan-budmaster.py` | vergelijkt een Budmaster-build met onze `Spel/`: inventaris, beeldafmetingen, dubbelen op hash en systeemnamen |
 | `test/` | vijf tests waarmee de scan is uitgevoerd |
 | `docs/` | scanrapport, opschoning van Drive, vertaalgaten |
