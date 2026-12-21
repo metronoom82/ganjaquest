@@ -2,7 +2,13 @@
 
 Twee dingen gevonden. Het eerste is onschuldig, het tweede niet.
 
-## 1. De losse Budmaster-kopie: niets nieuws van waarde
+## 1. De losse Budmaster-kopie: klaar, en er zit niets nieuws in
+
+**Bijgewerkt na de volledige scan:** de kopie is af (zes submappen, 336 items) en per map op
+naam vergeleken. Alles komt overeen met de zips; alleen elf QA-platen zijn nieuw. De hele boom
+staat in [`budmaster-inventaris.md`](budmaster-inventaris.md).
+
+De oorspronkelijke bevinding, hieronder bewaard omdat de redenering klopt:
 
 Er worden op dit moment bestanden los naar Drive gekopieerd (22:15–22:18 UTC). Op het moment
 van scannen stonden er 26 in `ref_assets` en was de kopie bij `bg_morning_room` — nog bezig.
