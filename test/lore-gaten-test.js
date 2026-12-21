@@ -86,6 +86,17 @@ const check = (naam, ok, extra = '') => {
   check('joint backstage gerookt', ev("game.favors.has('backstage-joint')") === true);
   check('backstage telt als rust', ev('game.festivalSupplies.rest') === true);
 
+  // 6. Het festival: iemand die te hard ging overeind helpen telt mee voor de bende.
+  ev("sceneTests.launch('festival')");
+  const voorHelp = ev('game.festivalFound.size');
+  dobbel([0.95]);
+  const hulp = ev("(()=>{ renderFestival(); const b=buttons.find(x=>x.label.includes('te hard ging')); if(!b) return 'geen knop'; button=y=>{}; b.action(); return {gevonden:[...game.festivalFound], geholpen:[...game.festivalHelped]}; })()");
+  check('de helpknop staat op het festival', typeof hulp === 'object', JSON.stringify(hulp).slice(0, 90));
+  check('geholpen telt mee voor de bende', ev('game.festivalFound.size') === voorHelp + 1, ev('game.festivalFound.size'));
+  check('de hulp wordt onthouden', ev('game.festivalHelped.size') === 1, ev('[...game.festivalHelped]'));
+  const eind = ev("(()=>{ game.festivalFound.add('Bikkel'); renderEndingFestival(); return currentStory.paragraphs.join(' '); })()");
+  check('het einde noemt wie je hielp', /hielp/.test(eind), eind.slice(0, 60));
+
   check('geen fouten in de console', fouten.length === 0, fouten.slice(0, 2).join(' | '));
   console.log(fout ? `\n${fout} controle(s) mislukt` : '\nalles goed');
   process.exit(fout ? 1 : 0);

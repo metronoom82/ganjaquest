@@ -1259,6 +1259,23 @@ function renderFestival() {
     render();
   }, 600, y, 330, 30, C.green); y += 34;
 
+  // De bijbel (§9): helpen als iemand te hard ging telt mee voor de bende.
+  const teHulp = eligible.filter(n => !game.festivalFound.has(n));
+  if (teHulp.length) {
+    button("Help iemand die te hard ging (N · DC 12)", () => {
+      const naam = teHulp[Math.floor(Math.random() * teHulp.length)];
+      const ok = skillCheck("N","nerve",12,`${naam} overeind helpen`);
+      if (ok) {
+        game.festivalFound.add(naam);
+        game.festivalHelped.add(naam);
+        game.log += ` ${naam} komt overeind, lacht en loopt met je mee richting het podium.`;
+        toast(`${naam} geholpen`);
+      } else {
+        game.log += ` ${naam} zwaait je weg en verdwijnt tussen de tenten.`;
+      }
+      render();
+    }, 600, y, 330, 30, C.red); y += 34;
+  }
   if (game.favors.has("backstage-route") && !game.favors.has("backstage-joint")) {
     button("Rook een joint backstage (de show van dichtbij)", () => {
       game.favors.add("backstage-joint");
@@ -1300,6 +1317,7 @@ function renderEndingFestival() {
     "De maïskolf-mascotte tuimelt over het podium. De lichten worden goud.",
     `Met je mee: ${count ? names.join(", ") : "niemand uit je kring"}.`,
     ...(game.favors.has("backstage-joint") ? ["Backstage, achter het doek, zag je de band van dichtbij. Dat was de afspraak die je bij Lepel maakte."] : []),
+    ...(game.festivalHelped.size ? [`Je hielp ${[...game.festivalHelped].join(", ")} overeind toen het te veel werd.`] : []),
     game.journey ? `Je reis: ${game.journey.delay} min vertraging, €${game.journey.fines} boetes. ${game.journey.helped ? "Je hielp onderweg een reiziger." : "Je volgde je eigen route."} Schuld: €${game.debt}.` : "Je hebt het festival gehaald. Wat je onderweg uitgaf, wie je hielp en wie er naast je staat: dat blijft de echte eindstand."
   ], "podium");
   button("Blijf bij de band", () => {

@@ -1,0 +1,48 @@
+# Wat de bijbel vraagt en wat het spel doet
+
+De Budmaster-bijbel (`game_bible.md`) is de spelontwerp-bron voor dezelfde wereld die Ganja Quest
+uitvoert. Deze lijst legt naast elkaar wat er in de bijbel staat en wat er in het spel zit, zodat
+"vul aan" een lijst is en geen gevoel.
+
+Stand: 22 december 2026. Wat in deze ronde is bijgebouwd staat er als **nu gebouwd** bij.
+
+## Wat er staat
+
+| bijbel | wat er gevraagd wordt | in het spel |
+|---|---|---|
+| §0 lore | één kans, €1.000, ticket óf leven | ja — proloog, spaardoel, weegschaal |
+| §1 geld | contant bij je, spaarpot thuis, huur €15/week, schuld €50 | ja — telefoonbalans, spaarpot, huur en schuld rekenen af |
+| §2 structuur | elke plek één mechanic, één emotie | ja — zes plekken met eigen checks |
+| §3 de wereld | Sluisdam, Rotgors, Zandhoek; trein als enige verbinding | ja — hub, tweede stad, trein met kaartjes |
+| §3 backstage-route Graai | bij het kraakpand een route achter het doek verdienen | **nu gebouwd** — deur boven bij Lepel, joint backstage op het festival |
+| §3 beroving op straat | straatdeal kan fout gaan: helft van je contant kwijt, spaarpot veilig | **nu gebouwd** — riskante deal plus tweede check om los te komen |
+| §3 de kust | Zandhoek is de boulevard aan zee | **nu gebouwd** — eigen scherm als aankomst |
+| §4 week & tijd | één bezoek per plek per week, events op plek en tijd | deels — weeklimiet ja, getimede events nee |
+| §5 personages | Bikkel, Wieltje, Toeter, Duit, Lepel, Stekker, Bandje, Vlinder, Stempel, Hakkie & Beukie, Graai, Sub | ja, met één afwijking: Duit zit in het jeugdhonk en Bandje in de metalclub |
+| §6 fotolijstje | vier foto's, elk met eigen skill | ja |
+| §7 beat 1–4 | proloog, beatdown, ochtend, skatewedstrijd, het zakje | ja |
+| §7 beat 5 week-loop | kleine beetjes bij contacten, netwerk groeit | ja — klusjes, kleine deals, vertrouwen |
+| §8c weekverzoeken | één cast-verzoek per week, €10–40, betalen of weigeren | **nu gebouwd** — de vaste pool van zes |
+| §9 festival | vrienden verzamelen, eten, water, rust | ja |
+| §9 helpen als iemand te hard ging | telt mee voor de bende | **nu gebouwd** — helpactie plus een regel in het einde |
+| §9 Koren / de maïskolf | de eindband met mascotte | ja |
+| §10 einde | ticket of leven, wie er stond, wat je hielp | ja, met de hulp en de backstage erin |
+
+## Wat er nog open is
+
+| bijbel | wat er nog niet is | waarom het blijft liggen |
+|---|---|---|
+| §9 muntjes-economie | festivalmunten van €2 als eigen valuta | het spel rekent nu in euro's contant; een tweede valuta is een verbouwing van de festivalinterface, geen toevoeging |
+| §9 smokkelen en security | wiet de camping op, eruit gezet worden als quest | leunt op de munten en op een campingscherm dat er wel is, maar nog geen eigen acties heeft |
+| §9 merch en de rookwedstrijd | kraampjes, joint-rollwedstrijd | leuke sfeer, geen verhaalpunt; komt pas als het festival meer schermen krijgt |
+| §9 romantiek op de camping | Vlinder als ze bestaat | Vlinder bestaat en komt naar het festival, maar heeft daar nog geen eigen moment |
+| §4 getimede events | events op plek én tijd, gemist is gemist | vraagt een klok en een eventschema; de week is nu een ronde telling |
+| §2 modi | hardcore met harde deadline, vrijspelen zonder | het spel heeft nu één modus; de deadline zit in de schuldopbouw |
+| §10 NG+ | opnieuw beginnen met behouden skillz | het einde biedt nu alleen opnieuw laden; NG+ raakt de save-validatie en de skillopslag |
+| §8 Het Schrift | diegetische skill-invoer | de skillregistratie gebeurt nu automatisch; dit is een UI-idee, geen mechanic |
+
+## Hoe dit bijgehouden wordt
+
+De bijbel is één bestand van 48 kB in de Budmaster-set; deze lijst is de vertaling ervan naar de
+staat van het spel. Wie iets toevoegt, zet de regel hier op *nu gebouwd* met de commit erbij — dan
+blijft zichtbaar dat "de bijbel is groter dan het spel" geen vaag gevoel is maar een telling.
