@@ -6,7 +6,7 @@ let language='nl';
 try{language=(['nl','en','ja'].includes(JSON.parse(localStorage.getItem('ganjagame-menu-v1')||'{}').language)?JSON.parse(localStorage.getItem('ganjagame-menu-v1')||'{}').language:'nl')}catch{}
 try{if(parent!==window&&parent.gameI18n)language=parent.gameI18n.language}catch{}
 const machine=/Kaartjesautomaat-proef/.test(location.pathname)||window.frameElement?.dataset.game==='1';
-const selector=machine||/Ritueel-spriteproef/.test(location.pathname)?'body':'#briefingCard,#choiceMenuDock,#classicPager,#storyBubble,#storyText,#storyTitle,#sceneTitle,#sceneSubtitle,#classicLog,#classicChoices,#wieltjeBubble,#wieltjePanel,#worldActionCloud,#worldClickStatus,#eventActionCloud,#parkActionCloud,#conductorCloud,#homeComputerCloseup,#homeComputerBoot,#pcCloseup,#moneyCloseup,#bagCloseup,#bagNotice,#photoCloseup,#homeFlyerCloseup,#departureBoardCloseup,#tools,#soundButton,.world-target,.train-dialogue-target,#testModeFlag,.event-target,.park-action-target,.park-hint,#sceneHint';
+const selector=machine||/Ritueel-spriteproef/.test(location.pathname)?'body':'#gameTitleScreen,#briefingCard,#choiceMenuDock,#classicPager,#storyBubble,#storyText,#storyTitle,#sceneTitle,#sceneSubtitle,#classicLog,#classicChoices,#wieltjeBubble,#wieltjePanel,#worldActionCloud,#worldClickStatus,#eventActionCloud,#parkActionCloud,#conductorCloud,#homeComputerCloseup,#homeComputerBoot,#pcCloseup,#moneyCloseup,#bagCloseup,#bagNotice,#photoCloseup,#homeFlyerCloseup,#departureBoardCloseup,#tools,#soundButton,.world-target,.train-dialogue-target,#testModeFlag,.event-target,.park-action-target,.park-hint,#sceneHint';
 const escape=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
 // One pass over the ORIGINAL Dutch text: translated text is never recursively translated.
 // Boundaries stop a short UI word from matching inside an unrelated word.
@@ -22,10 +22,17 @@ function translate(value){
  if(Object.prototype.hasOwnProperty.call(dict,text))return dict[text];
  const trimmed=text.trim();
  if(Object.prototype.hasOwnProperty.call(dict,trimmed))return text.slice(0,text.indexOf(trimmed))+dict[trimmed]+text.slice(text.indexOf(trimmed)+trimmed.length);
- const out=text.replace(chunks,key=>dict[key]);
+ let matched=0;
+ const out=text.replace(chunks,key=>{matched+=key.length;return dict[key]});
+ // Half vertaalde lappen lezen slechter dan gewoon Nederlands: als een lange alinea
+ // maar voor een klein deel matcht, laat hem staan en meld hem als gat.
+ if(text.length>60&&matched/text.length<0.6)return text;
  // Samengestelde regels ("Week 1 · Sluisdam") vallen buiten de hele-regel-trefwoorden;
  // vertaal dan segment voor segment zodat opgebouwde UI-teksten wel meelopen.
  if(out===text&&/·/.test(text)){const parts=text.split('·'),conv=parts.map(part=>{const t=part.trim();if(!t)return part;if(Object.prototype.hasOwnProperty.call(dict,t))return part.replace(t,()=>dict[t]);return part.replace(chunks,k=>dict[k])}),joined=conv.join('·');if(joined!==text)return joined;}
+ // Keuzeregels krijgen een nummer voor het label ("1. Bescherm jezelf");
+ // het woordenboek kent alleen het label zelf. Haal dat nummer eraf en probeer opnieuw.
+ if(out===text){const numbered=text.trim().match(/^(\d{1,2})\.\s+(.+)$/);if(numbered){const rest=numbered[2].trim();if(Object.prototype.hasOwnProperty.call(dict,rest))return numbered[1]+'. '+dict[rest];}}
  if(out===text&&/[a-zA-ZÀ-ž]{3}/.test(text)&&unmatched.size<2000)unmatched.add(text);
  return out;
 }

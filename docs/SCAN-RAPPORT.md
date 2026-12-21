@@ -95,23 +95,51 @@ bestaande effectenbus, dus de mixervolumes, mute en de aftel-beveiliging
 gelden automatisch. Buiten de game (losse proefpagina) blijft het stil —
 daar is geen hoofdgame om naar te sturen.
 
-### 3.3 Engelse vertaling liep achter
+### 3.3 De Engelse vertaling was structureel stuk, niet "nog niet af"
 
-Het woordenboek heeft 1.356 Engelse en 2.866 Japanse regels. Bij een tour langs
-alle schermen bleef er nog Nederlands staan: 44 teksten in het Engels, 99 in
-het Japans. Oorzaken en wat ik deed:
+Dit is de belangrijkste vondst van de hele scan. Het woordenboek heeft 1.356
+Engelse regels en die zijn geschreven op **hele zinnen**. De lezer knipt een
+alinea echter in pagina's **vóór** de vertaling, en de vertaler werkt op wat er
+in de DOM staat. Elke pagina is dus een stukje zin, en een stukje zin matcht
+nooit met een regel die de hele zin bevat.
 
-- **Samengestelde regels** als `Week 1 · Sluisdam` en
-  `Ontmoetingsplek · cafe` matchten nooit als geheel. De taalmodule vertaalt ze
-  nu deel voor deel (alleen als de hele regel niet matcht). Dat loste in het
-  Japans 4 teksten op en maakt de rest vertaalbaar zodra de delen in het
-  woordenboek staan.
-- **Korte UI-labels** die nog Nederlands waren (`Keuzes`, `Gereed`,
-  `Wieltje aanklikken`, `Uitgang aanklikken`, `rustig`, …) zijn aangevuld.
-- Resultaat: **Engels 44 → 38, Japans 99 → 95**. Wat overblijft zijn
-  verhalende passages uit de nieuwste scènes (jeugdhonk, soep, straat,
-  conducteur, festivalbewijs) plus eigennamen. Die staan voluit in
-  `docs/VERTAALGATEN.md` — dat is redactiewerk, geen bug.
+Gevolg: van de 23 kale Nederlandse fragmenten die overbleven, bleek de
+**volledige vertaling al in het woordenboek te staan** — bij 20 ervan. Er
+mankeerde niets aan de vertaling; de volgorde was verkeerd.
+
+Opgelost, in vier stappen:
+
+1. **Vertaal vóór het pagineren.** `makePassages` is omwikkeld zodat de alinea
+   eerst door `gameI18n.translate()` gaat en pas daarna in pagina's wordt
+   geknipt. Eén wijziging, en alle 1.356 bestaande zinnen gaan meetellen voor
+   verhalende tekst. Alleen weergave: savewaarden en de log blijven Nederlands.
+2. **Half vertaalde lappen.** Waar een lange alinea maar voor een klein deel
+   matchte, ontstond mengtaal ("of een conversation: waar begin je?"). Nu blijft
+   zo'n alinea in het Nederlands staan en verschijnt hij in de gatenlijst — een
+   zichtbaar gat is beter dan een half vertaalde zin.
+3. **De titelkaart viel buiten het vertaalbereik.** `#gameTitleScreen` stond
+   niet in de selector van de taalmodule, dus *Spelen*, *Instellingen*,
+   *WERKTITEL* en de leus bleven in élke taal Nederlands. Dat is het eerste
+   scherm dat een speler ziet. Toegevoegd, plus vertalingen voor de leus en
+   `WERKTITEL`.
+4. **Keuzeregels met een nummer** ("1. Bescherm jezelf") matchten niet omdat het
+   nummer deel van de tekst is. De vertaler probeert nu ook zonder nummer.
+
+Gemeten met `test/dutch-leak.js`, dat alle 32 scènes doorloopt in EN-modus en
+elke schermtekst beoordeelt:
+
+| | vóór | ná |
+|---|---|---|
+| Nederlandse schermtekst in EN-modus | 168 teksten, 4.609 tekens (**32,7%**) | 17 teksten, 424 tekens (**3,0%**) |
+
+De 17 resterende teksten staan voluit in `docs/VERTAALGATEN.md`. Het zijn geen
+ontbrekende vertalingen meer maar drie bekende oorzaken: dialoog die over
+meerdere DOM-elementen is verdeeld, een paar alinea's die nog niet in het
+woordenboek staan, en losse flarden van de proloog die als voorgeknipte
+pagina's worden aangeleverd.
+
+Hetzelfde pagineringsprobleem gold voor het Japans; die vertaling profiteert
+automatisch mee, maar heeft daarnaast een eigen beperking (zie §6).
 
 ## 4. Wat ik heb laten staan (bewust)
 

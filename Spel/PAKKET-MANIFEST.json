@@ -16,8 +16,8 @@
   {
    "path": "Spel/Ganjagame-klassiek.html",
    "source": "Ganjagame-klassiek.html",
-   "bytes": 203653,
-   "sha256": "dbc2d29a2c2c7c67e9d82fe83415fa1e04de40e5522e3a8d9c783854c5fe327e"
+   "bytes": 204196,
+   "sha256": "3ef37543c3b4efd3391200059021f287a7aecfe235dd1a05e9bd175444b42950"
   },
   {
    "path": "Spel/Kaartjesautomaat-proef.html",
@@ -586,8 +586,8 @@
   {
    "path": "Spel/game-language-data.js",
    "source": "game-language-data.js",
-   "bytes": 87588,
-   "sha256": "cb99bc3b2d48d2fcd779fb051c9570f47fe7b898dfe832bb134e12bdd4588a82"
+   "bytes": 87914,
+   "sha256": "7220338647620e838d73c8c62b8ff2e94fc8c4c7d9692769bf0e12316801331b"
   },
   {
    "path": "Spel/game-language-ja.js",
@@ -598,8 +598,8 @@
   {
    "path": "Spel/game-language.js",
    "source": "game-language.js",
-   "bytes": 7021,
-   "sha256": "d6825506e81cdfc4a6c6307306d5f1379a6c088f24e1d5a50f1cd6d02647e050"
+   "bytes": 7666,
+   "sha256": "f842250499aa4b68893724c550dec0bf5acb8396f7e88a5c95601fd1ddddc890"
   },
   {
    "path": "Spel/home-computer.js",
