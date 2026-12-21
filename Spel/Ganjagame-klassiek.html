@@ -848,7 +848,51 @@ function renderSpot() {
     game.log+=` Opdrachtbeloning: €${ok?24:12}; inzet bouwt vertrouwen op.`;
     setScreen("hub");
   },600,333,330,50,C.gold);
-  button("Terug", () => setScreen("hub"), 600, 396, 330, 50, C.dim);
+  // De straat is de enige plek waar een deal ook fout kan aflopen (bijbel §3).
+  let extraY = 396;
+  if (s.id === "street") {
+    button("Deal aan het hek · riskant (N · DC 12)", () => {
+      game.visited.add(s.id);
+      const gelukt = skillCheck("N","nerve",12,"Deal aan het hek");
+      const eerste = game.log;
+      if (gelukt) {
+        game.cash += 25;
+        game.log = eerste + " Volle prijs. Je stopt het weg en loopt door alsof je hier hoort.";
+      } else {
+        const ontsnapt = skillCheck("D","hands",12,"Trek je los bij de beroving");
+        const tweede = game.log;
+        if (ontsnapt) {
+          game.cash += 5;
+          game.log = eerste + " " + tweede + " Je trekt je los en de deal spat uiteen. De €5 die al in je hand zat, houd je.";
+        } else {
+          const kwijt = Math.floor(game.cash / 2);
+          game.cash -= kwijt;
+          game.log = eerste + " " + tweede + (kwijt > 0
+            ? ` Ze nemen €${kwijt} mee. De spaarpot thuis is veilig.`
+            : " Er viel niets te halen; ze lopen teleurgesteld weg.");
+        }
+      }
+      setScreen("hub");
+    }, 600, 396, 330, 44, C.red);
+    extraY = 453;
+  }
+  // Wie de naam Graai kent, kan bij Lepel om de deur boven vragen (bijbel §3 en §9).
+  if (s.id === "soup" && game.graaiRevealed && !game.favors.has("backstage-route")) {
+    button("Vraag Lepel naar de deur boven (S · DC 13)", () => {
+      game.visited.add(s.id);
+      const ok = skillCheck("S","talk",13,"De deur boven");
+      if (ok) {
+        game.favors.add("backstage-route");
+        game.log += " Lepel schrijft een code op een bierviltje. “Terrein, achter het doek. Zeg dat ik je stuurde.”";
+        toast("Backstage-route");
+      } else {
+        game.log += " Lepel kijkt naar de deur en schudt nee. Niet nu, niet vanavond.";
+      }
+      setScreen("hub");
+    }, 600, extraY, 330, 44, C.gold);
+    extraY += 57;
+  }
+  button("Terug", () => setScreen("hub"), 600, extraY, 330, 50, C.dim);
 }
 
 function renderHomeMoney() {
@@ -1170,6 +1214,15 @@ function renderFestival() {
     render();
   }, 600, y, 330, 30, C.green); y += 34;
 
+  if (game.favors.has("backstage-route") && !game.favors.has("backstage-joint")) {
+    button("Rook een joint backstage (de show van dichtbij)", () => {
+      game.favors.add("backstage-joint");
+      game.festivalSupplies.rest = true;
+      game.log = "Achter het doek is het rustig. Je ziet de band van dichtbij en haalt eindelijk adem.";
+      toast("Backstage");
+      render();
+    }, 600, y, 330, 30, C.gold); y += 34;
+  }
   button("Naar Mais", () => {
     if (!game.festivalSupplies.food || !game.festivalSupplies.water || !game.festivalSupplies.rest) {
       toast("Eerst: eten, water en even rust.");
@@ -1201,6 +1254,7 @@ function renderEndingFestival() {
   storyPanel("Bij de eindband", [
     "De maïskolf-mascotte tuimelt over het podium. De lichten worden goud.",
     `Met je mee: ${count ? names.join(", ") : "niemand uit je kring"}.`,
+    ...(game.favors.has("backstage-joint") ? ["Backstage, achter het doek, zag je de band van dichtbij. Dat was de afspraak die je bij Lepel maakte."] : []),
     game.journey ? `Je reis: ${game.journey.delay} min vertraging, €${game.journey.fines} boetes. ${game.journey.helped ? "Je hielp onderweg een reiziger." : "Je volgde je eigen route."} Schuld: €${game.debt}.` : "Je hebt het festival gehaald. Wat je onderweg uitgaf, wie je hielp en wie er naast je staat: dat blijft de echte eindstand."
   ], "podium");
   button("Blijf bij de band", () => {
