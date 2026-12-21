@@ -1,0 +1,19 @@
+BUDMASTER PRIME — VOLLEDIGE BACKUP-SET (huidige staat)
+=====================================================
+Gemaakt na delta-f (bugfix sprites + onderbanden); deze set IS de huidige staat
+(incl. alle wijzigingen t/m delta-f — deltas toepassen is NIET nodig).
+
+Deel 1  gamecode        index.html, test_harness.js, game_bible.md, serve.py,
+                        SKILL.md, prompts/checklists, tools/, delta-zips b-f,
+                        MANIFEST_DELTA.txt
+Deel 2  sprites         ref_assets/sprites (104 cellen), sprites_new (24 bron),
+                        sprites_v1_backup, sk34_sheet_v2.png
+Deel 3  bg-A            grote achtergronden (deel 1/3)
+Deel 4  bg-B            achtergronden (deel 2/3)
+Deel 5  bg-C            resterende ref_assets-pngs (incl. bd_scene_idle/gang,
+                        bd_frame_idle, zippo)
+Deel 6  uploads         bronmateriaal user (13 bestanden)
+
+HERSTEL: alle zes uitpakken in /home/user (paden staan in de zips).
+SPELEN: python3 serve.py -> http://localhost:8080 (of index.html direct).
+KENNIS: game_bible.md bevat alle huisregels, afmetingen en beslissingen.

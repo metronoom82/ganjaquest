@@ -18,27 +18,18 @@ Map: [BUDMASTER](https://drive.google.com/drive/folders/1bKxVex9om_KP4Yv7MuImf-w
 
 Samen ~106 MB. Directe link per deel: `https://drive.google.com/file/d/<Drive-id>/view`.
 
-## Waarom dit bestand hier staat
+## Zo haal je ze binnen
 
-De sandbox heeft geen netwerkroute naar Google — `drive.google.com`,
-`drive.usercontent.google.com`, `storage.googleapis.com` en `www.googleapis.com` geven
-allemaal geen verbinding vanaf hier. De Drive-connector kan de bytes wel lezen, maar
-levert ze als tekst in het gesprek, niet als bestand in de werkmap; bij 0,7 MB is dat al
-bijna een miljoen tekens. De bestanden moeten dus van de andere kant komen: slepen in de
-chat, of op GitHub zetten (daar kom ik wél bij).
-
-## Zodra een deel binnen is
+`download_file` van de Drive-connector schrijft het bestand naar de werkmap (`google_drive/`) —
+het levert geen base64 in het gesprek. Eén call per deel, dan:
 
 ```bash
-python3 tools/importeer-budmaster.py budmaster/            # alles wat er ligt, op volgorde
-python3 tools/importeer-budmaster.py budmaster/ --commit   # en elk deel als eigen commit
+python3 tools/importeer-budmaster.py google_drive/ --uitmap /tmp/budmaster --commit
 ```
 
-Per deel doet dat: uitpakken naar `budmaster/deel<N>_<naam>/`, scannen tegen `Spel/`,
-het verslag naar `docs/budmaster-deel<N>.md` schrijven en dat verslag plus de ruwe scan
-committen. De zip en de uitgepakte bestanden blijven buiten git, tenzij je
-`--met-bestanden` meegeeft.
+Dat pakt uit buiten de repo, scant tegen `Spel/`, schrijft `docs/budmaster-deel<N>.md` plus
+`budmaster/scan-deel<N>.json` en legt per deel één commit vast. De zips en de uitgepakte
+bestanden blijven buiten git; 106 MB PNG hoort in Drive.
 
-Getest op 21 december 2026 met een nagebouwde zip: uitpakken, dubbelen op hash
-herkennen, nieuwe functies vinden, verslag schrijven en committen werkt; een kwaadaardige
-zip met `../` in een pad wordt geweigerd.
+Op 21 december 2026 zijn alle zes de delen zo binnengehaald en met `zipfile.testzip()`
+gecontroleerd; de uitslag staat in `docs/BUDMASTER-VERGELIJKING.md`.

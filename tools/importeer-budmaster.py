@@ -73,11 +73,16 @@ def git(*args: str, check: bool = True) -> subprocess.CompletedProcess:
 
 def verwerk(zip_pad: Path, args) -> bool:
     nummer = args.deel or deelnummer(zip_pad)
-    doel = REPO / "budmaster" / f"deel{nummer}_{slug(zip_pad)}"
+    basis = Path(args.uitmap).expanduser().resolve() if args.uitmap else REPO / "budmaster"
+    doel = basis / f"deel{nummer}_{slug(zip_pad)}"
     verslag = REPO / "docs" / f"budmaster-deel{nummer}.md"
     ruw = REPO / "budmaster" / f"scan-deel{nummer}.json"
 
-    print(f"== {zip_pad.name}  ->  {doel.relative_to(REPO)}")
+    try:
+        waar = doel.relative_to(REPO).as_posix()
+    except ValueError:
+        waar = str(doel)
+    print(f"== {zip_pad.name}  ->  {waar}")
     bestanden = veilig_uitpakken(zip_pad, doel, args.force)
     print(f"   {len(bestanden)} bestanden uitgepakt")
 
@@ -92,7 +97,7 @@ def verwerk(zip_pad: Path, args) -> bool:
     kop = (
         f"# Budmaster deel {nummer} — scan\n\n"
         f"Bron: `{zip_pad.name}` ({zip_pad.stat().st_size/1048576:.1f} MB), "
-        f"uitgepakt in `{doel.relative_to(REPO)}`.\n"
+        f"uitgepakt in `{waar}`.\n"
         f"Automatisch gemaakt door `tools/importeer-budmaster.py`; niet met de hand bijwerken.\n\n"
         "---\n\n"
     )
@@ -105,7 +110,10 @@ def verwerk(zip_pad: Path, args) -> bool:
 
     paden = [verslag.relative_to(REPO).as_posix(), ruw.relative_to(REPO).as_posix()]
     if args.met_bestanden:
-        paden.append(doel.relative_to(REPO).as_posix())
+        try:
+            paden.append(doel.relative_to(REPO).as_posix())
+        except ValueError:
+            raise SystemExit("--met-bestanden kan niet samen met een --uitmap buiten de repo")
     # budmaster/ is genegeerd op de LEESMIJ en de scan-json's na; -f voorkomt dat een
     # aangescherpte ignore-regel het verslag stilzwijgend buiten de commit houdt.
     git("add", "-f", "--", *paden)
@@ -118,7 +126,7 @@ def verwerk(zip_pad: Path, args) -> bool:
     lichaam = (
         f"{titel}\n\n"
         f"Bron: {zip_pad.name} ({zip_pad.stat().st_size} bytes).\n"
-        f"Uitgepakt in {doel.relative_to(REPO)} (niet in git).\n\n"
+        f"Uitgepakt in {waar} (niet in git).\n\n"
         f"Verslag: {verslag.relative_to(REPO)}\n"
         f"Ruwe scan: {ruw.relative_to(REPO)}\n"
     )
@@ -136,6 +144,7 @@ def main() -> int:
     ap.add_argument("--commit", action="store_true", help="elk deel als eigen commit vastleggen")
     ap.add_argument("--met-bestanden", action="store_true",
                     help="ook de uitgepakte bestanden committen (groot; standaard niet)")
+    ap.add_argument("--uitmap", help="hier uitpakken in plaats van budmaster/ (bijv. /tmp/budmaster)")
     ap.add_argument("--force", action="store_true", help="bestaande uitpakmap overschrijven")
     args = ap.parse_args()
 

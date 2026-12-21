@@ -1,0 +1,8 @@
+BUDMASTER PRIME — DELTA-BACKUP 2026-11-17f (levering: bugfix sprites + onderbanden)
+===============================================================================
+Wijzigingen t.o.v. delta-e: index.html + game_bible.md + test_harness.js
+(contour 1px/2px adaptief; vechters native FCELL=240; ochtend staand 2.35;
+onderband-vulling via BG_LAYOUT.bandRow x14; vangst pt_05b_stand + runner
+stuurt nu ook Input.actions mee).
+
+HERSTELVOLGORDE: volledige set 2026-11-17 (deel1..6) -> delta-b -> c -> d -> e -> f
