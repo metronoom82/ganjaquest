@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ganja Quest — werkmap</title>
+<style>
+  :root{
+    --bg:#0a090e; --pane:#15141e; --pane2:#1c1b28; --rand:#3a3750;
+    --gold:#ffcf48; --amber:#ff9a2e; --green:#58e86b; --cyan:#5be0ff;
+    --cream:#f4efd8; --grijs:#8d86a8;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;background:radial-gradient(circle at 50% 0%,#171422 0%,#07060b 70%);
+    color:var(--cream);font-family:"Segoe UI",system-ui,-apple-system,sans-serif;
+    line-height:1.6;padding:34px 20px 70px;
+  }
+  main{max-width:960px;margin:0 auto}
+  h1{font-size:28px;margin:0 0 4px;letter-spacing:.3px}
+  h1 span{color:var(--gold)}
+  h2{font-size:13px;letter-spacing:1.4px;text-transform:uppercase;color:var(--grijs);
+     margin:38px 0 10px;padding-bottom:6px;border-bottom:1px solid var(--rand)}
+  .pad{color:var(--grijs);font-size:14px;margin:0 0 8px}
+  .rooster{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(215px,1fr))}
+  a.kaart{
+    display:block;background:var(--pane);border:1px solid var(--rand);border-radius:12px;
+    padding:15px 17px;text-decoration:none;color:inherit;transition:.15s;
+  }
+  a.kaart:hover{border-color:var(--gold);background:var(--pane2);transform:translateY(-1px)}
+  a.kaart b{display:block;font-size:15px;color:var(--gold);margin-bottom:3px}
+  a.kaart i{font-style:normal;color:var(--grijs);font-size:13px}
+  a.kaart.groot{grid-column:1/-1}
+  a.kaart.groot b{font-size:17px}
+  table{width:100%;border-collapse:collapse;font-size:13.5px;margin:6px 0}
+  th{text-align:left;font-size:11px;letter-spacing:1px;text-transform:uppercase;color:var(--grijs);
+     border-bottom:1px solid var(--rand);padding:6px 8px}
+  td{padding:6px 8px;border-bottom:1px solid #24222f}
+  code{background:#242233;padding:1px 5px;border-radius:4px;font-size:12.5px;color:#d9d3bd}
+  footer{margin-top:46px;padding-top:14px;border-top:1px solid var(--rand);color:var(--grijs);font-size:12.5px}
+</style>
+</head>
+<body>
+<main>
+
+<h1>Ganja Quest <span>/</span> werkmap</h1>
+<p class="pad">Branch <code>arena/17a711f8-ganjaquest</code> · alles hier staat in git, behalve wat bewust buiten de repo blijft.</p>
+
+<h2>Beginnen</h2>
+<div class="rooster">
+  <a class="kaart groot" href="/Spel/Ganjagame-klassiek.html">
+    <b>Het spel &rsaquo;</b>
+    <i>Ganja Quest v5.1 — 16 schermen, 4 talen, 8 ritueelmodules. Draait direct in de browser.</i>
+  </a>
+  <a class="kaart" href="/docs/budmaster-rapport.html">
+    <b>Scanrapport Budmaster</b>
+    <i>Grafieken, metingen en het overname-oordeel</i>
+  </a>
+  <a class="kaart" href="/docs/">
+    <b>Documenten</b>
+    <i>Alle rapporten en plannen</i>
+  </a>
+  <a class="kaart" href="/budmaster/">
+    <b>Budmaster-invoer</b>
+    <i>Manifest, scans, inlevermap</i>
+  </a>
+  <a class="kaart" href="/tools/">
+    <b>Gereedschap</b>
+    <i>Scanner, import, rapportbouwer</i>
+  </a>
+</div>
+
+<h2>Wat is wat</h2>
+<table>
+  <tr><th>map</th><th>inhoud</th></tr>
+  <tr><td><a href="/Spel/"><code>Spel/</code></a></td><td>het spel: 180 bestanden, 87 MB. Beelden, audio, 44 JS-modules, 4 talen</td></tr>
+  <tr><td><a href="/docs/"><code>docs/</code></a></td><td>rapporten: Budmaster-vergelijking, inventaris, Drive-verschil, vertaalgaten, scanrapport</td></tr>
+  <tr><td><a href="/docs/budmaster/"><code>docs/budmaster/</code></a></td><td>bronmateriaal uit Budmaster: game_bible, art-style wet, skate-spec</td></tr>
+  <tr><td><a href="/tools/"><code>tools/</code></a></td><td><code>scan-budmaster.py</code>, <code>importeer-budmaster.py</code>, <code>bouw-rapport.py</code>, <code>build-pakket.py</code></td></tr>
+  <tr><td><a href="/budmaster/"><code>budmaster/</code></a></td><td>manifest met de zes delen, scans per deel, LEESMIJ</td></tr>
+  <tr><td><code>google_drive/</code></td><td>wat via de Drive-connector is opgehaald; blijft buiten git</td></tr>
+  <tr><td><code>release/</code></td><td>uitvoer van de pakketbouwer (nog leeg)</td></tr>
+</table>
+
+<h2>Niet bereikbaar via deze server</h2>
+<p class="pad"><code>.git/</code>, <code>node_modules/</code> en dotfiles worden geblokkeerd. De Budmaster-beelden zelf
+staan uitgepakt in <code>/tmp/budmaster</code> — buiten de repo, zodat 107 MB niet meereist.</p>
+
+<footer>
+  Server: <code>tools/werkmap-server.py</code> · deze pagina: <code>docs/werkmap.html</code><br>
+  De mappenlijsten zijn opgemaakt; open je een map, dan zie je meteen de maten.
+</footer>
+</main>
+</body>
+</html>
