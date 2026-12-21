@@ -32,7 +32,7 @@ body.speech-ui main{position:relative!important;height:100dvh!important}
 body.speech-ui main>.scene{position:absolute!important;inset:0 0 var(--scene-dock) 0!important;width:100%!important;height:auto!important;min-height:0!important;flex:none!important}
 body.speech-ui main>#dialogue,body.speech-ui main>#wieltjePanel{position:absolute!important;left:0!important;right:0!important;top:auto!important;bottom:0!important;transform:none!important;width:100%!important;height:var(--scene-dock)!important;min-height:0!important;max-height:var(--scene-dock)!important;flex:none!important;box-sizing:border-box!important;overflow-y:auto!important}
 @media(max-height:500px){:root{--scene-dock:110px}}
-html:lang(ja) body,html:lang(ja) button,html:lang(ja) select{font-family:"Yu Gothic","Hiragino Kaku Gothic ProN","Noto Sans CJK JP",Meiryo,system-ui,sans-serif;line-height:1.55}html:lang(ja) #storyText,html:lang(ja) #wieltjePanel{overflow-wrap:anywhere;word-break:normal}</style><script src="game-language-data.js?v=9"></script><script src="game-language-ja.js?v=6"></script><script src="game-language.js?v=11"></script></head><body><main><canvas id="game" width="1920" height="1080" aria-hidden="true"></canvas><div class="scene"><img id="sceneArt" alt=""><div class="scene-label"><h1 id="sceneTitle"></h1><span id="sceneSubtitle"></span></div></div><section id="dialogue" aria-label="Verhaal en keuzes"><h2 id="storyTitle"></h2><div id="storyText"></div><div id="classicChoices" aria-label="Keuzes"></div><div id="classicLog" role="status"></div></section></main><details id="tools"><summary>Menu</summary><nav class="savebar" aria-label="Spelmenu"><button onclick="classicFullscreen()">Volledig scherm</button><button onclick="const i=document.getElementById('sceneArt');i.style.objectFit=i.style.objectFit==='contain'?'cover':'contain';this.textContent=i.style.objectFit==='contain'?'Beeld: hele illustratie':'Beeld: vullen'">Beeld: vullen</button><button id="soundButton" onclick="toggleMute()">Geluid: uit</button><button onclick="persistGame(true)">Opslaan</button><button onclick="loadGame()">Laden / hervatten</button><button onclick="exportSave()">Download save</button><button onclick="document.getElementById('saveInput').click()">Importeer save</button><button onclick="newGame()">Nieuwe run</button><input id="saveInput" type="file" accept=".json,application/json" hidden onchange="importSave(this)"></nav><span id="saveStatus" role="status">Automatisch opslaan na keuzes. Via Laden / hervatten ga je verder met je vorige run.</span><p id="controlHelp">1–9: keuze · 0: keuze 10 · Enter: eerste keuze · K: skills · M: geluid. De tekstbalk kan scrollen.</p></details><script>
+html:lang(ja) body,html:lang(ja) button,html:lang(ja) select{font-family:"Yu Gothic","Hiragino Kaku Gothic ProN","Noto Sans CJK JP",Meiryo,system-ui,sans-serif;line-height:1.55}html:lang(ja) #storyText,html:lang(ja) #wieltjePanel{overflow-wrap:anywhere;word-break:normal}</style><script src="game-language-data.js?v=9"></script><script src="game-language-ja.js?v=6"></script><script src="game-language.js?v=12"></script></head><body><main><canvas id="game" width="1920" height="1080" aria-hidden="true"></canvas><div class="scene"><img id="sceneArt" alt=""><div class="scene-label"><h1 id="sceneTitle"></h1><span id="sceneSubtitle"></span></div></div><section id="dialogue" aria-label="Verhaal en keuzes"><h2 id="storyTitle"></h2><div id="storyText"></div><div id="classicChoices" aria-label="Keuzes"></div><div id="classicLog" role="status"></div></section></main><details id="tools"><summary>Menu</summary><nav class="savebar" aria-label="Spelmenu"><button onclick="classicFullscreen()">Volledig scherm</button><button onclick="const i=document.getElementById('sceneArt');i.style.objectFit=i.style.objectFit==='contain'?'cover':'contain';this.textContent=i.style.objectFit==='contain'?'Beeld: hele illustratie':'Beeld: vullen'">Beeld: vullen</button><button id="soundButton" onclick="toggleMute()">Geluid: uit</button><button onclick="persistGame(true)">Opslaan</button><button onclick="loadGame()">Laden / hervatten</button><button onclick="exportSave()">Download save</button><button onclick="document.getElementById('saveInput').click()">Importeer save</button><button onclick="newGame()">Nieuwe run</button><input id="saveInput" type="file" accept=".json,application/json" hidden onchange="importSave(this)"></nav><span id="saveStatus" role="status">Automatisch opslaan na keuzes. Via Laden / hervatten ga je verder met je vorige run.</span><p id="controlHelp">1–9: keuze · 0: keuze 10 · Enter: eerste keuze · K: skills · M: geluid. De tekstbalk kan scrollen.</p></details><script>
 
 "use strict";
 
@@ -1398,6 +1398,13 @@ makePassages=(function(raw){return function(paragraphs,width,font){
  const i18n=window.gameI18n;
  if(i18n&&i18n.language!=='nl'&&Array.isArray(paragraphs))paragraphs=paragraphs.map(p=>typeof p==='string'?i18n.translate(p):p);
  return raw(paragraphs,width,font);};})(makePassages);
+// Taalwissel: de leespagina's zijn gecachet per scherm. Zonder deze hertekening
+// blijft een scherm dat al open stond in de oude taal staan.
+window.addEventListener('game-language-change',()=>{
+ if(typeof render!=='function'||typeof passageView!=='object')return;
+ passageView.signature='';
+ try{render();}catch(e){}
+});
 const continuousReader=updateMobileReader;
 updateMobileReader=function(){
  continuousReader();
@@ -1406,7 +1413,7 @@ updateMobileReader=function(){
  story.hidden=false;story.style.display='block';
  const style=getComputedStyle(story),width=document.body?.classList?.contains('speech-ui')?Math.max(150,Math.min(500,document.querySelector('.scene').clientWidth-56)):Math.max(150,story.clientWidth);
  const paragraphs=currentStory?currentStory.paragraphs:classicLines;
- const signature=JSON.stringify([game.screen,classicTitle,paragraphs,buttons.map(b=>b.label),Math.round(width)]);
+ const signature=JSON.stringify([(window.gameI18n?window.gameI18n.language:'nl'),game.screen,classicTitle,paragraphs,buttons.map(b=>b.label),Math.round(width)]);
  if(signature!==passageView.signature){
   passageView.signature=signature;passageView.pages=makePassages(paragraphs,width,`${style.fontSize} ${style.fontFamily}`);passageView.index=0;passageView.mode='story';passageView.logMode=false;
  }

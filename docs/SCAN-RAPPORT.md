@@ -130,13 +130,28 @@ elke schermtekst beoordeelt:
 
 | | vóór | ná |
 |---|---|---|
-| Nederlandse schermtekst in EN-modus | 168 teksten, 4.609 tekens (**32,7%**) | 17 teksten, 424 tekens (**3,0%**) |
+| Nederlandse schermtekst in EN-modus | 168 teksten, 4.609 tekens (**32,7%**) | **0 tekens (0,0%)** |
 
-De 17 resterende teksten staan voluit in `docs/VERTAALGATEN.md`. Het zijn geen
-ontbrekende vertalingen meer maar drie bekende oorzaken: dialoog die over
-meerdere DOM-elementen is verdeeld, een paar alinea's die nog niet in het
-woordenboek staan, en losse flarden van de proloog die als voorgeknipte
-pagina's worden aangeleverd.
+Daarna bleven er nog twee oorzaken over, allebei geen vertaalwerk:
+
+5. **De leespagina's werden gecachet per scherm.** De cache-sleutel bestond uit
+   titel, alinea's, knoppen en breedte — niet uit de taal. Een scherm dat al open
+   stond bleef dus in de oude taal staan, hoe goed het woordenboek ook was. De
+   taal zit nu in de sleutel en een taalwissel tekent het open scherm opnieuw.
+6. **Die hertekening luisterde naar het verkeerde event.** De taalmodule stuurt
+   `game-language-change` op `window`; de listener stond op `document` en werd
+   nooit aangeroepen. Ook weer een regel, maar wel de reden dat de proloog na
+   een taalwissel Nederlands bleef.
+
+De laatste regels zaten in de proloog, de reisroute (een template met een
+variabele erin) en twee dialoogscènes waarin de bron de zin als **losse
+alinea's** aanlevert — conducteur Stempel en de Lepel-scène. Daar hoort elk
+fragment een eigen woordenboekregel te hebben; de samengestelde zin intypen
+helpt niet.
+
+Eindstand, gemeten met `test/dutch-sources.js` (de gezaghebbende meting, die ook
+half vertaalde tekst vangt): **0 onvertaalde bronteksten**. Met
+`test/dutch-leak.js`: **0 tekens Nederlands op het scherm**.
 
 Hetzelfde pagineringsprobleem gold voor het Japans; die vertaling profiteert
 automatisch mee, maar heeft daarnaast een eigen beperking (zie §6).

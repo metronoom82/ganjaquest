@@ -2,16 +2,10 @@
 // Tourt alle scènes via het testmenu en beoordeelt elke tekst op Nederlandse woorden.
 const { JSDOM, VirtualConsole } = require('jsdom');
 const path = require('path');
+const { looksDutch } = require('./dutch-words');
+function dutchScore(t){ const x=String(t).replace(/\s+/g,' ').trim(); return looksDutch(x) ? x.length : 0; }
 const file = process.env.GAME_HTML ? path.resolve(process.env.GAME_HTML) : path.resolve(__dirname, '../Spel/Ganjagame-klassiek.html');
 const vc = new VirtualConsole(); vc.on('jsdomError', () => {});
-const NL = /\b(het|een|je|jij|niet|van|dat|maar|wel|nog|ook|als|dan|voor|naar|met|zijn|hebt|heeft|wordt|word|kunt|kan|moet|weer|bij|uit|aan|er|die|deze|dit|mijn|jouw|ons|onze|hun|omdat|tot|over|door|zich|geen|alleen|nu|hier|daar|weer|iets|niets|goed|slecht|de|en)\b/gi;
-function dutchScore(text) {
-  const t = String(text).replace(/\s+/g, ' ').trim();
-  if (t.length < 12) return 0;
-  const hits = (t.match(NL) || []).length;
-  const words = t.split(' ').length;
-  return words >= 3 && hits / words > 0.18 ? t.length : 0;
-}
 (async () => {
   const dom = await JSDOM.fromFile(file, { runScripts:'dangerously', resources:'usable', pretendToBeVisual:true, virtualConsole:vc,
     beforeParse(w){ w.HTMLMediaElement.prototype.play=()=>Promise.resolve(); w.HTMLMediaElement.prototype.pause=()=>{}; w.HTMLMediaElement.prototype.load=()=>{};
