@@ -18,3 +18,7 @@ Spel/assets/**/*.webp
 Spel/assets/fonts/*.ttf
 Spel/audio/**/*.mp3
 Spel/Opening-skatepark-stijlcorrectie.png
+
+# Budmaster-bronbestanden: lokaal neerzetten, niet committen
+budmaster/*
+!budmaster/LEESMIJ.txt

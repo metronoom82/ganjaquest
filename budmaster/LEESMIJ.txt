@@ -1,0 +1,16 @@
+Hier horen de Budmaster-bestanden te staan zodat de scanner ze vindt.
+
+Zet hier de zip(s) neer of sleep ze in de chat; daarna:
+
+    python3 tools/scan-budmaster.py budmaster/
+
+Verwacht (laatste build, 20261117):
+  BUDMASTER_full_20261117_deel1_gamecode.zip      0,7 MB
+  BUDMASTER_full_20261117_deel2_sprites.zip       9,4 MB
+  BUDMASTER_full_20261117_deel3_bgA.zip          28,9 MB
+  BUDMASTER_full_20261117_deel4_bgB.zip          28,9 MB
+  BUDMASTER_full_20261117_deel5_bgC.zip          28,9 MB
+  BUDMASTER_full_20261117_deel6_uploads.zip      14,3 MB
+
+De scanner leest alleen; hij verplaatst of overschrijft niets.
+De inhoud van deze map wordt niet in git opgenomen (zie .gitignore).
