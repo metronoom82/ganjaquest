@@ -213,6 +213,35 @@ async function importSave(input) {
   }catch(error){saveStatus('Import mislukt: '+error.message);}
   finally {input.value='';}
 }
+// NG+ uit de bijbel (§10): opnieuw beginnen met je skillz, je foto en je mensen.
+function ngPlus() {
+  const bewaard = {
+    skills: new Set(game.skills),
+    practice: { ...game.practice },
+    stats: { ...game.stats },
+    statPractice: { ...game.statPractice },
+    photo: game.photo,
+    hasVlinder: game.hasVlinder,
+    ronde: (Number([...game.favors].find(f => f.startsWith('ngplus:'))?.split(':')[1]) || 1) + 1
+  };
+  const fresh = JSON.parse(JSON.stringify(INITIAL_STATE));
+  for (const k of SET_FIELDS) fresh[k] = new Set(fresh[k]);
+  for (const key of Object.keys(game)) delete game[key];
+  Object.assign(game, fresh);
+  game.skills = bewaard.skills;
+  game.practice = bewaard.practice;
+  game.stats = bewaard.stats;
+  game.statPractice = bewaard.statPractice;
+  game.photo = bewaard.photo;
+  game.hasVlinder = bewaard.hasVlinder;
+  game.favors.add(`ngplus:${bewaard.ronde}`);
+  game.runStarted = true;
+  game.screen = 'home';
+  game.log = `Ronde ${bewaard.ronde}. Je begint opnieuw met wat je geleerd hebt — de rest moet je weer verdienen.`;
+  render();
+  saveStatus(`NG+ ronde ${bewaard.ronde}: skillz behouden, geld en vlaggen gereset.`);
+}
+
 function newGame() {
   if(!window.confirm('Opnieuw beginnen? Download eerst een save om je huidige run te bewaren.'))return;
   const fresh=JSON.parse(JSON.stringify(INITIAL_STATE));
@@ -1392,9 +1421,12 @@ function renderEnd() {
       : "Je komt thuis met zand in je schoenen. De stad draait door, met of zonder jou.";
     setScreen("hub");
   }, 600, 175, 330, 52, C.cyan);
+  button("NG+ · opnieuw met je skillz", () => {
+    ngPlus();
+  }, 600, 238, 330, 52, C.gold);
   button("Begin opnieuw", () => {
     newGame();
-  }, 600, 238, 330, 52, C.green);
+  }, 600, 301, 330, 52, C.green);
 }
 
 function toggleMute() {

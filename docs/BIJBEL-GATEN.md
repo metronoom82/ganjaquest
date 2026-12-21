@@ -42,7 +42,7 @@ Stand: 22 december 2026. Wat in deze ronde is bijgebouwd staat er als **nu gebou
 | §9 romantiek op de camping | Vlinder als ze bestaat | Vlinder bestaat en komt naar het festival, maar heeft daar nog geen eigen moment |
 | §4 getimede events | events op plek én tijd, gemist is gemist | vraagt een klok en een eventschema; de week is nu een ronde telling |
 | §2 modi | hardcore met harde deadline, vrijspelen zonder | het spel heeft nu één modus; de deadline zit in de schuldopbouw |
-| §10 NG+ | opnieuw beginnen met behouden skillz | het einde biedt nu alleen opnieuw laden; NG+ raakt de save-validatie en de skillopslag |
+| §10 NG+ | opnieuw beginnen met behouden skillz | **nu gebouwd** — het eindscherm biedt NG+ naast doorspelen en helemaal opnieuw; skillz, oefening, aanleg, foto en Vlinder blijven, geld en vlaggen gaan terug naar de beginsituatie. Balans volgt later, zoals afgesproken |
 | §8 Het Schrift | diegetische skill-invoer | de skillregistratie gebeurt nu automatisch; dit is een UI-idee, geen mechanic |
 
 ## Hoe dit bijgehouden wordt
