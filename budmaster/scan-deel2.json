@@ -1,0 +1,2552 @@
+{
+ "bron": "/tmp/budmaster/deel2_sprites",
+ "bestanden": [
+  {
+   "naam": "ref_assets/sk34_sheet_v2.png",
+   "type": ".png",
+   "bytes": 1299952
+  },
+  {
+   "naam": "ref_assets/sprites/bandje.png",
+   "type": ".png",
+   "bytes": 46962
+  },
+  {
+   "naam": "ref_assets/sprites/beukie.png",
+   "type": ".png",
+   "bytes": 47499
+  },
+  {
+   "naam": "ref_assets/sprites/bikkel.png",
+   "type": ".png",
+   "bytes": 45495
+  },
+  {
+   "naam": "ref_assets/sprites/conducteur.png",
+   "type": ".png",
+   "bytes": 48802
+  },
+  {
+   "naam": "ref_assets/sprites/duit.png",
+   "type": ".png",
+   "bytes": 40216
+  },
+  {
+   "naam": "ref_assets/sprites/graai.png",
+   "type": ".png",
+   "bytes": 55509
+  },
+  {
+   "naam": "ref_assets/sprites/hakkie.png",
+   "type": ".png",
+   "bytes": 50615
+  },
+  {
+   "naam": "ref_assets/sprites/junk.png",
+   "type": ".png",
+   "bytes": 32131
+  },
+  {
+   "naam": "ref_assets/sprites/kassa.png",
+   "type": ".png",
+   "bytes": 35528
+  },
+  {
+   "naam": "ref_assets/sprites/klant_a.png",
+   "type": ".png",
+   "bytes": 34562
+  },
+  {
+   "naam": "ref_assets/sprites/klant_b.png",
+   "type": ".png",
+   "bytes": 28286
+  },
+  {
+   "naam": "ref_assets/sprites/lepel.png",
+   "type": ".png",
+   "bytes": 55249
+  },
+  {
+   "naam": "ref_assets/sprites/mascotte.png",
+   "type": ".png",
+   "bytes": 45143
+  },
+  {
+   "naam": "ref_assets/sprites/metalzanger.png",
+   "type": ".png",
+   "bytes": 29554
+  },
+  {
+   "naam": "ref_assets/sprites/player_bank_1.png",
+   "type": ".png",
+   "bytes": 20513
+  },
+  {
+   "naam": "ref_assets/sprites/player_bank_2.png",
+   "type": ".png",
+   "bytes": 20647
+  },
+  {
+   "naam": "ref_assets/sprites/player_bank_3.png",
+   "type": ".png",
+   "bytes": 20784
+  },
+  {
+   "naam": "ref_assets/sprites/player_bank_4.png",
+   "type": ".png",
+   "bytes": 19991
+  },
+  {
+   "naam": "ref_assets/sprites/player_block.png",
+   "type": ".png",
+   "bytes": 46229
+  },
+  {
+   "naam": "ref_assets/sprites/player_brake.png",
+   "type": ".png",
+   "bytes": 63951
+  },
+  {
+   "naam": "ref_assets/sprites/player_dizzy.png",
+   "type": ".png",
+   "bytes": 46229
+  },
+  {
+   "naam": "ref_assets/sprites/player_fall.png",
+   "type": ".png",
+   "bytes": 46229
+  },
+  {
+   "naam": "ref_assets/sprites/player_grind.png",
+   "type": ".png",
+   "bytes": 66777
+  },
+  {
+   "naam": "ref_assets/sprites/player_hit.png",
+   "type": ".png",
+   "bytes": 46229
+  },
+  {
+   "naam": "ref_assets/sprites/player_hit_high.png",
+   "type": ".png",
+   "bytes": 46229
+  },
+  {
+   "naam": "ref_assets/sprites/player_hit_low.png",
+   "type": ".png",
+   "bytes": 46229
+  },
+  {
+   "naam": "ref_assets/sprites/player_idle.png",
+   "type": ".png",
+   "bytes": 37496
+  },
+  {
+   "naam": "ref_assets/sprites/player_jump.png",
+   "type": ".png",
+   "bytes": 47329
+  },
+  {
+   "naam": "ref_assets/sprites/player_kick.png",
+   "type": ".png",
+   "bytes": 60243
+  },
+  {
+   "naam": "ref_assets/sprites/player_ko.png",
+   "type": ".png",
+   "bytes": 46229
+  },
+  {
+   "naam": "ref_assets/sprites/player_lean.png",
+   "type": ".png",
+   "bytes": 46229
+  },
+  {
+   "naam": "ref_assets/sprites/player_lying.png",
+   "type": ".png",
+   "bytes": 46229
+  },
+  {
+   "naam": "ref_assets/sprites/player_punch.png",
+   "type": ".png",
+   "bytes": 60649
+  },
+  {
+   "naam": "ref_assets/sprites/player_push.png",
+   "type": ".png",
+   "bytes": 62346
+  },
+  {
+   "naam": "ref_assets/sprites/player_sit.png",
+   "type": ".png",
+   "bytes": 50620
+  },
+  {
+   "naam": "ref_assets/sprites/player_talk_a.png",
+   "type": ".png",
+   "bytes": 50620
+  },
+  {
+   "naam": "ref_assets/sprites/player_talk_b.png",
+   "type": ".png",
+   "bytes": 50620
+  },
+  {
+   "naam": "ref_assets/sprites/player_taunt.png",
+   "type": ".png",
+   "bytes": 46229
+  },
+  {
+   "naam": "ref_assets/sprites/player_trick.png",
+   "type": ".png",
+   "bytes": 47329
+  },
+  {
+   "naam": "ref_assets/sprites/player_walk_a.png",
+   "type": ".png",
+   "bytes": 51725
+  },
+  {
+   "naam": "ref_assets/sprites/player_walk_b.png",
+   "type": ".png",
+   "bytes": 62346
+  },
+  {
+   "naam": "ref_assets/sprites/player_walk_c.png",
+   "type": ".png",
+   "bytes": 53541
+  },
+  {
+   "naam": "ref_assets/sprites/schort.png",
+   "type": ".png",
+   "bytes": 56594
+  },
+  {
+   "naam": "ref_assets/sprites/sk34_brake_a.png",
+   "type": ".png",
+   "bytes": 32711
+  },
+  {
+   "naam": "ref_assets/sprites/sk34_brake_f.png",
+   "type": ".png",
+   "bytes": 34103
+  },
+  {
+   "naam": "ref_assets/sprites/sk34_brake_l.png",
+   "type": ".png",
+   "bytes": 29684
+  },
+  {
+   "naam": "ref_assets/sprites/sk34_brake_r.png",
+   "type": ".png",
+   "bytes": 29947
+  },
+  {
+   "naam": "ref_assets/sprites/sk34_fall_a.png",
+   "type": ".png",
+   "bytes": 32189
+  },
+  {
+   "naam": "ref_assets/sprites/sk34_fall_f.png",
+   "type": ".png",
+   "bytes": 33483
+  },
+  {
+   "naam": "ref_assets/sprites/sk34_fall_l.png",
+   "type": ".png",
+   "bytes": 33345
+  },
+  {
+   "naam": "ref_assets/sprites/sk34_fall_r.png",
+   "type": ".png",
+   "bytes": 31093
+  },
+  {
+   "naam": "ref_assets/sprites/sk34_grind_a.png",
+   "type": ".png",
+   "bytes": 27430
+  },
+  {
+   "naam": "ref_assets/sprites/sk34_grind_f.png",
+   "type": ".png",
+   "bytes": 29343
+  },
+  {
+   "naam": "ref_assets/sprites/sk34_grind_l.png",
+   "type": ".png",
+   "bytes": 27401
+  },
+  {
+   "naam": "ref_assets/sprites/sk34_grind_r.png",
+   "type": ".png",
+   "bytes": 27946
+  },
+  {
+   "naam": "ref_assets/sprites/sk34_idle_a.png",
+   "type": ".png",
+   "bytes": 24035
+  },
+  {
+   "naam": "ref_assets/sprites/sk34_idle_f.png",
+   "type": ".png",
+   "bytes": 24014
+  },
+  {
+   "naam": "ref_assets/sprites/sk34_idle_l.png",
+   "type": ".png",
+   "bytes": 21377
+  },
+  {
+   "naam": "ref_assets/sprites/sk34_idle_r.png",
+   "type": ".png",
+   "bytes": 22620
+  },
+  {
+   "naam": "ref_assets/sprites/sk34_jump_a.png",
+   "type": ".png",
+   "bytes": 32113
+  },
+  {
+   "naam": "ref_assets/sprites/sk34_jump_f.png",
+   "type": ".png",
+   "bytes": 32851
+  },
+  {
+   "naam": "ref_assets/sprites/sk34_jump_l.png",
+   "type": ".png",
+   "bytes": 32888
+  },
+  {
+   "naam": "ref_assets/sprites/sk34_jump_r.png",
+   "type": ".png",
+   "bytes": 34441
+  },
+  {
+   "naam": "ref_assets/sprites/sk34_push_a_a.png",
+   "type": ".png",
+   "bytes": 26754
+  },
+  {
+   "naam": "ref_assets/sprites/sk34_push_a_f.png",
+   "type": ".png",
+   "bytes": 26412
+  },
+  {
+   "naam": "ref_assets/sprites/sk34_push_a_l.png",
+   "type": ".png",
+   "bytes": 28463
+  },
+  {
+   "naam": "ref_assets/sprites/sk34_push_a_r.png",
+   "type": ".png",
+   "bytes": 30711
+  },
+  {
+   "naam": "ref_assets/sprites/sk34_push_b_a.png",
+   "type": ".png",
+   "bytes": 33842
+  },
+  {
+   "naam": "ref_assets/sprites/sk34_push_b_f.png",
+   "type": ".png",
+   "bytes": 36091
+  },
+  {
+   "naam": "ref_assets/sprites/sk34_push_b_l.png",
+   "type": ".png",
+   "bytes": 32051
+  },
+  {
+   "naam": "ref_assets/sprites/sk34_push_b_r.png",
+   "type": ".png",
+   "bytes": 34846
+  },
+  {
+   "naam": "ref_assets/sprites/sk_air360.png",
+   "type": ".png",
+   "bytes": 30889
+  },
+  {
+   "naam": "ref_assets/sprites/sk_brake.png",
+   "type": ".png",
+   "bytes": 19879
+  },
+  {
+   "naam": "ref_assets/sprites/sk_brake_hard.png",
+   "type": ".png",
+   "bytes": 23560
+  },
+  {
+   "naam": "ref_assets/sprites/sk_coast.png",
+   "type": ".png",
+   "bytes": 20721
+  },
+  {
+   "naam": "ref_assets/sprites/sk_coast_fast.png",
+   "type": ".png",
+   "bytes": 15702
+  },
+  {
+   "naam": "ref_assets/sprites/sk_fall_back.png",
+   "type": ".png",
+   "bytes": 24389
+  },
+  {
+   "naam": "ref_assets/sprites/sk_fall_fwd.png",
+   "type": ".png",
+   "bytes": 21199
+  },
+  {
+   "naam": "ref_assets/sprites/sk_getup.png",
+   "type": ".png",
+   "bytes": 24065
+  },
+  {
+   "naam": "ref_assets/sprites/sk_grind.png",
+   "type": ".png",
+   "bytes": 25096
+  },
+  {
+   "naam": "ref_assets/sprites/sk_grind_switch.png",
+   "type": ".png",
+   "bytes": 26651
+  },
+  {
+   "naam": "ref_assets/sprites/sk_idle.png",
+   "type": ".png",
+   "bytes": 22259
+  },
+  {
+   "naam": "ref_assets/sprites/sk_jump_spread.png",
+   "type": ".png",
+   "bytes": 31588
+  },
+  {
+   "naam": "ref_assets/sprites/sk_jump_tuck.png",
+   "type": ".png",
+   "bytes": 16899
+  },
+  {
+   "naam": "ref_assets/sprites/sk_land.png",
+   "type": ".png",
+   "bytes": 18965
+  },
+  {
+   "naam": "ref_assets/sprites/sk_lookup.png",
+   "type": ".png",
+   "bytes": 22166
+  },
+  {
+   "naam": "ref_assets/sprites/sk_phone.png",
+   "type": ".png",
+   "bytes": 22325
+  },
+  {
+   "naam": "ref_assets/sprites/sk_pickup.png",
+   "type": ".png",
+   "bytes": 25260
+  },
+  {
+   "naam": "ref_assets/sprites/sk_point.png",
+   "type": ".png",
+   "bytes": 22700
+  },
+  {
+   "naam": "ref_assets/sprites/sk_push_a.png",
+   "type": ".png",
+   "bytes": 28446
+  },
+  {
+   "naam": "ref_assets/sprites/sk_push_b.png",
+   "type": ".png",
+   "bytes": 21725
+  },
+  {
+   "naam": "ref_assets/sprites/sk_sit.png",
+   "type": ".png",
+   "bytes": 24414
+  },
+  {
+   "naam": "ref_assets/sprites/sk_taunt.png",
+   "type": ".png",
+   "bytes": 24159
+  },
+  {
+   "naam": "ref_assets/sprites/sk_tuck.png",
+   "type": ".png",
+   "bytes": 18752
+  },
+  {
+   "naam": "ref_assets/sprites/sk_wave.png",
+   "type": ".png",
+   "bytes": 25038
+  },
+  {
+   "naam": "ref_assets/sprites/snackhatch.png",
+   "type": ".png",
+   "bytes": 75332
+  },
+  {
+   "naam": "ref_assets/sprites/stekker.png",
+   "type": ".png",
+   "bytes": 40763
+  },
+  {
+   "naam": "ref_assets/sprites/stempel.png",
+   "type": ".png",
+   "bytes": 48802
+  },
+  {
+   "naam": "ref_assets/sprites/sub.png",
+   "type": ".png",
+   "bytes": 25021
+  },
+  {
+   "naam": "ref_assets/sprites/toeter.png",
+   "type": ".png",
+   "bytes": 42657
+  },
+  {
+   "naam": "ref_assets/sprites/verkoper.png",
+   "type": ".png",
+   "bytes": 27221
+  },
+  {
+   "naam": "ref_assets/sprites/vlinder.png",
+   "type": ".png",
+   "bytes": 40517
+  },
+  {
+   "naam": "ref_assets/sprites/wieltje.png",
+   "type": ".png",
+   "bytes": 45287
+  },
+  {
+   "naam": "ref_assets/sprites/zwerver.png",
+   "type": ".png",
+   "bytes": 67139
+  },
+  {
+   "naam": "ref_assets/sprites_new/gab_blauw.png",
+   "type": ".png",
+   "bytes": 47500
+  },
+  {
+   "naam": "ref_assets/sprites_new/gab_rood.png",
+   "type": ".png",
+   "bytes": 50808
+  },
+  {
+   "naam": "ref_assets/sprites_new/npc_beannie.png",
+   "type": ".png",
+   "bytes": 45245
+  },
+  {
+   "naam": "ref_assets/sprites_new/npc_blond.png",
+   "type": ".png",
+   "bytes": 45450
+  },
+  {
+   "naam": "ref_assets/sprites_new/npc_camera.png",
+   "type": ".png",
+   "bytes": 46915
+  },
+  {
+   "naam": "ref_assets/sprites_new/npc_conducteur.png",
+   "type": ".png",
+   "bytes": 48779
+  },
+  {
+   "naam": "ref_assets/sprites_new/npc_dakloos.png",
+   "type": ".png",
+   "bytes": 66994
+  },
+  {
+   "naam": "ref_assets/sprites_new/npc_groen.png",
+   "type": ".png",
+   "bytes": 55491
+  },
+  {
+   "naam": "ref_assets/sprites_new/npc_hoodie.png",
+   "type": ".png",
+   "bytes": 40714
+  },
+  {
+   "naam": "ref_assets/sprites_new/npc_kok.png",
+   "type": ".png",
+   "bytes": 55191
+  },
+  {
+   "naam": "ref_assets/sprites_new/npc_leer.png",
+   "type": ".png",
+   "bytes": 40173
+  },
+  {
+   "naam": "ref_assets/sprites_new/npc_meisje.png",
+   "type": ".png",
+   "bytes": 40493
+  },
+  {
+   "naam": "ref_assets/sprites_new/npc_schort.png",
+   "type": ".png",
+   "bytes": 56543
+  },
+  {
+   "naam": "ref_assets/sprites_new/p_crouch.png",
+   "type": ".png",
+   "bytes": 63575
+  },
+  {
+   "naam": "ref_assets/sprites_new/p_grind.png",
+   "type": ".png",
+   "bytes": 66691
+  },
+  {
+   "naam": "ref_assets/sprites_new/p_hit.png",
+   "type": ".png",
+   "bytes": 46022
+  },
+  {
+   "naam": "ref_assets/sprites_new/p_idle.png",
+   "type": ".png",
+   "bytes": 37458
+  },
+  {
+   "naam": "ref_assets/sprites_new/p_jump.png",
+   "type": ".png",
+   "bytes": 47065
+  },
+  {
+   "naam": "ref_assets/sprites_new/p_kick.png",
+   "type": ".png",
+   "bytes": 60136
+  },
+  {
+   "naam": "ref_assets/sprites_new/p_punch.png",
+   "type": ".png",
+   "bytes": 60424
+  },
+  {
+   "naam": "ref_assets/sprites_new/p_run.png",
+   "type": ".png",
+   "bytes": 62191
+  },
+  {
+   "naam": "ref_assets/sprites_new/p_sit.png",
+   "type": ".png",
+   "bytes": 50331
+  },
+  {
+   "naam": "ref_assets/sprites_new/p_walk1.png",
+   "type": ".png",
+   "bytes": 51668
+  },
+  {
+   "naam": "ref_assets/sprites_new/p_walk2.png",
+   "type": ".png",
+   "bytes": 53482
+  },
+  {
+   "naam": "ref_assets/sprites_v1_backup/bandje.png",
+   "type": ".png",
+   "bytes": 35611
+  },
+  {
+   "naam": "ref_assets/sprites_v1_backup/beukie.png",
+   "type": ".png",
+   "bytes": 33028
+  },
+  {
+   "naam": "ref_assets/sprites_v1_backup/bikkel.png",
+   "type": ".png",
+   "bytes": 31453
+  },
+  {
+   "naam": "ref_assets/sprites_v1_backup/duit.png",
+   "type": ".png",
+   "bytes": 29487
+  },
+  {
+   "naam": "ref_assets/sprites_v1_backup/graai.png",
+   "type": ".png",
+   "bytes": 43628
+  },
+  {
+   "naam": "ref_assets/sprites_v1_backup/hakkie.png",
+   "type": ".png",
+   "bytes": 38552
+  },
+  {
+   "naam": "ref_assets/sprites_v1_backup/junk.png",
+   "type": ".png",
+   "bytes": 32131
+  },
+  {
+   "naam": "ref_assets/sprites_v1_backup/kassa.png",
+   "type": ".png",
+   "bytes": 35528
+  },
+  {
+   "naam": "ref_assets/sprites_v1_backup/klant_a.png",
+   "type": ".png",
+   "bytes": 34562
+  },
+  {
+   "naam": "ref_assets/sprites_v1_backup/klant_b.png",
+   "type": ".png",
+   "bytes": 28286
+  },
+  {
+   "naam": "ref_assets/sprites_v1_backup/lepel.png",
+   "type": ".png",
+   "bytes": 38774
+  },
+  {
+   "naam": "ref_assets/sprites_v1_backup/mascotte.png",
+   "type": ".png",
+   "bytes": 45143
+  },
+  {
+   "naam": "ref_assets/sprites_v1_backup/metalzanger.png",
+   "type": ".png",
+   "bytes": 29554
+  },
+  {
+   "naam": "ref_assets/sprites_v1_backup/player_bank_1.png",
+   "type": ".png",
+   "bytes": 20513
+  },
+  {
+   "naam": "ref_assets/sprites_v1_backup/player_bank_2.png",
+   "type": ".png",
+   "bytes": 20647
+  },
+  {
+   "naam": "ref_assets/sprites_v1_backup/player_bank_3.png",
+   "type": ".png",
+   "bytes": 20784
+  },
+  {
+   "naam": "ref_assets/sprites_v1_backup/player_bank_4.png",
+   "type": ".png",
+   "bytes": 19991
+  },
+  {
+   "naam": "ref_assets/sprites_v1_backup/player_block.png",
+   "type": ".png",
+   "bytes": 31251
+  },
+  {
+   "naam": "ref_assets/sprites_v1_backup/player_brake.png",
+   "type": ".png",
+   "bytes": 40288
+  },
+  {
+   "naam": "ref_assets/sprites_v1_backup/player_dizzy.png",
+   "type": ".png",
+   "bytes": 29591
+  },
+  {
+   "naam": "ref_assets/sprites_v1_backup/player_fall.png",
+   "type": ".png",
+   "bytes": 30723
+  },
+  {
+   "naam": "ref_assets/sprites_v1_backup/player_grind.png",
+   "type": ".png",
+   "bytes": 40784
+  },
+  {
+   "naam": "ref_assets/sprites_v1_backup/player_hit.png",
+   "type": ".png",
+   "bytes": 31641
+  },
+  {
+   "naam": "ref_assets/sprites_v1_backup/player_hit_high.png",
+   "type": ".png",
+   "bytes": 33187
+  },
+  {
+   "naam": "ref_assets/sprites_v1_backup/player_hit_low.png",
+   "type": ".png",
+   "bytes": 27785
+  },
+  {
+   "naam": "ref_assets/sprites_v1_backup/player_idle.png",
+   "type": ".png",
+   "bytes": 30525
+  },
+  {
+   "naam": "ref_assets/sprites_v1_backup/player_jump.png",
+   "type": ".png",
+   "bytes": 30994
+  },
+  {
+   "naam": "ref_assets/sprites_v1_backup/player_kick.png",
+   "type": ".png",
+   "bytes": 34033
+  },
+  {
+   "naam": "ref_assets/sprites_v1_backup/player_ko.png",
+   "type": ".png",
+   "bytes": 27782
+  },
+  {
+   "naam": "ref_assets/sprites_v1_backup/player_lean.png",
+   "type": ".png",
+   "bytes": 26354
+  },
+  {
+   "naam": "ref_assets/sprites_v1_backup/player_lying.png",
+   "type": ".png",
+   "bytes": 15489
+  },
+  {
+   "naam": "ref_assets/sprites_v1_backup/player_punch.png",
+   "type": ".png",
+   "bytes": 34325
+  },
+  {
+   "naam": "ref_assets/sprites_v1_backup/player_push.png",
+   "type": ".png",
+   "bytes": 37704
+  },
+  {
+   "naam": "ref_assets/sprites_v1_backup/player_sit.png",
+   "type": ".png",
+   "bytes": 39167
+  },
+  {
+   "naam": "ref_assets/sprites_v1_backup/player_talk_a.png",
+   "type": ".png",
+   "bytes": 29267
+  },
+  {
+   "naam": "ref_assets/sprites_v1_backup/player_talk_b.png",
+   "type": ".png",
+   "bytes": 28483
+  },
+  {
+   "naam": "ref_assets/sprites_v1_backup/player_taunt.png",
+   "type": ".png",
+   "bytes": 29546
+  },
+  {
+   "naam": "ref_assets/sprites_v1_backup/player_trick.png",
+   "type": ".png",
+   "bytes": 30041
+  },
+  {
+   "naam": "ref_assets/sprites_v1_backup/player_walk_a.png",
+   "type": ".png",
+   "bytes": 31528
+  },
+  {
+   "naam": "ref_assets/sprites_v1_backup/player_walk_b.png",
+   "type": ".png",
+   "bytes": 34921
+  },
+  {
+   "naam": "ref_assets/sprites_v1_backup/player_walk_c.png",
+   "type": ".png",
+   "bytes": 29487
+  },
+  {
+   "naam": "ref_assets/sprites_v1_backup/sk34_brake_a.png",
+   "type": ".png",
+   "bytes": 32711
+  },
+  {
+   "naam": "ref_assets/sprites_v1_backup/sk34_brake_f.png",
+   "type": ".png",
+   "bytes": 34103
+  },
+  {
+   "naam": "ref_assets/sprites_v1_backup/sk34_brake_l.png",
+   "type": ".png",
+   "bytes": 29684
+  },
+  {
+   "naam": "ref_assets/sprites_v1_backup/sk34_brake_r.png",
+   "type": ".png",
+   "bytes": 29947
+  },
+  {
+   "naam": "ref_assets/sprites_v1_backup/sk34_fall_a.png",
+   "type": ".png",
+   "bytes": 32189
+  },
+  {
+   "naam": "ref_assets/sprites_v1_backup/sk34_fall_f.png",
+   "type": ".png",
+   "bytes": 33483
+  },
+  {
+   "naam": "ref_assets/sprites_v1_backup/sk34_fall_l.png",
+   "type": ".png",
+   "bytes": 33345
+  },
+  {
+   "naam": "ref_assets/sprites_v1_backup/sk34_fall_r.png",
+   "type": ".png",
+   "bytes": 31093
+  },
+  {
+   "naam": "ref_assets/sprites_v1_backup/sk34_grind_a.png",
+   "type": ".png",
+   "bytes": 27430
+  },
+  {
+   "naam": "ref_assets/sprites_v1_backup/sk34_grind_f.png",
+   "type": ".png",
+   "bytes": 29343
+  },
+  {
+   "naam": "ref_assets/sprites_v1_backup/sk34_grind_l.png",
+   "type": ".png",
+   "bytes": 27401
+  },
+  {
+   "naam": "ref_assets/sprites_v1_backup/sk34_grind_r.png",
+   "type": ".png",
+   "bytes": 27946
+  },
+  {
+   "naam": "ref_assets/sprites_v1_backup/sk34_idle_a.png",
+   "type": ".png",
+   "bytes": 24035
+  },
+  {
+   "naam": "ref_assets/sprites_v1_backup/sk34_idle_f.png",
+   "type": ".png",
+   "bytes": 24014
+  },
+  {
+   "naam": "ref_assets/sprites_v1_backup/sk34_idle_l.png",
+   "type": ".png",
+   "bytes": 21377
+  },
+  {
+   "naam": "ref_assets/sprites_v1_backup/sk34_idle_r.png",
+   "type": ".png",
+   "bytes": 22620
+  },
+  {
+   "naam": "ref_assets/sprites_v1_backup/sk34_jump_a.png",
+   "type": ".png",
+   "bytes": 32113
+  },
+  {
+   "naam": "ref_assets/sprites_v1_backup/sk34_jump_f.png",
+   "type": ".png",
+   "bytes": 32851
+  },
+  {
+   "naam": "ref_assets/sprites_v1_backup/sk34_jump_l.png",
+   "type": ".png",
+   "bytes": 32888
+  },
+  {
+   "naam": "ref_assets/sprites_v1_backup/sk34_jump_r.png",
+   "type": ".png",
+   "bytes": 34441
+  },
+  {
+   "naam": "ref_assets/sprites_v1_backup/sk34_push_a_a.png",
+   "type": ".png",
+   "bytes": 26754
+  },
+  {
+   "naam": "ref_assets/sprites_v1_backup/sk34_push_a_f.png",
+   "type": ".png",
+   "bytes": 26412
+  },
+  {
+   "naam": "ref_assets/sprites_v1_backup/sk34_push_a_l.png",
+   "type": ".png",
+   "bytes": 28463
+  },
+  {
+   "naam": "ref_assets/sprites_v1_backup/sk34_push_a_r.png",
+   "type": ".png",
+   "bytes": 30711
+  },
+  {
+   "naam": "ref_assets/sprites_v1_backup/sk34_push_b_a.png",
+   "type": ".png",
+   "bytes": 33842
+  },
+  {
+   "naam": "ref_assets/sprites_v1_backup/sk34_push_b_f.png",
+   "type": ".png",
+   "bytes": 36091
+  },
+  {
+   "naam": "ref_assets/sprites_v1_backup/sk34_push_b_l.png",
+   "type": ".png",
+   "bytes": 32051
+  },
+  {
+   "naam": "ref_assets/sprites_v1_backup/sk34_push_b_r.png",
+   "type": ".png",
+   "bytes": 34846
+  },
+  {
+   "naam": "ref_assets/sprites_v1_backup/sk_air360.png",
+   "type": ".png",
+   "bytes": 30889
+  },
+  {
+   "naam": "ref_assets/sprites_v1_backup/sk_brake.png",
+   "type": ".png",
+   "bytes": 19879
+  },
+  {
+   "naam": "ref_assets/sprites_v1_backup/sk_brake_hard.png",
+   "type": ".png",
+   "bytes": 23560
+  },
+  {
+   "naam": "ref_assets/sprites_v1_backup/sk_coast.png",
+   "type": ".png",
+   "bytes": 20721
+  },
+  {
+   "naam": "ref_assets/sprites_v1_backup/sk_coast_fast.png",
+   "type": ".png",
+   "bytes": 15702
+  },
+  {
+   "naam": "ref_assets/sprites_v1_backup/sk_fall_back.png",
+   "type": ".png",
+   "bytes": 24389
+  },
+  {
+   "naam": "ref_assets/sprites_v1_backup/sk_fall_fwd.png",
+   "type": ".png",
+   "bytes": 21199
+  },
+  {
+   "naam": "ref_assets/sprites_v1_backup/sk_getup.png",
+   "type": ".png",
+   "bytes": 24065
+  },
+  {
+   "naam": "ref_assets/sprites_v1_backup/sk_grind.png",
+   "type": ".png",
+   "bytes": 25096
+  },
+  {
+   "naam": "ref_assets/sprites_v1_backup/sk_grind_switch.png",
+   "type": ".png",
+   "bytes": 26651
+  },
+  {
+   "naam": "ref_assets/sprites_v1_backup/sk_idle.png",
+   "type": ".png",
+   "bytes": 22259
+  },
+  {
+   "naam": "ref_assets/sprites_v1_backup/sk_jump_spread.png",
+   "type": ".png",
+   "bytes": 31588
+  },
+  {
+   "naam": "ref_assets/sprites_v1_backup/sk_jump_tuck.png",
+   "type": ".png",
+   "bytes": 16899
+  },
+  {
+   "naam": "ref_assets/sprites_v1_backup/sk_land.png",
+   "type": ".png",
+   "bytes": 18965
+  },
+  {
+   "naam": "ref_assets/sprites_v1_backup/sk_lookup.png",
+   "type": ".png",
+   "bytes": 22166
+  },
+  {
+   "naam": "ref_assets/sprites_v1_backup/sk_phone.png",
+   "type": ".png",
+   "bytes": 22325
+  },
+  {
+   "naam": "ref_assets/sprites_v1_backup/sk_pickup.png",
+   "type": ".png",
+   "bytes": 25260
+  },
+  {
+   "naam": "ref_assets/sprites_v1_backup/sk_point.png",
+   "type": ".png",
+   "bytes": 22700
+  },
+  {
+   "naam": "ref_assets/sprites_v1_backup/sk_push_a.png",
+   "type": ".png",
+   "bytes": 28446
+  },
+  {
+   "naam": "ref_assets/sprites_v1_backup/sk_push_b.png",
+   "type": ".png",
+   "bytes": 21725
+  },
+  {
+   "naam": "ref_assets/sprites_v1_backup/sk_sit.png",
+   "type": ".png",
+   "bytes": 24414
+  },
+  {
+   "naam": "ref_assets/sprites_v1_backup/sk_taunt.png",
+   "type": ".png",
+   "bytes": 24159
+  },
+  {
+   "naam": "ref_assets/sprites_v1_backup/sk_tuck.png",
+   "type": ".png",
+   "bytes": 18752
+  },
+  {
+   "naam": "ref_assets/sprites_v1_backup/sk_wave.png",
+   "type": ".png",
+   "bytes": 25038
+  },
+  {
+   "naam": "ref_assets/sprites_v1_backup/snackhatch.png",
+   "type": ".png",
+   "bytes": 75332
+  },
+  {
+   "naam": "ref_assets/sprites_v1_backup/stekker.png",
+   "type": ".png",
+   "bytes": 32361
+  },
+  {
+   "naam": "ref_assets/sprites_v1_backup/stempel.png",
+   "type": ".png",
+   "bytes": 32787
+  },
+  {
+   "naam": "ref_assets/sprites_v1_backup/sub.png",
+   "type": ".png",
+   "bytes": 25021
+  },
+  {
+   "naam": "ref_assets/sprites_v1_backup/toeter.png",
+   "type": ".png",
+   "bytes": 42657
+  },
+  {
+   "naam": "ref_assets/sprites_v1_backup/verkoper.png",
+   "type": ".png",
+   "bytes": 27221
+  },
+  {
+   "naam": "ref_assets/sprites_v1_backup/vlinder.png",
+   "type": ".png",
+   "bytes": 32168
+  },
+  {
+   "naam": "ref_assets/sprites_v1_backup/wieltje.png",
+   "type": ".png",
+   "bytes": 34472
+  },
+  {
+   "naam": "ref_assets/sprites_v1_backup/zwerver.png",
+   "type": ".png",
+   "bytes": 54380
+  }
+ ],
+ "beelden": [
+  {
+   "naam": "ref_assets/sk34_sheet_v2.png",
+   "bytes": 1299952,
+   "breedte": 1584,
+   "hoogte": 672
+  },
+  {
+   "naam": "ref_assets/sprites/bandje.png",
+   "bytes": 46962,
+   "breedte": 104,
+   "hoogte": 244
+  },
+  {
+   "naam": "ref_assets/sprites/beukie.png",
+   "bytes": 47499,
+   "breedte": 114,
+   "hoogte": 244
+  },
+  {
+   "naam": "ref_assets/sprites/bikkel.png",
+   "bytes": 45495,
+   "breedte": 112,
+   "hoogte": 244
+  },
+  {
+   "naam": "ref_assets/sprites/conducteur.png",
+   "bytes": 48802,
+   "breedte": 132,
+   "hoogte": 244
+  },
+  {
+   "naam": "ref_assets/sprites/duit.png",
+   "bytes": 40216,
+   "breedte": 94,
+   "hoogte": 244
+  },
+  {
+   "naam": "ref_assets/sprites/graai.png",
+   "bytes": 55509,
+   "breedte": 119,
+   "hoogte": 244
+  },
+  {
+   "naam": "ref_assets/sprites/hakkie.png",
+   "bytes": 50615,
+   "breedte": 119,
+   "hoogte": 244
+  },
+  {
+   "naam": "ref_assets/sprites/junk.png",
+   "bytes": 32131,
+   "breedte": 112,
+   "hoogte": 260
+  },
+  {
+   "naam": "ref_assets/sprites/kassa.png",
+   "bytes": 35528,
+   "breedte": 135,
+   "hoogte": 256
+  },
+  {
+   "naam": "ref_assets/sprites/klant_a.png",
+   "bytes": 34562,
+   "breedte": 109,
+   "hoogte": 255
+  },
+  {
+   "naam": "ref_assets/sprites/klant_b.png",
+   "bytes": 28286,
+   "breedte": 123,
+   "hoogte": 254
+  },
+  {
+   "naam": "ref_assets/sprites/lepel.png",
+   "bytes": 55249,
+   "breedte": 129,
+   "hoogte": 244
+  },
+  {
+   "naam": "ref_assets/sprites/mascotte.png",
+   "bytes": 45143,
+   "breedte": 122,
+   "hoogte": 258
+  },
+  {
+   "naam": "ref_assets/sprites/metalzanger.png",
+   "bytes": 29554,
+   "breedte": 131,
+   "hoogte": 269
+  },
+  {
+   "naam": "ref_assets/sprites/player_bank_1.png",
+   "bytes": 20513,
+   "breedte": 110,
+   "hoogte": 185
+  },
+  {
+   "naam": "ref_assets/sprites/player_bank_2.png",
+   "bytes": 20647,
+   "breedte": 110,
+   "hoogte": 185
+  },
+  {
+   "naam": "ref_assets/sprites/player_bank_3.png",
+   "bytes": 20784,
+   "breedte": 110,
+   "hoogte": 185
+  },
+  {
+   "naam": "ref_assets/sprites/player_bank_4.png",
+   "bytes": 19991,
+   "breedte": 110,
+   "hoogte": 185
+  },
+  {
+   "naam": "ref_assets/sprites/player_block.png",
+   "bytes": 46229,
+   "breedte": 134,
+   "hoogte": 244
+  },
+  {
+   "naam": "ref_assets/sprites/player_brake.png",
+   "bytes": 63951,
+   "breedte": 225,
+   "hoogte": 244
+  },
+  {
+   "naam": "ref_assets/sprites/player_dizzy.png",
+   "bytes": 46229,
+   "breedte": 134,
+   "hoogte": 244
+  },
+  {
+   "naam": "ref_assets/sprites/player_fall.png",
+   "bytes": 46229,
+   "breedte": 134,
+   "hoogte": 244
+  },
+  {
+   "naam": "ref_assets/sprites/player_grind.png",
+   "bytes": 66777,
+   "breedte": 188,
+   "hoogte": 244
+  },
+  {
+   "naam": "ref_assets/sprites/player_hit.png",
+   "bytes": 46229,
+   "breedte": 134,
+   "hoogte": 244
+  },
+  {
+   "naam": "ref_assets/sprites/player_hit_high.png",
+   "bytes": 46229,
+   "breedte": 134,
+   "hoogte": 244
+  },
+  {
+   "naam": "ref_assets/sprites/player_hit_low.png",
+   "bytes": 46229,
+   "breedte": 134,
+   "hoogte": 244
+  },
+  {
+   "naam": "ref_assets/sprites/player_idle.png",
+   "bytes": 37496,
+   "breedte": 81,
+   "hoogte": 244
+  },
+  {
+   "naam": "ref_assets/sprites/player_jump.png",
+   "bytes": 47329,
+   "breedte": 155,
+   "hoogte": 244
+  },
+  {
+   "naam": "ref_assets/sprites/player_kick.png",
+   "bytes": 60243,
+   "breedte": 175,
+   "hoogte": 244
+  },
+  {
+   "naam": "ref_assets/sprites/player_ko.png",
+   "bytes": 46229,
+   "breedte": 134,
+   "hoogte": 244
+  },
+  {
+   "naam": "ref_assets/sprites/player_lean.png",
+   "bytes": 46229,
+   "breedte": 134,
+   "hoogte": 244
+  },
+  {
+   "naam": "ref_assets/sprites/player_lying.png",
+   "bytes": 46229,
+   "breedte": 134,
+   "hoogte": 244
+  },
+  {
+   "naam": "ref_assets/sprites/player_punch.png",
+   "bytes": 60649,
+   "breedte": 200,
+   "hoogte": 244
+  },
+  {
+   "naam": "ref_assets/sprites/player_push.png",
+   "bytes": 62346,
+   "breedte": 189,
+   "hoogte": 244
+  },
+  {
+   "naam": "ref_assets/sprites/player_sit.png",
+   "bytes": 50620,
+   "breedte": 148,
+   "hoogte": 244
+  },
+  {
+   "naam": "ref_assets/sprites/player_talk_a.png",
+   "bytes": 50620,
+   "breedte": 148,
+   "hoogte": 244
+  },
+  {
+   "naam": "ref_assets/sprites/player_talk_b.png",
+   "bytes": 50620,
+   "breedte": 148,
+   "hoogte": 244
+  },
+  {
+   "naam": "ref_assets/sprites/player_taunt.png",
+   "bytes": 46229,
+   "breedte": 134,
+   "hoogte": 244
+  },
+  {
+   "naam": "ref_assets/sprites/player_trick.png",
+   "bytes": 47329,
+   "breedte": 155,
+   "hoogte": 244
+  },
+  {
+   "naam": "ref_assets/sprites/player_walk_a.png",
+   "bytes": 51725,
+   "breedte": 141,
+   "hoogte": 244
+  },
+  {
+   "naam": "ref_assets/sprites/player_walk_b.png",
+   "bytes": 62346,
+   "breedte": 189,
+   "hoogte": 244
+  },
+  {
+   "naam": "ref_assets/sprites/player_walk_c.png",
+   "bytes": 53541,
+   "breedte": 143,
+   "hoogte": 244
+  },
+  {
+   "naam": "ref_assets/sprites/schort.png",
+   "bytes": 56594,
+   "breedte": 129,
+   "hoogte": 244
+  },
+  {
+   "naam": "ref_assets/sprites/sk34_brake_a.png",
+   "bytes": 32711,
+   "breedte": 240,
+   "hoogte": 280
+  },
+  {
+   "naam": "ref_assets/sprites/sk34_brake_f.png",
+   "bytes": 34103,
+   "breedte": 240,
+   "hoogte": 280
+  },
+  {
+   "naam": "ref_assets/sprites/sk34_brake_l.png",
+   "bytes": 29684,
+   "breedte": 240,
+   "hoogte": 280
+  },
+  {
+   "naam": "ref_assets/sprites/sk34_brake_r.png",
+   "bytes": 29947,
+   "breedte": 240,
+   "hoogte": 280
+  },
+  {
+   "naam": "ref_assets/sprites/sk34_fall_a.png",
+   "bytes": 32189,
+   "breedte": 240,
+   "hoogte": 280
+  },
+  {
+   "naam": "ref_assets/sprites/sk34_fall_f.png",
+   "bytes": 33483,
+   "breedte": 240,
+   "hoogte": 280
+  },
+  {
+   "naam": "ref_assets/sprites/sk34_fall_l.png",
+   "bytes": 33345,
+   "breedte": 240,
+   "hoogte": 280
+  },
+  {
+   "naam": "ref_assets/sprites/sk34_fall_r.png",
+   "bytes": 31093,
+   "breedte": 240,
+   "hoogte": 280
+  },
+  {
+   "naam": "ref_assets/sprites/sk34_grind_a.png",
+   "bytes": 27430,
+   "breedte": 240,
+   "hoogte": 280
+  },
+  {
+   "naam": "ref_assets/sprites/sk34_grind_f.png",
+   "bytes": 29343,
+   "breedte": 240,
+   "hoogte": 280
+  },
+  {
+   "naam": "ref_assets/sprites/sk34_grind_l.png",
+   "bytes": 27401,
+   "breedte": 240,
+   "hoogte": 280
+  },
+  {
+   "naam": "ref_assets/sprites/sk34_grind_r.png",
+   "bytes": 27946,
+   "breedte": 240,
+   "hoogte": 280
+  },
+  {
+   "naam": "ref_assets/sprites/sk34_idle_a.png",
+   "bytes": 24035,
+   "breedte": 240,
+   "hoogte": 280
+  },
+  {
+   "naam": "ref_assets/sprites/sk34_idle_f.png",
+   "bytes": 24014,
+   "breedte": 240,
+   "hoogte": 280
+  },
+  {
+   "naam": "ref_assets/sprites/sk34_idle_l.png",
+   "bytes": 21377,
+   "breedte": 240,
+   "hoogte": 280
+  },
+  {
+   "naam": "ref_assets/sprites/sk34_idle_r.png",
+   "bytes": 22620,
+   "breedte": 240,
+   "hoogte": 280
+  },
+  {
+   "naam": "ref_assets/sprites/sk34_jump_a.png",
+   "bytes": 32113,
+   "breedte": 240,
+   "hoogte": 280
+  },
+  {
+   "naam": "ref_assets/sprites/sk34_jump_f.png",
+   "bytes": 32851,
+   "breedte": 240,
+   "hoogte": 280
+  },
+  {
+   "naam": "ref_assets/sprites/sk34_jump_l.png",
+   "bytes": 32888,
+   "breedte": 240,
+   "hoogte": 280
+  },
+  {
+   "naam": "ref_assets/sprites/sk34_jump_r.png",
+   "bytes": 34441,
+   "breedte": 240,
+   "hoogte": 280
+  },
+  {
+   "naam": "ref_assets/sprites/sk34_push_a_a.png",
+   "bytes": 26754,
+   "breedte": 240,
+   "hoogte": 280
+  },
+  {
+   "naam": "ref_assets/sprites/sk34_push_a_f.png",
+   "bytes": 26412,
+   "breedte": 240,
+   "hoogte": 280
+  },
+  {
+   "naam": "ref_assets/sprites/sk34_push_a_l.png",
+   "bytes": 28463,
+   "breedte": 240,
+   "hoogte": 280
+  },
+  {
+   "naam": "ref_assets/sprites/sk34_push_a_r.png",
+   "bytes": 30711,
+   "breedte": 240,
+   "hoogte": 280
+  },
+  {
+   "naam": "ref_assets/sprites/sk34_push_b_a.png",
+   "bytes": 33842,
+   "breedte": 240,
+   "hoogte": 280
+  },
+  {
+   "naam": "ref_assets/sprites/sk34_push_b_f.png",
+   "bytes": 36091,
+   "breedte": 240,
+   "hoogte": 280
+  },
+  {
+   "naam": "ref_assets/sprites/sk34_push_b_l.png",
+   "bytes": 32051,
+   "breedte": 240,
+   "hoogte": 280
+  },
+  {
+   "naam": "ref_assets/sprites/sk34_push_b_r.png",
+   "bytes": 34846,
+   "breedte": 240,
+   "hoogte": 280
+  },
+  {
+   "naam": "ref_assets/sprites/sk_air360.png",
+   "bytes": 30889,
+   "breedte": 123,
+   "hoogte": 216
+  },
+  {
+   "naam": "ref_assets/sprites/sk_brake.png",
+   "bytes": 19879,
+   "breedte": 176,
+   "hoogte": 88
+  },
+  {
+   "naam": "ref_assets/sprites/sk_brake_hard.png",
+   "bytes": 23560,
+   "breedte": 151,
+   "hoogte": 127
+  },
+  {
+   "naam": "ref_assets/sprites/sk_coast.png",
+   "bytes": 20721,
+   "breedte": 101,
+   "hoogte": 122
+  },
+  {
+   "naam": "ref_assets/sprites/sk_coast_fast.png",
+   "bytes": 15702,
+   "breedte": 116,
+   "hoogte": 82
+  },
+  {
+   "naam": "ref_assets/sprites/sk_fall_back.png",
+   "bytes": 24389,
+   "breedte": 182,
+   "hoogte": 149
+  },
+  {
+   "naam": "ref_assets/sprites/sk_fall_fwd.png",
+   "bytes": 21199,
+   "breedte": 145,
+   "hoogte": 133
+  },
+  {
+   "naam": "ref_assets/sprites/sk_getup.png",
+   "bytes": 24065,
+   "breedte": 119,
+   "hoogte": 153
+  },
+  {
+   "naam": "ref_assets/sprites/sk_grind.png",
+   "bytes": 25096,
+   "breedte": 196,
+   "hoogte": 154
+  },
+  {
+   "naam": "ref_assets/sprites/sk_grind_switch.png",
+   "bytes": 26651,
+   "breedte": 198,
+   "hoogte": 151
+  },
+  {
+   "naam": "ref_assets/sprites/sk_idle.png",
+   "bytes": 22259,
+   "breedte": 100,
+   "hoogte": 116
+  },
+  {
+   "naam": "ref_assets/sprites/sk_jump_spread.png",
+   "bytes": 31588,
+   "breedte": 207,
+   "hoogte": 166
+  },
+  {
+   "naam": "ref_assets/sprites/sk_jump_tuck.png",
+   "bytes": 16899,
+   "breedte": 108,
+   "hoogte": 86
+  },
+  {
+   "naam": "ref_assets/sprites/sk_land.png",
+   "bytes": 18965,
+   "breedte": 193,
+   "hoogte": 76
+  },
+  {
+   "naam": "ref_assets/sprites/sk_lookup.png",
+   "bytes": 22166,
+   "breedte": 98,
+   "hoogte": 136
+  },
+  {
+   "naam": "ref_assets/sprites/sk_phone.png",
+   "bytes": 22325,
+   "breedte": 102,
+   "hoogte": 138
+  },
+  {
+   "naam": "ref_assets/sprites/sk_pickup.png",
+   "bytes": 25260,
+   "breedte": 130,
+   "hoogte": 159
+  },
+  {
+   "naam": "ref_assets/sprites/sk_point.png",
+   "bytes": 22700,
+   "breedte": 160,
+   "hoogte": 133
+  },
+  {
+   "naam": "ref_assets/sprites/sk_push_a.png",
+   "bytes": 28446,
+   "breedte": 147,
+   "hoogte": 139
+  },
+  {
+   "naam": "ref_assets/sprites/sk_push_b.png",
+   "bytes": 21725,
+   "breedte": 135,
+   "hoogte": 128
+  },
+  {
+   "naam": "ref_assets/sprites/sk_sit.png",
+   "bytes": 24414,
+   "breedte": 133,
+   "hoogte": 172
+  },
+  {
+   "naam": "ref_assets/sprites/sk_taunt.png",
+   "bytes": 24159,
+   "breedte": 147,
+   "hoogte": 168
+  },
+  {
+   "naam": "ref_assets/sprites/sk_tuck.png",
+   "bytes": 18752,
+   "breedte": 102,
+   "hoogte": 97
+  },
+  {
+   "naam": "ref_assets/sprites/sk_wave.png",
+   "bytes": 25038,
+   "breedte": 123,
+   "hoogte": 220
+  },
+  {
+   "naam": "ref_assets/sprites/snackhatch.png",
+   "bytes": 75332,
+   "breedte": 169,
+   "hoogte": 280
+  },
+  {
+   "naam": "ref_assets/sprites/stekker.png",
+   "bytes": 40763,
+   "breedte": 92,
+   "hoogte": 244
+  },
+  {
+   "naam": "ref_assets/sprites/stempel.png",
+   "bytes": 48802,
+   "breedte": 132,
+   "hoogte": 244
+  },
+  {
+   "naam": "ref_assets/sprites/sub.png",
+   "bytes": 25021,
+   "breedte": 183,
+   "hoogte": 230
+  },
+  {
+   "naam": "ref_assets/sprites/toeter.png",
+   "bytes": 42657,
+   "breedte": 124,
+   "hoogte": 249
+  },
+  {
+   "naam": "ref_assets/sprites/verkoper.png",
+   "bytes": 27221,
+   "breedte": 102,
+   "hoogte": 263
+  },
+  {
+   "naam": "ref_assets/sprites/vlinder.png",
+   "bytes": 40517,
+   "breedte": 85,
+   "hoogte": 244
+  },
+  {
+   "naam": "ref_assets/sprites/wieltje.png",
+   "bytes": 45287,
+   "breedte": 100,
+   "hoogte": 244
+  },
+  {
+   "naam": "ref_assets/sprites/zwerver.png",
+   "bytes": 67139,
+   "breedte": 166,
+   "hoogte": 244
+  },
+  {
+   "naam": "ref_assets/sprites_new/gab_blauw.png",
+   "bytes": 47500,
+   "breedte": 114,
+   "hoogte": 236
+  },
+  {
+   "naam": "ref_assets/sprites_new/gab_rood.png",
+   "bytes": 50808,
+   "breedte": 119,
+   "hoogte": 234
+  },
+  {
+   "naam": "ref_assets/sprites_new/npc_beannie.png",
+   "bytes": 45245,
+   "breedte": 100,
+   "hoogte": 233
+  },
+  {
+   "naam": "ref_assets/sprites_new/npc_blond.png",
+   "bytes": 45450,
+   "breedte": 112,
+   "hoogte": 233
+  },
+  {
+   "naam": "ref_assets/sprites_new/npc_camera.png",
+   "bytes": 46915,
+   "breedte": 104,
+   "hoogte": 233
+  },
+  {
+   "naam": "ref_assets/sprites_new/npc_conducteur.png",
+   "bytes": 48779,
+   "breedte": 132,
+   "hoogte": 240
+  },
+  {
+   "naam": "ref_assets/sprites_new/npc_dakloos.png",
+   "bytes": 66994,
+   "breedte": 166,
+   "hoogte": 216
+  },
+  {
+   "naam": "ref_assets/sprites_new/npc_groen.png",
+   "bytes": 55491,
+   "breedte": 119,
+   "hoogte": 241
+  },
+  {
+   "naam": "ref_assets/sprites_new/npc_hoodie.png",
+   "bytes": 40714,
+   "breedte": 92,
+   "hoogte": 230
+  },
+  {
+   "naam": "ref_assets/sprites_new/npc_kok.png",
+   "bytes": 55191,
+   "breedte": 129,
+   "hoogte": 232
+  },
+  {
+   "naam": "ref_assets/sprites_new/npc_leer.png",
+   "bytes": 40173,
+   "breedte": 94,
+   "hoogte": 233
+  },
+  {
+   "naam": "ref_assets/sprites_new/npc_meisje.png",
+   "bytes": 40493,
+   "breedte": 85,
+   "hoogte": 238
+  },
+  {
+   "naam": "ref_assets/sprites_new/npc_schort.png",
+   "bytes": 56543,
+   "breedte": 129,
+   "hoogte": 233
+  },
+  {
+   "naam": "ref_assets/sprites_new/p_crouch.png",
+   "bytes": 63575,
+   "breedte": 225,
+   "hoogte": 181
+  },
+  {
+   "naam": "ref_assets/sprites_new/p_grind.png",
+   "bytes": 66691,
+   "breedte": 188,
+   "hoogte": 230
+  },
+  {
+   "naam": "ref_assets/sprites_new/p_hit.png",
+   "bytes": 46022,
+   "breedte": 134,
+   "hoogte": 193
+  },
+  {
+   "naam": "ref_assets/sprites_new/p_idle.png",
+   "bytes": 37458,
+   "breedte": 81,
+   "hoogte": 233
+  },
+  {
+   "naam": "ref_assets/sprites_new/p_jump.png",
+   "bytes": 47065,
+   "breedte": 155,
+   "hoogte": 183
+  },
+  {
+   "naam": "ref_assets/sprites_new/p_kick.png",
+   "bytes": 60136,
+   "breedte": 175,
+   "hoogte": 227
+  },
+  {
+   "naam": "ref_assets/sprites_new/p_punch.png",
+   "bytes": 60424,
+   "breedte": 200,
+   "hoogte": 207
+  },
+  {
+   "naam": "ref_assets/sprites_new/p_run.png",
+   "bytes": 62191,
+   "breedte": 189,
+   "hoogte": 218
+  },
+  {
+   "naam": "ref_assets/sprites_new/p_sit.png",
+   "bytes": 50331,
+   "breedte": 148,
+   "hoogte": 177
+  },
+  {
+   "naam": "ref_assets/sprites_new/p_walk1.png",
+   "bytes": 51668,
+   "breedte": 141,
+   "hoogte": 233
+  },
+  {
+   "naam": "ref_assets/sprites_new/p_walk2.png",
+   "bytes": 53482,
+   "breedte": 143,
+   "hoogte": 233
+  },
+  {
+   "naam": "ref_assets/sprites_v1_backup/bandje.png",
+   "bytes": 35611,
+   "breedte": 100,
+   "hoogte": 231
+  },
+  {
+   "naam": "ref_assets/sprites_v1_backup/beukie.png",
+   "bytes": 33028,
+   "breedte": 110,
+   "hoogte": 231
+  },
+  {
+   "naam": "ref_assets/sprites_v1_backup/bikkel.png",
+   "bytes": 31453,
+   "breedte": 107,
+   "hoogte": 233
+  },
+  {
+   "naam": "ref_assets/sprites_v1_backup/duit.png",
+   "bytes": 29487,
+   "breedte": 86,
+   "hoogte": 230
+  },
+  {
+   "naam": "ref_assets/sprites_v1_backup/graai.png",
+   "bytes": 43628,
+   "breedte": 114,
+   "hoogte": 233
+  },
+  {
+   "naam": "ref_assets/sprites_v1_backup/hakkie.png",
+   "bytes": 38552,
+   "breedte": 114,
+   "hoogte": 231
+  },
+  {
+   "naam": "ref_assets/sprites_v1_backup/junk.png",
+   "bytes": 32131,
+   "breedte": 112,
+   "hoogte": 260
+  },
+  {
+   "naam": "ref_assets/sprites_v1_backup/kassa.png",
+   "bytes": 35528,
+   "breedte": 135,
+   "hoogte": 256
+  },
+  {
+   "naam": "ref_assets/sprites_v1_backup/klant_a.png",
+   "bytes": 34562,
+   "breedte": 109,
+   "hoogte": 255
+  },
+  {
+   "naam": "ref_assets/sprites_v1_backup/klant_b.png",
+   "bytes": 28286,
+   "breedte": 123,
+   "hoogte": 254
+  },
+  {
+   "naam": "ref_assets/sprites_v1_backup/lepel.png",
+   "bytes": 38774,
+   "breedte": 123,
+   "hoogte": 227
+  },
+  {
+   "naam": "ref_assets/sprites_v1_backup/mascotte.png",
+   "bytes": 45143,
+   "breedte": 122,
+   "hoogte": 258
+  },
+  {
+   "naam": "ref_assets/sprites_v1_backup/metalzanger.png",
+   "bytes": 29554,
+   "breedte": 131,
+   "hoogte": 269
+  },
+  {
+   "naam": "ref_assets/sprites_v1_backup/player_bank_1.png",
+   "bytes": 20513,
+   "breedte": 110,
+   "hoogte": 185
+  },
+  {
+   "naam": "ref_assets/sprites_v1_backup/player_bank_2.png",
+   "bytes": 20647,
+   "breedte": 110,
+   "hoogte": 185
+  },
+  {
+   "naam": "ref_assets/sprites_v1_backup/player_bank_3.png",
+   "bytes": 20784,
+   "breedte": 110,
+   "hoogte": 185
+  },
+  {
+   "naam": "ref_assets/sprites_v1_backup/player_bank_4.png",
+   "bytes": 19991,
+   "breedte": 110,
+   "hoogte": 185
+  },
+  {
+   "naam": "ref_assets/sprites_v1_backup/player_block.png",
+   "bytes": 31251,
+   "breedte": 148,
+   "hoogte": 220
+  },
+  {
+   "naam": "ref_assets/sprites_v1_backup/player_brake.png",
+   "bytes": 40288,
+   "breedte": 225,
+   "hoogte": 177
+  },
+  {
+   "naam": "ref_assets/sprites_v1_backup/player_dizzy.png",
+   "bytes": 29591,
+   "breedte": 130,
+   "hoogte": 216
+  },
+  {
+   "naam": "ref_assets/sprites_v1_backup/player_fall.png",
+   "bytes": 30723,
+   "breedte": 210,
+   "hoogte": 164
+  },
+  {
+   "naam": "ref_assets/sprites_v1_backup/player_grind.png",
+   "bytes": 40784,
+   "breedte": 188,
+   "hoogte": 228
+  },
+  {
+   "naam": "ref_assets/sprites_v1_backup/player_hit.png",
+   "bytes": 31641,
+   "breedte": 127,
+   "hoogte": 188
+  },
+  {
+   "naam": "ref_assets/sprites_v1_backup/player_hit_high.png",
+   "bytes": 33187,
+   "breedte": 142,
+   "hoogte": 216
+  },
+  {
+   "naam": "ref_assets/sprites_v1_backup/player_hit_low.png",
+   "bytes": 27785,
+   "breedte": 130,
+   "hoogte": 199
+  },
+  {
+   "naam": "ref_assets/sprites_v1_backup/player_idle.png",
+   "bytes": 30525,
+   "breedte": 76,
+   "hoogte": 231
+  },
+  {
+   "naam": "ref_assets/sprites_v1_backup/player_jump.png",
+   "bytes": 30994,
+   "breedte": 153,
+   "hoogte": 179
+  },
+  {
+   "naam": "ref_assets/sprites_v1_backup/player_kick.png",
+   "bytes": 34033,
+   "breedte": 172,
+   "hoogte": 223
+  },
+  {
+   "naam": "ref_assets/sprites_v1_backup/player_ko.png",
+   "bytes": 27782,
+   "breedte": 247,
+   "hoogte": 85
+  },
+  {
+   "naam": "ref_assets/sprites_v1_backup/player_lean.png",
+   "bytes": 26354,
+   "breedte": 86,
+   "hoogte": 230
+  },
+  {
+   "naam": "ref_assets/sprites_v1_backup/player_lying.png",
+   "bytes": 15489,
+   "breedte": 196,
+   "hoogte": 65
+  },
+  {
+   "naam": "ref_assets/sprites_v1_backup/player_punch.png",
+   "bytes": 34325,
+   "breedte": 200,
+   "hoogte": 202
+  },
+  {
+   "naam": "ref_assets/sprites_v1_backup/player_push.png",
+   "bytes": 37704,
+   "breedte": 186,
+   "hoogte": 214
+  },
+  {
+   "naam": "ref_assets/sprites_v1_backup/player_sit.png",
+   "bytes": 39167,
+   "breedte": 147,
+   "hoogte": 173
+  },
+  {
+   "naam": "ref_assets/sprites_v1_backup/player_talk_a.png",
+   "bytes": 29267,
+   "breedte": 136,
+   "hoogte": 230
+  },
+  {
+   "naam": "ref_assets/sprites_v1_backup/player_talk_b.png",
+   "bytes": 28483,
+   "breedte": 133,
+   "hoogte": 229
+  },
+  {
+   "naam": "ref_assets/sprites_v1_backup/player_taunt.png",
+   "bytes": 29546,
+   "breedte": 108,
+   "hoogte": 257
+  },
+  {
+   "naam": "ref_assets/sprites_v1_backup/player_trick.png",
+   "bytes": 30041,
+   "breedte": 184,
+   "hoogte": 184
+  },
+  {
+   "naam": "ref_assets/sprites_v1_backup/player_walk_a.png",
+   "bytes": 31528,
+   "breedte": 136,
+   "hoogte": 229
+  },
+  {
+   "naam": "ref_assets/sprites_v1_backup/player_walk_b.png",
+   "bytes": 34921,
+   "breedte": 139,
+   "hoogte": 230
+  },
+  {
+   "naam": "ref_assets/sprites_v1_backup/player_walk_c.png",
+   "bytes": 29487,
+   "breedte": 134,
+   "hoogte": 230
+  },
+  {
+   "naam": "ref_assets/sprites_v1_backup/sk34_brake_a.png",
+   "bytes": 32711,
+   "breedte": 240,
+   "hoogte": 280
+  },
+  {
+   "naam": "ref_assets/sprites_v1_backup/sk34_brake_f.png",
+   "bytes": 34103,
+   "breedte": 240,
+   "hoogte": 280
+  },
+  {
+   "naam": "ref_assets/sprites_v1_backup/sk34_brake_l.png",
+   "bytes": 29684,
+   "breedte": 240,
+   "hoogte": 280
+  },
+  {
+   "naam": "ref_assets/sprites_v1_backup/sk34_brake_r.png",
+   "bytes": 29947,
+   "breedte": 240,
+   "hoogte": 280
+  },
+  {
+   "naam": "ref_assets/sprites_v1_backup/sk34_fall_a.png",
+   "bytes": 32189,
+   "breedte": 240,
+   "hoogte": 280
+  },
+  {
+   "naam": "ref_assets/sprites_v1_backup/sk34_fall_f.png",
+   "bytes": 33483,
+   "breedte": 240,
+   "hoogte": 280
+  },
+  {
+   "naam": "ref_assets/sprites_v1_backup/sk34_fall_l.png",
+   "bytes": 33345,
+   "breedte": 240,
+   "hoogte": 280
+  },
+  {
+   "naam": "ref_assets/sprites_v1_backup/sk34_fall_r.png",
+   "bytes": 31093,
+   "breedte": 240,
+   "hoogte": 280
+  },
+  {
+   "naam": "ref_assets/sprites_v1_backup/sk34_grind_a.png",
+   "bytes": 27430,
+   "breedte": 240,
+   "hoogte": 280
+  },
+  {
+   "naam": "ref_assets/sprites_v1_backup/sk34_grind_f.png",
+   "bytes": 29343,
+   "breedte": 240,
+   "hoogte": 280
+  },
+  {
+   "naam": "ref_assets/sprites_v1_backup/sk34_grind_l.png",
+   "bytes": 27401,
+   "breedte": 240,
+   "hoogte": 280
+  },
+  {
+   "naam": "ref_assets/sprites_v1_backup/sk34_grind_r.png",
+   "bytes": 27946,
+   "breedte": 240,
+   "hoogte": 280
+  },
+  {
+   "naam": "ref_assets/sprites_v1_backup/sk34_idle_a.png",
+   "bytes": 24035,
+   "breedte": 240,
+   "hoogte": 280
+  },
+  {
+   "naam": "ref_assets/sprites_v1_backup/sk34_idle_f.png",
+   "bytes": 24014,
+   "breedte": 240,
+   "hoogte": 280
+  },
+  {
+   "naam": "ref_assets/sprites_v1_backup/sk34_idle_l.png",
+   "bytes": 21377,
+   "breedte": 240,
+   "hoogte": 280
+  },
+  {
+   "naam": "ref_assets/sprites_v1_backup/sk34_idle_r.png",
+   "bytes": 22620,
+   "breedte": 240,
+   "hoogte": 280
+  },
+  {
+   "naam": "ref_assets/sprites_v1_backup/sk34_jump_a.png",
+   "bytes": 32113,
+   "breedte": 240,
+   "hoogte": 280
+  },
+  {
+   "naam": "ref_assets/sprites_v1_backup/sk34_jump_f.png",
+   "bytes": 32851,
+   "breedte": 240,
+   "hoogte": 280
+  },
+  {
+   "naam": "ref_assets/sprites_v1_backup/sk34_jump_l.png",
+   "bytes": 32888,
+   "breedte": 240,
+   "hoogte": 280
+  },
+  {
+   "naam": "ref_assets/sprites_v1_backup/sk34_jump_r.png",
+   "bytes": 34441,
+   "breedte": 240,
+   "hoogte": 280
+  },
+  {
+   "naam": "ref_assets/sprites_v1_backup/sk34_push_a_a.png",
+   "bytes": 26754,
+   "breedte": 240,
+   "hoogte": 280
+  },
+  {
+   "naam": "ref_assets/sprites_v1_backup/sk34_push_a_f.png",
+   "bytes": 26412,
+   "breedte": 240,
+   "hoogte": 280
+  },
+  {
+   "naam": "ref_assets/sprites_v1_backup/sk34_push_a_l.png",
+   "bytes": 28463,
+   "breedte": 240,
+   "hoogte": 280
+  },
+  {
+   "naam": "ref_assets/sprites_v1_backup/sk34_push_a_r.png",
+   "bytes": 30711,
+   "breedte": 240,
+   "hoogte": 280
+  },
+  {
+   "naam": "ref_assets/sprites_v1_backup/sk34_push_b_a.png",
+   "bytes": 33842,
+   "breedte": 240,
+   "hoogte": 280
+  },
+  {
+   "naam": "ref_assets/sprites_v1_backup/sk34_push_b_f.png",
+   "bytes": 36091,
+   "breedte": 240,
+   "hoogte": 280
+  },
+  {
+   "naam": "ref_assets/sprites_v1_backup/sk34_push_b_l.png",
+   "bytes": 32051,
+   "breedte": 240,
+   "hoogte": 280
+  },
+  {
+   "naam": "ref_assets/sprites_v1_backup/sk34_push_b_r.png",
+   "bytes": 34846,
+   "breedte": 240,
+   "hoogte": 280
+  },
+  {
+   "naam": "ref_assets/sprites_v1_backup/sk_air360.png",
+   "bytes": 30889,
+   "breedte": 123,
+   "hoogte": 216
+  },
+  {
+   "naam": "ref_assets/sprites_v1_backup/sk_brake.png",
+   "bytes": 19879,
+   "breedte": 176,
+   "hoogte": 88
+  },
+  {
+   "naam": "ref_assets/sprites_v1_backup/sk_brake_hard.png",
+   "bytes": 23560,
+   "breedte": 151,
+   "hoogte": 127
+  },
+  {
+   "naam": "ref_assets/sprites_v1_backup/sk_coast.png",
+   "bytes": 20721,
+   "breedte": 101,
+   "hoogte": 122
+  },
+  {
+   "naam": "ref_assets/sprites_v1_backup/sk_coast_fast.png",
+   "bytes": 15702,
+   "breedte": 116,
+   "hoogte": 82
+  },
+  {
+   "naam": "ref_assets/sprites_v1_backup/sk_fall_back.png",
+   "bytes": 24389,
+   "breedte": 182,
+   "hoogte": 149
+  },
+  {
+   "naam": "ref_assets/sprites_v1_backup/sk_fall_fwd.png",
+   "bytes": 21199,
+   "breedte": 145,
+   "hoogte": 133
+  },
+  {
+   "naam": "ref_assets/sprites_v1_backup/sk_getup.png",
+   "bytes": 24065,
+   "breedte": 119,
+   "hoogte": 153
+  },
+  {
+   "naam": "ref_assets/sprites_v1_backup/sk_grind.png",
+   "bytes": 25096,
+   "breedte": 196,
+   "hoogte": 154
+  },
+  {
+   "naam": "ref_assets/sprites_v1_backup/sk_grind_switch.png",
+   "bytes": 26651,
+   "breedte": 198,
+   "hoogte": 151
+  },
+  {
+   "naam": "ref_assets/sprites_v1_backup/sk_idle.png",
+   "bytes": 22259,
+   "breedte": 100,
+   "hoogte": 116
+  },
+  {
+   "naam": "ref_assets/sprites_v1_backup/sk_jump_spread.png",
+   "bytes": 31588,
+   "breedte": 207,
+   "hoogte": 166
+  },
+  {
+   "naam": "ref_assets/sprites_v1_backup/sk_jump_tuck.png",
+   "bytes": 16899,
+   "breedte": 108,
+   "hoogte": 86
+  },
+  {
+   "naam": "ref_assets/sprites_v1_backup/sk_land.png",
+   "bytes": 18965,
+   "breedte": 193,
+   "hoogte": 76
+  },
+  {
+   "naam": "ref_assets/sprites_v1_backup/sk_lookup.png",
+   "bytes": 22166,
+   "breedte": 98,
+   "hoogte": 136
+  },
+  {
+   "naam": "ref_assets/sprites_v1_backup/sk_phone.png",
+   "bytes": 22325,
+   "breedte": 102,
+   "hoogte": 138
+  },
+  {
+   "naam": "ref_assets/sprites_v1_backup/sk_pickup.png",
+   "bytes": 25260,
+   "breedte": 130,
+   "hoogte": 159
+  },
+  {
+   "naam": "ref_assets/sprites_v1_backup/sk_point.png",
+   "bytes": 22700,
+   "breedte": 160,
+   "hoogte": 133
+  },
+  {
+   "naam": "ref_assets/sprites_v1_backup/sk_push_a.png",
+   "bytes": 28446,
+   "breedte": 147,
+   "hoogte": 139
+  },
+  {
+   "naam": "ref_assets/sprites_v1_backup/sk_push_b.png",
+   "bytes": 21725,
+   "breedte": 135,
+   "hoogte": 128
+  },
+  {
+   "naam": "ref_assets/sprites_v1_backup/sk_sit.png",
+   "bytes": 24414,
+   "breedte": 133,
+   "hoogte": 172
+  },
+  {
+   "naam": "ref_assets/sprites_v1_backup/sk_taunt.png",
+   "bytes": 24159,
+   "breedte": 147,
+   "hoogte": 168
+  },
+  {
+   "naam": "ref_assets/sprites_v1_backup/sk_tuck.png",
+   "bytes": 18752,
+   "breedte": 102,
+   "hoogte": 97
+  },
+  {
+   "naam": "ref_assets/sprites_v1_backup/sk_wave.png",
+   "bytes": 25038,
+   "breedte": 123,
+   "hoogte": 220
+  },
+  {
+   "naam": "ref_assets/sprites_v1_backup/snackhatch.png",
+   "bytes": 75332,
+   "breedte": 169,
+   "hoogte": 280
+  },
+  {
+   "naam": "ref_assets/sprites_v1_backup/stekker.png",
+   "bytes": 32361,
+   "breedte": 88,
+   "hoogte": 244
+  },
+  {
+   "naam": "ref_assets/sprites_v1_backup/stempel.png",
+   "bytes": 32787,
+   "breedte": 128,
+   "hoogte": 235
+  },
+  {
+   "naam": "ref_assets/sprites_v1_backup/sub.png",
+   "bytes": 25021,
+   "breedte": 183,
+   "hoogte": 230
+  },
+  {
+   "naam": "ref_assets/sprites_v1_backup/toeter.png",
+   "bytes": 42657,
+   "breedte": 124,
+   "hoogte": 249
+  },
+  {
+   "naam": "ref_assets/sprites_v1_backup/verkoper.png",
+   "bytes": 27221,
+   "breedte": 102,
+   "hoogte": 263
+  },
+  {
+   "naam": "ref_assets/sprites_v1_backup/vlinder.png",
+   "bytes": 32168,
+   "breedte": 81,
+   "hoogte": 235
+  },
+  {
+   "naam": "ref_assets/sprites_v1_backup/wieltje.png",
+   "bytes": 34472,
+   "breedte": 95,
+   "hoogte": 250
+  },
+  {
+   "naam": "ref_assets/sprites_v1_backup/zwerver.png",
+   "bytes": 54380,
+   "breedte": 162,
+   "hoogte": 214
+  }
+ ],
+ "dubbel": [],
+ "zelfde_naam_andere_inhoud": [],
+ "functies_nieuw": [],
+ "schermen_nieuw": []
+}
