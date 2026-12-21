@@ -798,6 +798,7 @@ function renderHub() {
   rect(50, 263, 475, 1, C.edge);
   wrap("Elke plek één keer per week. Werk of doe een kleine, abstracte deal; deze prototype simuleert geen echte verkoopmethodes.", 50, 281, 450, 12, C.muted, 18);
   wrap(`Bezocht deze week: ${localSpots.filter(s=>game.visited.has(s.id)).length}/${localSpots.length} in ${game.city}.`, 50, 351, 450, 12, C.cream, 18);
+  if (game.favors.has("na-festival")) wrap(game.favors.has("onstage") ? "De zomer is voorbij. Je hebt op dat podium gestaan; dat neemt niemand meer weg." : "De zomer is voorbij. De stad is er nog, en jij ook.", 50, 371, 450, 12, C.gold, 18);
   if (canStartFestival()) {
     wrap(game.city === "Sluisdam" ? "Je hebt €1.000 bij elkaar. Bekijk thuis je toekomst." : "Spaardoel bereikt. Reis terug naar Sluisdam om thuis te kiezen.", 50, 393, 450, 12, C.gold, 18);
   } else {
@@ -1276,6 +1277,16 @@ function renderFestival() {
       render();
     }, 600, y, 330, 30, C.red); y += 34;
   }
+  if (game.favors.has("backstage-joint") && !game.favors.has("onstage")) {
+    button("Stap het doek door, het podium op", () => {
+      game.favors.add("onstage");
+      game.favors.add("reward:mais-cd");
+      window.gameAudio?.sync?.();
+      game.log = "Je staat naast de versterker, in het licht. De band speelt Blind en jij bent erbij. Bij de deur drukt iemand een cd in je hand.";
+      toast("Cd: Mais — Blind");
+      render();
+    }, 600, y, 330, 30, C.green); y += 34;
+  }
   if (game.favors.has("backstage-route") && !game.favors.has("backstage-joint")) {
     button("Rook een joint backstage (de show van dichtbij)", () => {
       game.favors.add("backstage-joint");
@@ -1353,9 +1364,18 @@ function renderEnd() {
     `Vrienden bij de band: ${game.festivalFound.size}${game.festivalFound.size ? ' · '+Array.from(game.festivalFound).join(', ') : ' · niemand uit je kring'}.`,
     `Schuld: €${game.debt}.${game.journey ? ' Reis: '+game.journey.delay+' min vertraging, €'+game.journey.fines+' boetes. '+(game.journey.helped?'Je hielp onderweg een reiziger.':'Je volgde je eigen route.') : ''} ${game.journey?.smoked ? "De rookklacht kostte geld en extra herstel." : ""} Een nieuwe reis begint alleen via Begin opnieuw.`
   ], "podium");
+  // De beloning uit de bijbel (§10): de wereld bestaat nog en je kunt doorspelen.
+  button("De wereld bestaat nog · doorspelen", () => {
+    game.favors.add("na-festival");
+    game.city = "Sluisdam";
+    game.log = game.favors.has("onstage")
+      ? "Je komt thuis met zand in je schoenen en een cd in je rugzak. De stad draait door."
+      : "Je komt thuis met zand in je schoenen. De stad draait door, met of zonder jou.";
+    setScreen("hub");
+  }, 600, 175, 330, 52, C.cyan);
   button("Begin opnieuw", () => {
     newGame();
-  }, 600, 175, 330, 52, C.green);
+  }, 600, 238, 330, 52, C.green);
 }
 
 function toggleMute() {
@@ -3000,7 +3020,7 @@ window.eventWorldClick={ready:canEventTarget,targetFor:label=>{const g=eventGrou
 
 render();
 
-</script><script src="ticket-machine-content.js?v=3"></script><script src="ticket-machine-game.js?v=2"></script><script src="pc-closeup.js?v=2"></script><script src="flyer-perspectief.js?v=1"></script><script src="photo-closeup.js?v=8"></script><script src="flyer-layout.js?v=1"></script><script src="home-flyer.js?v=6"></script><script src="money-closeup.js?v=2"></script><script src="stationsbord-closeup.js?v=7"></script><script src="rugzak-closeup.js?v=7"></script><script src="home-computer.js?v=8"></script><script src="koren-optreden.js?v=8"></script><script src="game-audio.js?v=16"></script><script src="home-radio.js?v=1"></script><script src="home-retro-content.js?v=2"></script><script src="home-retro.js?v=2"></script><script src="home-dos.js?v=3"></script><script src="home-winamp.js?v=2"></script><script src="testmenu.js?v=9"></script><script src="ingame-shell.js?v=7"></script><script src="wereld-presentatie.js?v=2"></script><script src="adventure-panels.js?v=5"></script><script src="startscherm.js?v=12"></script><script src="home-ritueel.js?v=4"></script><script src="opening-ritueel.js?v=2"></script><script src="ritueel-locaties.js?v=19"></script><script src="cafe-ritueel.js?v=3"></script><script src="camping-ritueel.js?v=2"></script><script src="rave-ritueel.js?v=3"></script><script src="trein-ritueel.js?v=2"></script><script src="metal-ritueel.js?v=2"></script><script src="skate-ritueel.js?v=2"></script>
+</script><script src="ticket-machine-content.js?v=3"></script><script src="ticket-machine-game.js?v=2"></script><script src="pc-closeup.js?v=2"></script><script src="flyer-perspectief.js?v=1"></script><script src="photo-closeup.js?v=8"></script><script src="flyer-layout.js?v=1"></script><script src="home-flyer.js?v=6"></script><script src="money-closeup.js?v=2"></script><script src="stationsbord-closeup.js?v=7"></script><script src="rugzak-closeup.js?v=7"></script><script src="home-computer.js?v=8"></script><script src="koren-optreden.js?v=8"></script><script src="game-audio.js?v=17"></script><script src="home-radio.js?v=1"></script><script src="home-retro-content.js?v=2"></script><script src="home-retro.js?v=2"></script><script src="home-dos.js?v=3"></script><script src="home-winamp.js?v=3"></script><script src="testmenu.js?v=9"></script><script src="ingame-shell.js?v=7"></script><script src="wereld-presentatie.js?v=2"></script><script src="adventure-panels.js?v=5"></script><script src="startscherm.js?v=12"></script><script src="home-ritueel.js?v=4"></script><script src="opening-ritueel.js?v=2"></script><script src="ritueel-locaties.js?v=19"></script><script src="cafe-ritueel.js?v=3"></script><script src="camping-ritueel.js?v=2"></script><script src="rave-ritueel.js?v=3"></script><script src="trein-ritueel.js?v=2"></script><script src="metal-ritueel.js?v=2"></script><script src="skate-ritueel.js?v=2"></script>
 <script src="woonkamer-afwerking.js?v=1"></script>
 <script src="object-afwerking.js?v=2"></script>
 <script src="venster-afwerking.js?v=1"></script>

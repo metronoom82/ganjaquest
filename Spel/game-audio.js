@@ -6,7 +6,7 @@ if(window.gameAudio)return;
 const files={citymap:'citymap',dub:'dub',skate:'skate',main:'main',home:'home',sluisdam:'sluisdam',rotgors:'rotgors',travel:'travel',danger:'danger',rave:'rave',festival:'festival',koren:'koren-blind'};
 const homeStations=['alternatief','hiphop','dnb'];let maisUnlocked=false;
 try{maisUnlocked=localStorage.getItem('ganja-mais-unlocked-v1')==='1'}catch{}
-function rememberMais(g){if(!g||window.__demoActive||window.__sceneTestActive)return;const earned=(g.screen==='end'&&!!g.ending)||g.favors?.has('reward:mais-cd');if(earned){g.favors?.add('reward:mais-cd');if(!maisUnlocked){maisUnlocked=true;try{localStorage.setItem('ganja-mais-unlocked-v1','1')}catch{}}}else if(maisUnlocked)g.favors?.add('reward:mais-cd');}
+function rememberMais(g){if(!g||window.__demoActive||window.__sceneTestActive)return;const earned=g.favors?.has('reward:mais-cd')||g.favors?.has('onstage');if(earned){g.favors?.add('reward:mais-cd');if(!maisUnlocked){maisUnlocked=true;try{localStorage.setItem('ganja-mais-unlocked-v1','1')}catch{}}}else if(maisUnlocked)g.favors?.add('reward:mais-cd');}
 
 let homeStation='alternatief';try{const v=localStorage.getItem('ganjagame-radio-v1');if(homeStations.includes(v)||(v==='mais'&&maisUnlocked))homeStation=v}catch{}
 files.home=homeStation==='mais'?'koren-blind':'woonkamer-'+homeStation;

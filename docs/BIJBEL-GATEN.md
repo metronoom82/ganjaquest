@@ -23,8 +23,10 @@ Stand: 22 december 2026. Wat in deze ronde is bijgebouwd staat er als **nu gebou
 | §7 beat 1–4 | proloog, beatdown, ochtend, skatewedstrijd, het zakje | ja |
 | §7 beat 5 week-loop | kleine beetjes bij contacten, netwerk groeit | ja — klusjes, kleine deals, vertrouwen |
 | §8c weekverzoeken | één cast-verzoek per week, €10–40, betalen of weigeren | **nu gebouwd** — de vaste pool van zes |
-| §9 festival | vrienden verzamelen, eten, water, rust | ja |
-| §9 helpen als iemand te hard ging | telt mee voor de bende | **nu gebouwd** — helpactie plus een regel in het einde |
+| §9 festival | vrienden verzamelen, eten, water, rust | ja — en het hoofddoel is nu echt: naar het optreden pas als álle uitgenodigde vrienden er staan |
+| §9 helpen als iemand te hard ging | telt mee voor de bende | **nu gebouwd** — helpactie plus een regel in het einde, en zolang er iemand zoek is ligt dat maatje op het gras (dezelfde sprite als jij na de klap) |
+| §9 bonus | zelf achter het doek staan | **nu gebouwd** — joint backstage, en daarna het doek door het podium op |
+| §9/§10 beloning | de wereld bestaat nog, je kunt doorspelen | **nu gebouwd** — doorspeelknop op het einde, stad en mensen blijven |
 | §9 Koren / de maïskolf | de eindband met mascotte | ja |
 | §10 einde | ticket of leven, wie er stond, wat je hielp | ja, met de hulp en de backstage erin |
 
@@ -35,6 +37,7 @@ Stand: 22 december 2026. Wat in deze ronde is bijgebouwd staat er als **nu gebou
 | §9 muntjes-economie | festivalmunten van €2 als eigen valuta | het spel rekent nu in euro's contant; een tweede valuta is een verbouwing van de festivalinterface, geen toevoeging |
 | §9 smokkelen en security | wiet de camping op, eruit gezet worden als quest | leunt op de munten en op een campingscherm dat er wel is, maar nog geen eigen acties heeft |
 | §9 merch en de rookwedstrijd | kraampjes, joint-rollwedstrijd | leuke sfeer, geen verhaalpunt; komt pas als het festival meer schermen krijgt |
+| §9 cd en Winamp | de cd van het optreden in je eigen Winamp | **nu gebouwd** — de cd krijg je alleen als je zelf op het podium stond; het nummer speelt in Winamp en de cd staat in je rugzak |
 | §9 romantiek op de camping | Vlinder als ze bestaat | Vlinder bestaat en komt naar het festival, maar heeft daar nog geen eigen moment |
 | §4 getimede events | events op plek én tijd, gemist is gemist | vraagt een klok en een eventschema; de week is nu een ronde telling |
 | §2 modi | hardcore met harde deadline, vrijspelen zonder | het spel heeft nu één modus; de deadline zit in de schuldopbouw |
