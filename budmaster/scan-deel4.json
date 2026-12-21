@@ -1,0 +1,275 @@
+{
+ "bron": "/tmp/budmaster/deel4_bgb",
+ "bestanden": [
+  {
+   "naam": "ref_assets/back_morning.png",
+   "type": ".png",
+   "bytes": 49727
+  },
+  {
+   "naam": "ref_assets/bd_frame_idle.png",
+   "type": ".png",
+   "bytes": 2267940
+  },
+  {
+   "naam": "ref_assets/bg_contest_street.png",
+   "type": ".png",
+   "bytes": 2418189
+  },
+  {
+   "naam": "ref_assets/bg_draaitafel.png",
+   "type": ".png",
+   "bytes": 1709339
+  },
+  {
+   "naam": "ref_assets/bg_festival_night_v3.png",
+   "type": ".png",
+   "bytes": 1901499
+  },
+  {
+   "naam": "ref_assets/bg_festival_night_v4.png",
+   "type": ".png",
+   "bytes": 1994209
+  },
+  {
+   "naam": "ref_assets/bg_morning_room.png",
+   "type": ".png",
+   "bytes": 2064016
+  },
+  {
+   "naam": "ref_assets/bg_rave_indoor.png",
+   "type": ".png",
+   "bytes": 2150493
+  },
+  {
+   "naam": "ref_assets/bg_rave_indoor_v2.png",
+   "type": ".png",
+   "bytes": 2027510
+  },
+  {
+   "naam": "ref_assets/bg_straat_v2.png",
+   "type": ".png",
+   "bytes": 2193028
+  },
+  {
+   "naam": "ref_assets/bg_vcr_room.png",
+   "type": ".png",
+   "bytes": 1950529
+  },
+  {
+   "naam": "ref_assets/bg_vcr_room_prev.png",
+   "type": ".png",
+   "bytes": 581137
+  },
+  {
+   "naam": "ref_assets/bg_weegschaal.png",
+   "type": ".png",
+   "bytes": 1832135
+  },
+  {
+   "naam": "ref_assets/oldbg_review_sheet.png",
+   "type": ".png",
+   "bytes": 411221
+  },
+  {
+   "naam": "ref_assets/probe_flip_m1.png",
+   "type": ".png",
+   "bytes": 93843
+  },
+  {
+   "naam": "ref_assets/sceneshot_fight.png",
+   "type": ".png",
+   "bytes": 1389029
+  },
+  {
+   "naam": "ref_assets/sceneshot_grind.png",
+   "type": ".png",
+   "bytes": 1050398
+  },
+  {
+   "naam": "ref_assets/sceneshot_splash_vcr.png",
+   "type": ".png",
+   "bytes": 1227922
+  },
+  {
+   "naam": "ref_assets/scratch_sprite_solo.png",
+   "type": ".png",
+   "bytes": 18032
+  },
+  {
+   "naam": "ref_assets/sheet_dump.png",
+   "type": ".png",
+   "bytes": 147566
+  },
+  {
+   "naam": "ref_assets/skaterun_dump.png",
+   "type": ".png",
+   "bytes": 882043
+  },
+  {
+   "naam": "ref_assets/sprite_fix_compare.png",
+   "type": ".png",
+   "bytes": 145078
+  },
+  {
+   "naam": "ref_assets/sprites3_contactsheet.png",
+   "type": ".png",
+   "bytes": 460706
+  },
+  {
+   "naam": "ref_assets/styleproof.png",
+   "type": ".png",
+   "bytes": 62854
+  }
+ ],
+ "beelden": [
+  {
+   "naam": "ref_assets/back_morning.png",
+   "bytes": 49727,
+   "breedte": 960,
+   "hoogte": 540
+  },
+  {
+   "naam": "ref_assets/bd_frame_idle.png",
+   "bytes": 2267940,
+   "breedte": 1584,
+   "hoogte": 672
+  },
+  {
+   "naam": "ref_assets/bg_contest_street.png",
+   "bytes": 2418189,
+   "breedte": 1575,
+   "hoogte": 656
+  },
+  {
+   "naam": "ref_assets/bg_draaitafel.png",
+   "bytes": 1709339,
+   "breedte": 1575,
+   "hoogte": 656
+  },
+  {
+   "naam": "ref_assets/bg_festival_night_v3.png",
+   "bytes": 1901499,
+   "breedte": 1195,
+   "hoogte": 896
+  },
+  {
+   "naam": "ref_assets/bg_festival_night_v4.png",
+   "bytes": 1994209,
+   "breedte": 1195,
+   "hoogte": 896
+  },
+  {
+   "naam": "ref_assets/bg_morning_room.png",
+   "bytes": 2064016,
+   "breedte": 1575,
+   "hoogte": 656
+  },
+  {
+   "naam": "ref_assets/bg_rave_indoor.png",
+   "bytes": 2150493,
+   "breedte": 1575,
+   "hoogte": 656
+  },
+  {
+   "naam": "ref_assets/bg_rave_indoor_v2.png",
+   "bytes": 2027510,
+   "breedte": 1264,
+   "hoogte": 846
+  },
+  {
+   "naam": "ref_assets/bg_straat_v2.png",
+   "bytes": 2193028,
+   "breedte": 1575,
+   "hoogte": 656
+  },
+  {
+   "naam": "ref_assets/bg_vcr_room.png",
+   "bytes": 1950529,
+   "breedte": 1195,
+   "hoogte": 896
+  },
+  {
+   "naam": "ref_assets/bg_vcr_room_prev.png",
+   "bytes": 581137,
+   "breedte": 640,
+   "hoogte": 479
+  },
+  {
+   "naam": "ref_assets/bg_weegschaal.png",
+   "bytes": 1832135,
+   "breedte": 1408,
+   "hoogte": 768
+  },
+  {
+   "naam": "ref_assets/oldbg_review_sheet.png",
+   "bytes": 411221,
+   "breedte": 1316,
+   "hoogte": 1230
+  },
+  {
+   "naam": "ref_assets/probe_flip_m1.png",
+   "bytes": 93843,
+   "breedte": 1280,
+   "hoogte": 720
+  },
+  {
+   "naam": "ref_assets/sceneshot_fight.png",
+   "bytes": 1389029,
+   "breedte": 1920,
+   "hoogte": 1080
+  },
+  {
+   "naam": "ref_assets/sceneshot_grind.png",
+   "bytes": 1050398,
+   "breedte": 1920,
+   "hoogte": 1080
+  },
+  {
+   "naam": "ref_assets/sceneshot_splash_vcr.png",
+   "bytes": 1227922,
+   "breedte": 1920,
+   "hoogte": 1080
+  },
+  {
+   "naam": "ref_assets/scratch_sprite_solo.png",
+   "bytes": 18032,
+   "breedte": 240,
+   "hoogte": 320
+  },
+  {
+   "naam": "ref_assets/sheet_dump.png",
+   "bytes": 147566,
+   "breedte": 3840,
+   "hoogte": 384
+  },
+  {
+   "naam": "ref_assets/skaterun_dump.png",
+   "bytes": 882043,
+   "breedte": 960,
+   "hoogte": 540
+  },
+  {
+   "naam": "ref_assets/sprite_fix_compare.png",
+   "bytes": 145078,
+   "breedte": 960,
+   "hoogte": 480
+  },
+  {
+   "naam": "ref_assets/sprites3_contactsheet.png",
+   "bytes": 460706,
+   "breedte": 1080,
+   "hoogte": 720
+  },
+  {
+   "naam": "ref_assets/styleproof.png",
+   "bytes": 62854,
+   "breedte": 1920,
+   "hoogte": 1080
+  }
+ ],
+ "dubbel": [],
+ "zelfde_naam_andere_inhoud": [],
+ "functies_nieuw": [],
+ "schermen_nieuw": []
+}
