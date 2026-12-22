@@ -1383,6 +1383,17 @@ function renderFestival() {
         render();
       }, 600, y, 330, 30, C.gold); y += 34;
     }
+    // §9 merch: een shirt van de eindband, en het gaat mee naar huis in je rugzak.
+    if (!game.favors.has("reward:koren-shirt")) {
+      button(game.cash >= 6 ? "Koop een Koren-shirt bij het kraampje (€6)" : "Koren-shirt (€6) · eerst muntjes", () => {
+        if (game.cash < 6) { toast("Niet genoeg muntjes."); return; }
+        game.cash -= 6;
+        game.favors.add("reward:koren-shirt");
+        game.log = "Zes euro voor een shirt met een maïskolf erop. De kraamhouder zegt dat het de laatste is. Dat zeggen ze allemaal.";
+        toast("Koren-shirt");
+        render();
+      }, 600, y, 330, 30, C.gold); y += 34;
+    }
     // Alleen in het Japans: de band heeft dan een voorprogramma dat je kunt ontmoeten.
     if (window.gameI18n?.language === 'ja') {
       if (!game.favors.has("voorprogramma-ontmoet")) {
@@ -1476,6 +1487,7 @@ function renderEndingFestival() {
     ...(game.festivalHelped.size ? [`Je hielp ${[...game.festivalHelped].join(", ")} overeind toen het te veel werd.`] : []),
     ...(game.favors.has("vlinder-moment") ? ["Vlinder stond achter de tent in de regen. Ze zei bijna niets, en dat was precies genoeg."] : []),
     ...(game.favors.has("smokkel-binnen") ? ["Je eigen wiet kwam langs de security naar binnen. De beveiliger zag alleen een handdoek."] : []),
+    ...(game.favors.has("reward:koren-shirt") ? ["Je shirt van het kraampje ruikt naar regen en diesel. Die gaat mee naar huis."] : []),
     game.journey ? `Je reis: ${game.journey.delay} min vertraging, €${game.journey.fines} boetes. ${game.journey.helped ? "Je hielp onderweg een reiziger." : "Je volgde je eigen route."} Schuld: €${game.debt}.` : "Je hebt het festival gehaald. Wat je onderweg uitgaf, wie je hielp en wie er naast je staat: dat blijft de echte eindstand."
   ], "podium");
   button("Blijf bij de band", () => {
@@ -3165,7 +3177,7 @@ window.eventWorldClick={ready:canEventTarget,targetFor:label=>{const g=eventGrou
 
 render();
 
-</script><script src="ticket-machine-content.js?v=3"></script><script src="ticket-machine-game.js?v=2"></script><script src="pc-closeup.js?v=2"></script><script src="flyer-perspectief.js?v=1"></script><script src="photo-closeup.js?v=8"></script><script src="flyer-layout.js?v=1"></script><script src="home-flyer.js?v=6"></script><script src="money-closeup.js?v=2"></script><script src="stationsbord-closeup.js?v=7"></script><script src="rugzak-closeup.js?v=7"></script><script src="home-computer.js?v=8"></script><script src="koren-optreden.js?v=8"></script><script src="voorprogramma-optreden.js?v=1"></script><script src="game-audio.js?v=18"></script><script src="home-radio.js?v=1"></script><script src="home-retro-content.js?v=2"></script><script src="home-retro.js?v=2"></script><script src="home-dos.js?v=4"></script><script src="home-winamp.js?v=4"></script><script src="testmenu.js?v=9"></script><script src="ingame-shell.js?v=7"></script><script src="wereld-presentatie.js?v=2"></script><script src="adventure-panels.js?v=5"></script><script src="startscherm.js?v=12"></script><script src="home-ritueel.js?v=4"></script><script src="opening-ritueel.js?v=2"></script><script src="ritueel-locaties.js?v=19"></script><script src="cafe-ritueel.js?v=3"></script><script src="camping-ritueel.js?v=2"></script><script src="rave-ritueel.js?v=3"></script><script src="trein-ritueel.js?v=2"></script><script src="metal-ritueel.js?v=2"></script><script src="skate-ritueel.js?v=2"></script>
+</script><script src="ticket-machine-content.js?v=3"></script><script src="ticket-machine-game.js?v=2"></script><script src="pc-closeup.js?v=2"></script><script src="flyer-perspectief.js?v=1"></script><script src="photo-closeup.js?v=8"></script><script src="flyer-layout.js?v=1"></script><script src="home-flyer.js?v=6"></script><script src="money-closeup.js?v=2"></script><script src="stationsbord-closeup.js?v=7"></script><script src="rugzak-closeup.js?v=8"></script><script src="home-computer.js?v=8"></script><script src="koren-optreden.js?v=8"></script><script src="voorprogramma-optreden.js?v=1"></script><script src="game-audio.js?v=18"></script><script src="home-radio.js?v=1"></script><script src="home-retro-content.js?v=2"></script><script src="home-retro.js?v=2"></script><script src="home-dos.js?v=4"></script><script src="home-winamp.js?v=4"></script><script src="testmenu.js?v=9"></script><script src="ingame-shell.js?v=7"></script><script src="wereld-presentatie.js?v=2"></script><script src="adventure-panels.js?v=5"></script><script src="startscherm.js?v=12"></script><script src="home-ritueel.js?v=4"></script><script src="opening-ritueel.js?v=2"></script><script src="ritueel-locaties.js?v=19"></script><script src="cafe-ritueel.js?v=3"></script><script src="camping-ritueel.js?v=2"></script><script src="rave-ritueel.js?v=3"></script><script src="trein-ritueel.js?v=2"></script><script src="metal-ritueel.js?v=2"></script><script src="skate-ritueel.js?v=2"></script>
 <script src="woonkamer-afwerking.js?v=1"></script>
 <script src="object-afwerking.js?v=2"></script>
 <script src="venster-afwerking.js?v=1"></script>
