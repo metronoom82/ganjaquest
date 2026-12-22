@@ -90,6 +90,23 @@ const check = (naam, ok, extra = '') => {
   ev('window.voorprogramma.close()');
   check('sluiten kan ook via de API', ev('window.voorprogramma.isOpen()') === false);
 
+  // 7. De enige achterdeur is een hack in de pc, en alleen devs weten ervan.
+  const dosBron = fs.readFileSync(path.join(spel, 'home-dos.js'), 'utf8');
+  check('de pc kent het verborgen commando DK', /\['DK','DREADLOCK','KITTEN'\]\.includes\(command\)/.test(dosBron));
+  check('DK opent het voorprogramma', /DK[\s\S]{0,400}window\.voorprogramma\?\.open/.test(dosBron));
+  check('DK staat niet in HELP', !/HELP'\)\{print\(root,[^)]*DK/.test(dosBron) && !/WINAMP  RADIO  GANJA[^']*DK/.test(dosBron));
+  check('DK staat niet in de bestandslijst', !/dirs=\{[^}]*DK\.EXE/.test(dosBron));
+  check('geen url-truc meer', !/location\.hash/.test(bron));
+
+  ev("sceneTests.launch('home')");
+  await new Promise(r => setTimeout(r, 300));
+  ev('window.homeComputer.open()');
+  await new Promise(r => setTimeout(r, 300));
+  check('de pc gaat open', ev("!!document.getElementById('homeDosInput')") === true);
+  ev("(function(){var f=document.getElementById('homeDosForm'),i=document.getElementById('homeDosInput');i.value='DK';f.dispatchEvent(new Event('submit',{bubbles:true,cancelable:true}));})()");
+  await new Promise(r => setTimeout(r, 700));
+  check('DK zet de band op het podium', ev('window.voorprogramma.isOpen()') === true);
+
   check('geen fouten in de console', fouten.length === 0, fouten.slice(0, 2).join(' | '));
   console.log(fout ? `\n${fout} controle(s) mislukt` : '\nalles goed');
   process.exit(fout ? 1 : 0);

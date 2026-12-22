@@ -201,11 +201,4 @@ function sluit() {
 
 window.voorprogramma = { open, close: sluit, isOpen: () => !!wrap && !wrap.hidden, podium: SPROUT.stage };
 
-/* Snel kijken tijdens het bouwen: voeg #dk toe aan de url (of ?voorprogramma=1). */
-try {
-  if (/(?:^|[?#&])(?:dk|voorprogramma)(?:=1)?(?:$|[&#])/.test(location.hash + location.search)) {
-    const start = () => { if (!bouw()) { setTimeout(start, 400); return; } open(); };
-    setTimeout(start, 500);
-  }
-} catch { /* geen locatie: geen haast */ }
 })();
