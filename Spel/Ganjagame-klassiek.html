@@ -1306,6 +1306,16 @@ function renderFestival() {
       render();
     }, 600, y, 330, 30, C.red); y += 34;
   }
+  // Vlinder (§9): de enige die je niet hoeft te zoeken — ze staat er al.
+  if (game.hasVlinder && game.festivalFound.has("Vlinder") && !game.favors.has("vlinder-moment")) {
+    button("Zoek Vlinder op achter de tent", () => {
+      game.favors.add("vlinder-moment");
+      game.festivalSupplies.rest = true;
+      game.log = "Achter de tent staat Vlinder, met nat haar en een sjaal die niet van jou is. Jullie zeggen een tijd niets. Daarna haal je adem en is het festival weer te doen.";
+      toast("Vlinder");
+      render();
+    }, 600, y, 330, 30, C.cyan); y += 34;
+  }
   // De rookwedstrijd: klein geld, veel eer. Eén keer per festival.
   if (!game.favors.has("rookwedstrijd")) {
     button(game.cash >= 3 ? "Doe mee aan de rookwedstrijd (€3)" : "Rookwedstrijd · eerst €3 muntjes", () => {
@@ -1409,6 +1419,7 @@ function renderEndingFestival() {
     `Met je mee: ${count ? names.join(", ") : "niemand uit je kring"}.`,
     ...(game.favors.has("backstage-joint") ? ["Backstage, achter het doek, zag je de band van dichtbij. Dat was de afspraak die je bij Lepel maakte."] : []),
     ...(game.festivalHelped.size ? [`Je hielp ${[...game.festivalHelped].join(", ")} overeind toen het te veel werd.`] : []),
+    ...(game.favors.has("vlinder-moment") ? ["Vlinder stond achter de tent in de regen. Ze zei bijna niets, en dat was precies genoeg."] : []),
     game.journey ? `Je reis: ${game.journey.delay} min vertraging, €${game.journey.fines} boetes. ${game.journey.helped ? "Je hielp onderweg een reiziger." : "Je volgde je eigen route."} Schuld: €${game.debt}.` : "Je hebt het festival gehaald. Wat je onderweg uitgaf, wie je hielp en wie er naast je staat: dat blijft de echte eindstand."
   ], "podium");
   button("Blijf bij de band", () => {
