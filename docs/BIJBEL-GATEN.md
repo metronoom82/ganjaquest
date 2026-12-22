@@ -39,6 +39,7 @@ Stand: 22 december 2026. Wat in deze ronde is bijgebouwd staat er als **nu gebou
 | §9 merch en de rookwedstrijd | kraampjes, joint-rollwedstrijd | leuke sfeer, geen verhaalpunt; komt pas als het festival meer schermen krijgt |
 | §9 cd en Winamp | de cd van het optreden in je eigen Winamp | **nu gebouwd** — de cd krijg je alleen als je zelf op het podium stond; het nummer speelt in Winamp en de cd staat in je rugzak |
 | §9 voorprogramma (Japans) | in het Japans heeft de band een voorprogramma dat je kunt ontmoeten en waar je muziek van krijgt | **nu gebouwd** — alleen zichtbaar als de taal Japans is; de demo komt in Winamp |
+| §9 voorprogramma op het podium | het voorprogramma speelt op hetzelfde podium, met eigen personages | **nu gebouwd** — *Dreadlock Kitten*: dreadlock-kitty als zanger, twee gitaren, bas, drums en turn-tables in `Spel/voorprogramma-optreden.js`, op het doek van `koren-finale.webp` (knop in het Japans, `test/voorprogramma-band-test.js`) |
 | §9 romantiek op de camping | Vlinder als ze bestaat | Vlinder bestaat en komt naar het festival, maar heeft daar nog geen eigen moment |
 | §4 getimede events | events op plek én tijd, gemist is gemist | vraagt een klok en een eventschema; de week is nu een ronde telling |
 | §2 modi | hardcore met harde deadline, vrijspelen zonder | het spel heeft nu één modus; de deadline zit in de schuldopbouw |

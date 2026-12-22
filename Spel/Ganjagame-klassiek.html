@@ -1311,15 +1311,24 @@ function renderFestival() {
     if (!game.favors.has("voorprogramma-ontmoet")) {
       button("Ontmoet het voorprogramma (前座)", () => {
         game.favors.add("voorprogramma-ontmoet");
-        game.log = "Naast het grote podium staat een tweede tent. Daar speelt de 前座, het voorprogramma: drie mensen, een versterker en een hoop zelfvertrouwen.";
-        toast("前座");
+        game.log = "Naast het grote podium staat een kleinere tent. Daar speelt de 前座: Dreadlock Kitten — zes mensen, een kat met dreadlocks achter de microfoon en een hoop zelfvertrouwen.";
+        toast("前座 · Dreadlock Kitten");
         render();
       }, 600, y, 330, 30, C.purple); y += 34;
-    } else if (!game.favors.has("voorprogramma-demo")) {
+    } else {
+      button("Kijk hoe Dreadlock Kitten speelt (前座)", () => {
+        game.favors.add("voorprogramma-gezien");
+        window.voorprogramma?.open?.();
+        game.log = "Zes mensen op hetzelfde podium als Mais, met gitaren, bas, drums en turn-tables. Dreadlock Kitten speelt alsof het de hoofdact is.";
+        toast("Dreadlock Kitten");
+        render();
+      }, 600, y, 330, 30, C.purple); y += 34;
+    }
+    if (game.favors.has("voorprogramma-ontmoet") && !game.favors.has("voorprogramma-demo")) {
       button("Vraag hun demo (テープ)", () => {
         game.favors.add("voorprogramma-demo");
         window.gameAudio?.unlockVoorprogramma?.();
-        game.log = "Ze drukken je een cassette in de hand. Thuis staat hij in je Winamp.";
+        game.log = "Dreadlock Kitten drukt je een cassette in de hand. Thuis staat hij in je Winamp, tussen de rest van je muziek.";
         toast("Demo van het voorprogramma");
         render();
       }, 600, y, 330, 30, C.purple); y += 34;
@@ -3071,7 +3080,7 @@ window.eventWorldClick={ready:canEventTarget,targetFor:label=>{const g=eventGrou
 
 render();
 
-</script><script src="ticket-machine-content.js?v=3"></script><script src="ticket-machine-game.js?v=2"></script><script src="pc-closeup.js?v=2"></script><script src="flyer-perspectief.js?v=1"></script><script src="photo-closeup.js?v=8"></script><script src="flyer-layout.js?v=1"></script><script src="home-flyer.js?v=6"></script><script src="money-closeup.js?v=2"></script><script src="stationsbord-closeup.js?v=7"></script><script src="rugzak-closeup.js?v=7"></script><script src="home-computer.js?v=8"></script><script src="koren-optreden.js?v=8"></script><script src="game-audio.js?v=18"></script><script src="home-radio.js?v=1"></script><script src="home-retro-content.js?v=2"></script><script src="home-retro.js?v=2"></script><script src="home-dos.js?v=3"></script><script src="home-winamp.js?v=4"></script><script src="testmenu.js?v=9"></script><script src="ingame-shell.js?v=7"></script><script src="wereld-presentatie.js?v=2"></script><script src="adventure-panels.js?v=5"></script><script src="startscherm.js?v=12"></script><script src="home-ritueel.js?v=4"></script><script src="opening-ritueel.js?v=2"></script><script src="ritueel-locaties.js?v=19"></script><script src="cafe-ritueel.js?v=3"></script><script src="camping-ritueel.js?v=2"></script><script src="rave-ritueel.js?v=3"></script><script src="trein-ritueel.js?v=2"></script><script src="metal-ritueel.js?v=2"></script><script src="skate-ritueel.js?v=2"></script>
+</script><script src="ticket-machine-content.js?v=3"></script><script src="ticket-machine-game.js?v=2"></script><script src="pc-closeup.js?v=2"></script><script src="flyer-perspectief.js?v=1"></script><script src="photo-closeup.js?v=8"></script><script src="flyer-layout.js?v=1"></script><script src="home-flyer.js?v=6"></script><script src="money-closeup.js?v=2"></script><script src="stationsbord-closeup.js?v=7"></script><script src="rugzak-closeup.js?v=7"></script><script src="home-computer.js?v=8"></script><script src="koren-optreden.js?v=8"></script><script src="voorprogramma-optreden.js?v=1"></script><script src="game-audio.js?v=18"></script><script src="home-radio.js?v=1"></script><script src="home-retro-content.js?v=2"></script><script src="home-retro.js?v=2"></script><script src="home-dos.js?v=3"></script><script src="home-winamp.js?v=4"></script><script src="testmenu.js?v=9"></script><script src="ingame-shell.js?v=7"></script><script src="wereld-presentatie.js?v=2"></script><script src="adventure-panels.js?v=5"></script><script src="startscherm.js?v=12"></script><script src="home-ritueel.js?v=4"></script><script src="opening-ritueel.js?v=2"></script><script src="ritueel-locaties.js?v=19"></script><script src="cafe-ritueel.js?v=3"></script><script src="camping-ritueel.js?v=2"></script><script src="rave-ritueel.js?v=3"></script><script src="trein-ritueel.js?v=2"></script><script src="metal-ritueel.js?v=2"></script><script src="skate-ritueel.js?v=2"></script>
 <script src="woonkamer-afwerking.js?v=1"></script>
 <script src="object-afwerking.js?v=2"></script>
 <script src="venster-afwerking.js?v=1"></script>
