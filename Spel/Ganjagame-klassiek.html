@@ -1306,6 +1306,24 @@ function renderFestival() {
       render();
     }, 600, y, 330, 30, C.red); y += 34;
   }
+  // De rookwedstrijd: klein geld, veel eer. Eén keer per festival.
+  if (!game.favors.has("rookwedstrijd")) {
+    button(game.cash >= 3 ? "Doe mee aan de rookwedstrijd (€3)" : "Rookwedstrijd · eerst €3 muntjes", () => {
+      if (game.cash < 3) { toast("Niet genoeg muntjes."); return; }
+      game.cash -= 3;
+      game.favors.add("rookwedstrijd");
+      const ok = skillCheck("D", "hands", 12, "de rookwedstrijd");
+      if (ok) {
+        game.cash += 9;
+        game.favors.add("rookwedstrijd-gewonnen");
+        game.log += " De jury houdt jouw joint omhoog: strak, recht, geen kreukels. Prijs: €9.";
+        toast("Rookwedstrijd gewonnen: €9");
+      } else {
+        game.log += " Je vloei scheurt op het laatste moment. De jury knikt meelevend.";
+      }
+      render();
+    }, 600, y, 330, 30, C.gold); y += 34;
+  }
   // Alleen in het Japans: de band heeft dan een voorprogramma dat je kunt ontmoeten.
   if (window.gameI18n?.language === 'ja') {
     if (!game.favors.has("voorprogramma-ontmoet")) {

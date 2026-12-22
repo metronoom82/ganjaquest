@@ -36,7 +36,7 @@ Stand: 22 december 2026. Wat in deze ronde is bijgebouwd staat er als **nu gebou
 |---|---|---|
 | §9 muntjes-economie | festivalmunten van €2 als eigen valuta | het spel rekent nu in euro's contant; een tweede valuta is een verbouwing van de festivalinterface, geen toevoeging |
 | §9 smokkelen en security | wiet de camping op, eruit gezet worden als quest | leunt op de munten en op een campingscherm dat er wel is, maar nog geen eigen acties heeft |
-| §9 merch en de rookwedstrijd | kraampjes, joint-rollwedstrijd | leuke sfeer, geen verhaalpunt; komt pas als het festival meer schermen krijgt |
+| §9 merch en de rookwedstrijd | kraampjes, joint-rollwedstrijd | **deels gebouwd** — de joint-rollwedstrijd staat op het festival: €3 inleg, één worp op steady hands (D), €9 als de joint heel blijft, één keer per festival (`test/rookwedstrijd-test.js`). De merchkraampjes wachten nog op een festival met eigen schermen |
 | §9 cd en Winamp | de cd van het optreden in je eigen Winamp | **nu gebouwd** — de cd krijg je alleen als je zelf op het podium stond; het nummer speelt in Winamp en de cd staat in je rugzak |
 | §9 voorprogramma (Japans) | in het Japans heeft de band een voorprogramma dat je kunt ontmoeten en waar je muziek van krijgt | **nu gebouwd** — alleen zichtbaar als de taal Japans is; de demo komt in Winamp |
 | §9 voorprogramma op het podium | het voorprogramma speelt op hetzelfde podium, met eigen personages | **nu gebouwd** — *Dreadlock Kitten*: dreadlock-kitty als zanger, twee gitaren, bas, drums en turn-tables in `Spel/voorprogramma-optreden.js`, op het doek van `koren-finale.webp` (knop in het Japans, `test/voorprogramma-band-test.js`) |
