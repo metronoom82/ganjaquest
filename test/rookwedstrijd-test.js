@@ -38,7 +38,7 @@ const check = (naam, ok, extra = '') => {
   // renderFestival() met een lege lijst doet dat wel.
   const toon = () => ev('buttons = []; renderFestival()');
 
-  ev("sceneTests.launch('festival')");
+  ev("sceneTests.launch('festival'); festivalTerrein = true");
 
   // 1. Zonder muntjes geen inleg: de knop zegt wat je nodig hebt en er gebeurt niets.
   ev("game.cash = 0"); toon();

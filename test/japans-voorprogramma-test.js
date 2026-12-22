@@ -33,7 +33,7 @@ const check = (naam, ok, extra = '') => {
   const ev = expr => w.eval(expr);
 
   // 1. In het Nederlands bestaat het voorprogramma niet.
-  ev("sceneTests.launch('festival')");
+  ev("sceneTests.launch('festival'); festivalTerrein = true");
   ev("window.gameI18n?.setLanguage?.('nl',{persist:false}); renderFestival()");
   check('in het Nederlands geen voorprogramma', ev("buttons.some(b=>b.label.includes('voorprogramma'))") === false);
 

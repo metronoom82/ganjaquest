@@ -56,7 +56,7 @@ const check = (naam, ok, extra = '') => {
   check('voorprogramma heeft een API', ev("!!(window.voorprogramma && window.voorprogramma.open && window.voorprogramma.close)"));
 
   // 3. In het Nederlands is er geen voorprogramma.
-  ev("sceneTests.launch('festival')");
+  ev("sceneTests.launch('festival'); festivalTerrein = true");
   ev("window.gameI18n?.setLanguage?.('nl',{persist:false}); renderFestival()");
   check('in het Nederlands geen Dreadlock Kitten', ev("buttons.some(b=>b.label.includes('Dreadlock Kitten'))") === false);
 

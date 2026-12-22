@@ -38,7 +38,7 @@ const check = (naam, ok, extra = '') => {
   const toon = () => ev('buttons = []; renderFestival()');
   const labels = () => String(ev("buttons.map(b=>b.label).join(' | ')"));
 
-  ev("sceneTests.launch('festival')");
+  ev("sceneTests.launch('festival'); festivalTerrein = true");
   ev("game.festivalStage = 0; game.cash = 10; game.stats.N = 40; game.stats.S = 40");
   ev("['smokkel-binnen','smokkel-gepakt','smokkel-terug','rookwedstrijd','rookwedstrijd-gewonnen'].forEach(f=>game.favors.delete(f))");
   toon();

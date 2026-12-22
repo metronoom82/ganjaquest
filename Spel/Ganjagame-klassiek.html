@@ -1239,6 +1239,7 @@ function renderStrand() {
   },600,234,330,52,C.cyan);
 }
 
+let festivalTerrein = false; // presentatie: welke kant van het festival je bekijkt (geen save-veld)
 function renderFestival() {
   background("festival"); header("Zandhoek · het festival", "Ticket gekocht · de kust is dichtbij");
   const need = ["Bikkel", "Wieltje", "Toeter", "Lepel", "Bandje"];
@@ -1270,152 +1271,171 @@ function renderFestival() {
   const friends = ["Bikkel", "Wieltje", "Toeter", "Lepel", "Bandje"];
   if (game.hasVlinder) friends.push("Vlinder");
   const eligible=friends.filter(n=>game.invited.has(n));
-  for (const name of eligible) {
-    if (game.festivalFound.has(name)) continue;
-    if(name==="Bikkel" && game.journey?.delay>=30 && game.festivalStage===0)continue;
-    button(`Zoek ${name}`, () => {
-      game.festivalFound.add(name);
-      if (name === "Vlinder") game.log = "Vlinder staat bij de tent. Een glimlach door de regen.";
-      else game.log = `${name} gevonden. Samen lopen jullie verder.`;
-      toast(`${name} gevonden`);
-      render();
-    }, 600, y, 330, 30, C.cyan);
-    y += 34;
-  }
-  button(game.festivalSupplies.food ? "Eten geregeld ✓" : game.cash<4 && !game.festivalWorkDone ? "Help opruimen (+€6)" : "Koop festivaleten (€4)", () => {
-    if(!game.festivalSupplies.food && game.cash<4 && !game.festivalWorkDone){game.cash+=6;game.festivalWorkDone=true;game.log="Campingklus: +€6 voor eten en water.";render();return;}
-    if (game.festivalSupplies.food) return;
-    if (game.cash < 4) { toast("Niet genoeg muntjes."); return; }
-    game.cash -= 4; game.festivalSupplies.food = true; game.log = "Eten geregeld. Het was beter dan het eruitzag.";
-    render();
-  }, 600, y, 330, 30, C.gold); y += 34;
-  button(game.festivalSupplies.water ? "Water geregeld ✓" : !game.festivalWorkDone && game.cash<2 && game.festivalSupplies.food ? "Help opruimen (+€6)" : "Koop water (€2)", () => {
-    if(!game.festivalSupplies.water && game.cash<2 && !game.festivalWorkDone){game.cash+=6;game.festivalWorkDone=true;game.log="Campingklus: +€6 voor eten en water.";render();return;}
-    if (game.festivalSupplies.water) return;
-    if (game.cash < 2) { toast("Niet genoeg muntjes."); return; }
-    game.cash -= 2; game.festivalSupplies.water = true; game.log = "Water geregeld. Goed plan.";
-    render();
-  }, 600, y, 330, 30, C.cyan); y += 34;
-  button(game.festivalSupplies.rest ? "Rust genomen ✓" : `Rust (${game.festivalRest}/${game.journey?.restNeeded||1})`, () => {
-    game.festivalRest++;
-    game.festivalSupplies.rest = game.festivalRest >= (game.journey?.restNeeded||1);
-    game.log = "Je haalt adem en slaapt een paar uur.";
-    toast("Een beetje rust");
-    render();
-  }, 600, y, 330, 30, C.green); y += 34;
 
-  // De bijbel (§9): helpen als iemand te hard ging telt mee voor de bende.
-  const teHulp = eligible.filter(n => !game.festivalFound.has(n));
-  if (teHulp.length) {
-    button("Help iemand die te hard ging (N · DC 12)", () => {
-      const naam = teHulp[Math.floor(Math.random() * teHulp.length)];
-      const ok = skillCheck("N","nerve",12,`${naam} overeind helpen`);
-      if (ok) {
-        game.festivalFound.add(naam);
-        game.festivalHelped.add(naam);
-        game.log += ` ${naam} komt overeind, lacht en loopt met je mee richting het podium.`;
-        toast(`${naam} geholpen`);
-      } else {
-        game.log += ` ${naam} zwaait je weg en verdwijnt tussen de tenten.`;
-      }
+  // Het festival heeft twee kanten: bij je mensen op de camping, en op het terrein
+  // (poort, kraampjes, podium). Anders past de kolom knoppen niet meer op het scherm.
+  if (!festivalTerrein) {
+    let rij = 0;
+    for (const name of eligible) {
+      if (game.festivalFound.has(name)) continue;
+      if(name==="Bikkel" && game.journey?.delay>=30 && game.festivalStage===0)continue;
+      button(`Zoek ${name}`, () => {
+        game.festivalFound.add(name);
+        if (name === "Vlinder") game.log = "Vlinder staat bij de tent. Een glimlach door de regen.";
+        else game.log = `${name} gevonden. Samen lopen jullie verder.`;
+        toast(`${name} gevonden`);
+        render();
+      }, 600 + (rij % 2) * 168, y, 162, 30, C.cyan);
+      if (rij % 2 === 1) y += 34;
+      rij++;
+    }
+    if (rij % 2 === 1) y += 34;
+    button(game.festivalSupplies.food ? "Eten geregeld ✓" : game.cash<4 && !game.festivalWorkDone ? "Help opruimen (+€6)" : "Koop festivaleten (€4)", () => {
+      if(!game.festivalSupplies.food && game.cash<4 && !game.festivalWorkDone){game.cash+=6;game.festivalWorkDone=true;game.log="Campingklus: +€6 voor eten en water.";render();return;}
+      if (game.festivalSupplies.food) return;
+      if (game.cash < 4) { toast("Niet genoeg muntjes."); return; }
+      game.cash -= 4; game.festivalSupplies.food = true; game.log = "Eten geregeld. Het was beter dan het eruitzag.";
       render();
-    }, 600, y, 330, 30, C.red); y += 34;
-  }
-  // Vlinder (§9): de enige die je niet hoeft te zoeken — ze staat er al.
-  if (game.hasVlinder && game.festivalFound.has("Vlinder") && !game.favors.has("vlinder-moment")) {
-    button("Zoek Vlinder op achter de tent", () => {
-      game.favors.add("vlinder-moment");
-      game.festivalSupplies.rest = true;
-      game.log = "Achter de tent staat Vlinder, met nat haar en een sjaal die niet van jou is. Jullie zeggen een tijd niets. Daarna haal je adem en is het festival weer te doen.";
-      toast("Vlinder");
+    }, 600, y, 330, 30, C.gold); y += 34;
+    button(game.festivalSupplies.water ? "Water geregeld ✓" : !game.festivalWorkDone && game.cash<2 && game.festivalSupplies.food ? "Help opruimen (+€6)" : "Koop water (€2)", () => {
+      if(!game.festivalSupplies.water && game.cash<2 && !game.festivalWorkDone){game.cash+=6;game.festivalWorkDone=true;game.log="Campingklus: +€6 voor eten en water.";render();return;}
+      if (game.festivalSupplies.water) return;
+      if (game.cash < 2) { toast("Niet genoeg muntjes."); return; }
+      game.cash -= 2; game.festivalSupplies.water = true; game.log = "Water geregeld. Goed plan.";
       render();
     }, 600, y, 330, 30, C.cyan); y += 34;
-  }
-  // §9 smokkelen: één poging om je eigen wiet langs de poort te krijgen.
-  if (game.festivalStage === 0 && !game.favors.has("smokkel-binnen") && !game.favors.has("smokkel-gepakt")) {
-    button("Neem je wiet mee langs de security (N · DC 12)", () => {
-      const ok = skillCheck("N", "nerve", 12, "de security bij de poort");
-      if (ok) {
-        game.favors.add("smokkel-binnen");
-        game.log += " De beveiliger kijkt in je rugzak en ziet alleen een handdoek. Binnen rook je je eigen wiet en kost de rookwedstrijd je niets.";
-        toast("Langs de security");
-      } else {
-        game.favors.add("smokkel-gepakt");
-        game.cash = Math.max(0, game.cash - 3);
-        game.log += " De beveiliger houdt je tegen, haalt het zakje eruit en wijst naar de uitgang. Je staat weer buiten de hekken, €3 lichter.";
-        toast("Eruit gezet");
-      }
-      render();
-    }, 600, y, 330, 30, C.purple); y += 34;
-  }
-  // De rookwedstrijd: klein geld, veel eer. Eén keer per festival.
-  const inleg = game.favors.has("smokkel-binnen") ? 0 : 3;
-  if (!game.favors.has("rookwedstrijd")) {
-    button(inleg === 0
-      ? "Doe mee aan de rookwedstrijd (eigen wiet)"
-      : game.cash >= 3 ? "Doe mee aan de rookwedstrijd (€3)" : "Rookwedstrijd · eerst €3 muntjes", () => {
-      if (game.cash < inleg) { toast("Niet genoeg muntjes."); return; }
-      game.cash -= inleg;
-      game.favors.add("rookwedstrijd");
-      const ok = skillCheck("D", "hands", 12, "de rookwedstrijd");
-      if (ok) {
-        game.cash += 9;
-        game.favors.add("rookwedstrijd-gewonnen");
-        game.log += " De jury houdt jouw joint omhoog: strak, recht, geen kreukels. Prijs: €9.";
-        toast("Rookwedstrijd gewonnen: €9");
-      } else {
-        game.log += " Je vloei scheurt op het laatste moment. De jury knikt meelevend.";
-      }
-      render();
-    }, 600, y, 330, 30, C.gold); y += 34;
-  }
-  // Alleen in het Japans: de band heeft dan een voorprogramma dat je kunt ontmoeten.
-  if (window.gameI18n?.language === 'ja') {
-    if (!game.favors.has("voorprogramma-ontmoet")) {
-      button("Ontmoet het voorprogramma (前座)", () => {
-        game.favors.add("voorprogramma-ontmoet");
-        game.log = "Naast het grote podium staat een kleinere tent. Daar speelt de 前座: Dreadlock Kitten — zes mensen, een kat met dreadlocks achter de microfoon en een hoop zelfvertrouwen.";
-        toast("前座 · Dreadlock Kitten");
-        render();
-      }, 600, y, 330, 30, C.purple); y += 34;
-    } else {
-      button("Kijk hoe Dreadlock Kitten speelt (前座)", () => {
-        game.favors.add("voorprogramma-gezien");
-        window.voorprogramma?.open?.();
-        game.log = "Zes mensen op hetzelfde podium als Mais, met gitaren, bas, drums en turn-tables. Dreadlock Kitten speelt alsof het de hoofdact is.";
-        toast("Dreadlock Kitten");
-        render();
-      }, 600, y, 330, 30, C.purple); y += 34;
-    }
-    if (game.favors.has("voorprogramma-ontmoet") && !game.favors.has("voorprogramma-demo")) {
-      button("Vraag hun demo (テープ)", () => {
-        game.favors.add("voorprogramma-demo");
-        window.gameAudio?.unlockVoorprogramma?.();
-        game.log = "Dreadlock Kitten drukt je een cassette in de hand. Thuis staat hij in je Winamp, tussen de rest van je muziek.";
-        toast("Demo van het voorprogramma");
-        render();
-      }, 600, y, 330, 30, C.purple); y += 34;
-    }
-  }
-  if (game.favors.has("backstage-joint") && !game.favors.has("onstage")) {
-    button("Stap het doek door, het podium op", () => {
-      game.favors.add("onstage");
-      game.favors.add("reward:mais-cd");
-      window.gameAudio?.sync?.();
-      game.log = "Je staat naast de versterker, in het licht. De band speelt Blind en jij bent erbij. Bij de deur drukt iemand een cd in je hand.";
-      toast("Cd: Mais — Blind");
+    button(game.festivalSupplies.rest ? "Rust genomen ✓" : `Rust (${game.festivalRest}/${game.journey?.restNeeded||1})`, () => {
+      game.festivalRest++;
+      game.festivalSupplies.rest = game.festivalRest >= (game.journey?.restNeeded||1);
+      game.log = "Je haalt adem en slaapt een paar uur.";
+      toast("Een beetje rust");
       render();
     }, 600, y, 330, 30, C.green); y += 34;
-  }
-  if (game.favors.has("backstage-route") && !game.favors.has("backstage-joint")) {
-    button("Rook een joint backstage (de show van dichtbij)", () => {
-      game.favors.add("backstage-joint");
-      game.festivalSupplies.rest = true;
-      game.log = "Achter het doek is het rustig. Je ziet de band van dichtbij en haalt eindelijk adem.";
-      toast("Backstage");
+
+    // De bijbel (§9): helpen als iemand te hard ging telt mee voor de bende.
+    const teHulp = eligible.filter(n => !game.festivalFound.has(n));
+    if (teHulp.length) {
+      button("Help iemand die te hard ging (N · DC 12)", () => {
+        const naam = teHulp[Math.floor(Math.random() * teHulp.length)];
+        const ok = skillCheck("N","nerve",12,`${naam} overeind helpen`);
+        if (ok) {
+          game.festivalFound.add(naam);
+          game.festivalHelped.add(naam);
+          game.log += ` ${naam} komt overeind, lacht en loopt met je mee richting het podium.`;
+          toast(`${naam} geholpen`);
+        } else {
+          game.log += ` ${naam} zwaait je weg en verdwijnt tussen de tenten.`;
+        }
+        render();
+      }, 600, y, 330, 30, C.red); y += 34;
+    }
+    // Vlinder (§9): de enige die je niet hoeft te zoeken — ze staat er al.
+    if (game.hasVlinder && game.festivalFound.has("Vlinder") && !game.favors.has("vlinder-moment")) {
+      button("Zoek Vlinder op achter de tent", () => {
+        game.favors.add("vlinder-moment");
+        game.festivalSupplies.rest = true;
+        game.log = "Achter de tent staat Vlinder, met nat haar en een sjaal die niet van jou is. Jullie zeggen een tijd niets. Daarna haal je adem en is het festival weer te doen.";
+        toast("Vlinder");
+        render();
+      }, 600, y, 330, 30, C.cyan); y += 34;
+    }
+    button("Het terrein op: poort, kraampjes, podium ›", () => {
+      festivalTerrein = true;
+      game.log = "Je loopt van de camping naar het terrein: hekken, kraampjes en het podium waar Mais straks staat.";
       render();
-    }, 600, y, 330, 30, C.gold); y += 34;
+    }, 600, y, 330, 30, C.purple); y += 34;
+  } else {
+    // §9 smokkelen: één poging om je eigen wiet langs de poort te krijgen.
+    if (game.festivalStage === 0 && !game.favors.has("smokkel-binnen") && !game.favors.has("smokkel-gepakt")) {
+      button("Neem je wiet mee langs de security (N · DC 12)", () => {
+        const ok = skillCheck("N", "nerve", 12, "de security bij de poort");
+        if (ok) {
+          game.favors.add("smokkel-binnen");
+          game.log += " De beveiliger kijkt in je rugzak en ziet alleen een handdoek. Binnen rook je je eigen wiet en kost de rookwedstrijd je niets.";
+          toast("Langs de security");
+        } else {
+          game.favors.add("smokkel-gepakt");
+          game.cash = Math.max(0, game.cash - 3);
+          game.log += " De beveiliger houdt je tegen, haalt het zakje eruit en wijst naar de uitgang. Je staat weer buiten de hekken, €3 lichter.";
+          toast("Eruit gezet");
+        }
+        render();
+      }, 600, y, 330, 30, C.purple); y += 34;
+    }
+    // De rookwedstrijd: klein geld, veel eer. Eén keer per festival.
+    const inleg = game.favors.has("smokkel-binnen") ? 0 : 3;
+    if (!game.favors.has("rookwedstrijd")) {
+      button(inleg === 0
+        ? "Doe mee aan de rookwedstrijd (eigen wiet)"
+        : game.cash >= 3 ? "Doe mee aan de rookwedstrijd (€3)" : "Rookwedstrijd · eerst €3 muntjes", () => {
+        if (game.cash < inleg) { toast("Niet genoeg muntjes."); return; }
+        game.cash -= inleg;
+        game.favors.add("rookwedstrijd");
+        const ok = skillCheck("D", "hands", 12, "de rookwedstrijd");
+        if (ok) {
+          game.cash += 9;
+          game.favors.add("rookwedstrijd-gewonnen");
+          game.log += " De jury houdt jouw joint omhoog: strak, recht, geen kreukels. Prijs: €9.";
+          toast("Rookwedstrijd gewonnen: €9");
+        } else {
+          game.log += " Je vloei scheurt op het laatste moment. De jury knikt meelevend.";
+        }
+        render();
+      }, 600, y, 330, 30, C.gold); y += 34;
+    }
+    // Alleen in het Japans: de band heeft dan een voorprogramma dat je kunt ontmoeten.
+    if (window.gameI18n?.language === 'ja') {
+      if (!game.favors.has("voorprogramma-ontmoet")) {
+        button("Ontmoet het voorprogramma (前座)", () => {
+          game.favors.add("voorprogramma-ontmoet");
+          game.log = "Naast het grote podium staat een kleinere tent. Daar speelt de 前座: Dreadlock Kitten — zes mensen, een kat met dreadlocks achter de microfoon en een hoop zelfvertrouwen.";
+          toast("前座 · Dreadlock Kitten");
+          render();
+        }, 600, y, 330, 30, C.purple); y += 34;
+      } else {
+        button("Kijk hoe Dreadlock Kitten speelt (前座)", () => {
+          game.favors.add("voorprogramma-gezien");
+          window.voorprogramma?.open?.();
+          game.log = "Zes mensen op hetzelfde podium als Mais, met gitaren, bas, drums en turn-tables. Dreadlock Kitten speelt alsof het de hoofdact is.";
+          toast("Dreadlock Kitten");
+          render();
+        }, 600, y, 330, 30, C.purple); y += 34;
+      }
+      if (game.favors.has("voorprogramma-ontmoet") && !game.favors.has("voorprogramma-demo")) {
+        button("Vraag hun demo (テープ)", () => {
+          game.favors.add("voorprogramma-demo");
+          window.gameAudio?.unlockVoorprogramma?.();
+          game.log = "Dreadlock Kitten drukt je een cassette in de hand. Thuis staat hij in je Winamp, tussen de rest van je muziek.";
+          toast("Demo van het voorprogramma");
+          render();
+        }, 600, y, 330, 30, C.purple); y += 34;
+      }
+    }
+    if (game.favors.has("backstage-joint") && !game.favors.has("onstage")) {
+      button("Stap het doek door, het podium op", () => {
+        game.favors.add("onstage");
+        game.favors.add("reward:mais-cd");
+        window.gameAudio?.sync?.();
+        game.log = "Je staat naast de versterker, in het licht. De band speelt Blind en jij bent erbij. Bij de deur drukt iemand een cd in je hand.";
+        toast("Cd: Mais — Blind");
+        render();
+      }, 600, y, 330, 30, C.green); y += 34;
+    }
+    if (game.favors.has("backstage-route") && !game.favors.has("backstage-joint")) {
+      button("Rook een joint backstage (de show van dichtbij)", () => {
+        game.favors.add("backstage-joint");
+        game.festivalSupplies.rest = true;
+        game.log = "Achter het doek is het rustig. Je ziet de band van dichtbij en haalt eindelijk adem.";
+        toast("Backstage");
+        render();
+      }, 600, y, 330, 30, C.gold); y += 34;
+    }
+    button("‹ Terug naar je mensen op de camping", () => {
+      festivalTerrein = false;
+      render();
+    }, 600, y, 330, 30, C.dim); y += 34;
   }
+
   button("Naar Mais", () => {
     const ontbreekt = eligible.filter(n => !game.festivalFound.has(n));
     if (ontbreekt.length) {
@@ -1431,7 +1451,7 @@ function renderFestival() {
       game.bandTogether = true;
       setScreen("endingFestival");
     } else {
-      game.log = "Je trekt met de groep richting het podium.";
+      game.log = "Je trekt met de groep richting podium.";
       render();
     }
   }, 600, y, 330, 30, C.amber);

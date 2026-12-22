@@ -23,7 +23,7 @@ Stand: 22 december 2026. Wat in deze ronde is bijgebouwd staat er als **nu gebou
 | §7 beat 1–4 | proloog, beatdown, ochtend, skatewedstrijd, het zakje | ja |
 | §7 beat 5 week-loop | kleine beetjes bij contacten, netwerk groeit | ja — klusjes, kleine deals, vertrouwen |
 | §8c weekverzoeken | één cast-verzoek per week, €10–40, betalen of weigeren | **nu gebouwd** — de vaste pool van zes |
-| §9 festival | vrienden verzamelen, eten, water, rust | ja — en het hoofddoel is nu echt: naar het optreden pas als álle uitgenodigde vrienden er staan |
+| §9 festival | vrienden verzamelen, eten, water, rust | ja — en het hoofddoel is nu echt: naar het optreden pas als álle uitgenodigde vrienden er staan. Het festival heeft twee kanten: bij je mensen op de camping, en op het terrein (poort, kraampjes, podium), zodat de knoppenkolom binnen het scherm blijft (`test/festival-kolom-test.js`) |
 | §9 helpen als iemand te hard ging | telt mee voor de bende | **nu gebouwd** — helpactie plus een regel in het einde, en zolang er iemand zoek is ligt dat maatje op het gras (dezelfde sprite als jij na de klap) |
 | §9 bonus | zelf achter het doek staan | **nu gebouwd** — joint backstage, en daarna het doek door het podium op |
 | §9/§10 beloning | de wereld bestaat nog, je kunt doorspelen | **nu gebouwd** — doorspeelknop op het einde, stad en mensen blijven |
