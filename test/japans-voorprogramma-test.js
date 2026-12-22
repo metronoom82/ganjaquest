@@ -49,6 +49,8 @@ const check = (naam, ok, extra = '') => {
   ev("buttons.find(b=>b.label.includes('demo')).action(); renderFestival()");
   check('demo gekregen', ev("game.favors.has('voorprogramma-demo')") === true);
   check('de demo is vrijgespeeld in de audio', ev('window.gameAudio.voorprogrammaUnlocked()') === true);
+  const rugzak = String(ev("JSON.stringify((window.bagCloseup?.items()||[]).map(i=>i.id))"));
+  check('de cassette zit in je rugzak', rugzak.includes('voorprogramma-tape'), rugzak.slice(0, 80));
   const audioBron = fs.readFileSync(path.resolve(__dirname, '../Spel/game-audio.js'), 'utf8');
   check('de demo wordt bewaard voor de volgende keer', audioBron.includes("ganja-voorprogramma-v1"));
 
