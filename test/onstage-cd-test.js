@@ -35,9 +35,9 @@ const check = (naam, ok, extra = '') => {
 
   // 1. De podiumknop verschijnt pas na de joint backstage.
   ev("sceneTests.launch('festival')");
-  const zonder = ev("(()=>{ renderFestival(); return buttons.some(b=>b.label.includes('podium op')); })()");
+  const zonder = ev("(()=>{ festivalTerrein = true; buttons = []; renderFestival(); return buttons.some(b=>b.label.includes('podium op')); })()");
   check('zonder backstage geen podiumknop', zonder === false);
-  ev("game.favors.add('backstage-joint'); renderFestival()");
+  ev("game.favors.add('backstage-joint'); festivalTerrein = true; buttons = []; renderFestival()");
   check('met backstage wel een podiumknop', ev("buttons.some(b=>b.label.includes('podium op'))") === true);
 
   // 2. Het podium op levert de cd op.
