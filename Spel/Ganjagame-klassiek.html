@@ -1252,6 +1252,21 @@ function renderFestival() {
   ], game.festivalStage === 0 ? "camping" : "festival");
 
   let y = 118;
+
+  // §9 smokkelen en security: gepakt bij de poort betekent eruit, en er is één weg terug.
+  if (game.favors.has("smokkel-gepakt") && !game.favors.has("smokkel-terug")) {
+    button("Praat je terug bij de security (S · DC 13)", () => {
+      const ok = skillCheck("S", "talk", 13, "terug naar binnen");
+      game.favors.add("smokkel-terug");
+      game.log += ok
+        ? " Je legt uit dat je alleen kwam kijken. De beveiliger zucht en tilt het hek op."
+        : " Je praat jezelf klem. Bij de dienstwissel glip je alsnog naar binnen. Je zakje is weg.";
+      toast(ok ? "Weer binnen" : "Door de dienstwissel");
+      render();
+    }, 600, y, 330, 30, C.cyan);
+    return;
+  }
+
   const friends = ["Bikkel", "Wieltje", "Toeter", "Lepel", "Bandje"];
   if (game.hasVlinder) friends.push("Vlinder");
   const eligible=friends.filter(n=>game.invited.has(n));
@@ -1316,11 +1331,31 @@ function renderFestival() {
       render();
     }, 600, y, 330, 30, C.cyan); y += 34;
   }
+  // §9 smokkelen: één poging om je eigen wiet langs de poort te krijgen.
+  if (game.festivalStage === 0 && !game.favors.has("smokkel-binnen") && !game.favors.has("smokkel-gepakt")) {
+    button("Neem je wiet mee langs de security (N · DC 12)", () => {
+      const ok = skillCheck("N", "nerve", 12, "de security bij de poort");
+      if (ok) {
+        game.favors.add("smokkel-binnen");
+        game.log += " De beveiliger kijkt in je rugzak en ziet alleen een handdoek. Binnen rook je je eigen wiet en kost de rookwedstrijd je niets.";
+        toast("Langs de security");
+      } else {
+        game.favors.add("smokkel-gepakt");
+        game.cash = Math.max(0, game.cash - 3);
+        game.log += " De beveiliger houdt je tegen, haalt het zakje eruit en wijst naar de uitgang. Je staat weer buiten de hekken, €3 lichter.";
+        toast("Eruit gezet");
+      }
+      render();
+    }, 600, y, 330, 30, C.purple); y += 34;
+  }
   // De rookwedstrijd: klein geld, veel eer. Eén keer per festival.
+  const inleg = game.favors.has("smokkel-binnen") ? 0 : 3;
   if (!game.favors.has("rookwedstrijd")) {
-    button(game.cash >= 3 ? "Doe mee aan de rookwedstrijd (€3)" : "Rookwedstrijd · eerst €3 muntjes", () => {
-      if (game.cash < 3) { toast("Niet genoeg muntjes."); return; }
-      game.cash -= 3;
+    button(inleg === 0
+      ? "Doe mee aan de rookwedstrijd (eigen wiet)"
+      : game.cash >= 3 ? "Doe mee aan de rookwedstrijd (€3)" : "Rookwedstrijd · eerst €3 muntjes", () => {
+      if (game.cash < inleg) { toast("Niet genoeg muntjes."); return; }
+      game.cash -= inleg;
       game.favors.add("rookwedstrijd");
       const ok = skillCheck("D", "hands", 12, "de rookwedstrijd");
       if (ok) {
@@ -1420,6 +1455,7 @@ function renderEndingFestival() {
     ...(game.favors.has("backstage-joint") ? ["Backstage, achter het doek, zag je de band van dichtbij. Dat was de afspraak die je bij Lepel maakte."] : []),
     ...(game.festivalHelped.size ? [`Je hielp ${[...game.festivalHelped].join(", ")} overeind toen het te veel werd.`] : []),
     ...(game.favors.has("vlinder-moment") ? ["Vlinder stond achter de tent in de regen. Ze zei bijna niets, en dat was precies genoeg."] : []),
+    ...(game.favors.has("smokkel-binnen") ? ["Je eigen wiet kwam langs de security naar binnen. De beveiliger zag alleen een handdoek."] : []),
     game.journey ? `Je reis: ${game.journey.delay} min vertraging, €${game.journey.fines} boetes. ${game.journey.helped ? "Je hielp onderweg een reiziger." : "Je volgde je eigen route."} Schuld: €${game.debt}.` : "Je hebt het festival gehaald. Wat je onderweg uitgaf, wie je hielp en wie er naast je staat: dat blijft de echte eindstand."
   ], "podium");
   button("Blijf bij de band", () => {
