@@ -24,15 +24,17 @@ Stand: 22 december 2026.
 | bron | bedrag | hoe vaak |
 |---|---|---|
 | klusje op een plek | 36 · 38 · 40 · 42 · 44 · 48 (+4 met de endurance-skill) | één actie per plek per week |
-| kleine deal | **€55** bij succes, **€10** bij mislukken (S · DC 12) | één actie per plek per week |
+| kleine deal | **€60** bij succes, **€0** bij mislukken (S · DC 12) | één actie per plek per week |
 | verkoop na de rave | €24 / €12 | per ravebezoek |
 | weekverzoek van een cast-lid | €10 – €40 | één per week, en het kost je geld |
 | getimede events | €10 – €15 | drie momenten in het hele spel |
 
 Zes plekken per week, één actie per plek — drie in elke stad, dus voor alle zes
 moet je één keer met de trein (€15). Wie alles dealt met S=5 (kans 70%) haalt
-gemiddeld **±€250 per week**; wie alleen klust zit op **±€252** (zonder
-endurance) en heeft geen risico. Het theoretische maximum is €330.
+gemiddeld **±€252 per week** (zes keer 0,7 × €60); wie alleen klust zit op
+**±€248** (36+38+40+42+44+48) en heeft geen risico. Het verwachte loon is dus gelijk: de
+klus is zeker, de deal heeft de uitschieter en de kans dat je met lege handen
+staat. Het theoretische maximum is €360.
 
 ## 3. Wat je per week kwijt bent
 
@@ -51,18 +53,20 @@ weken** — mits je elke week alle zes plekken doet.
 | post | munten | omgerekend |
 |---|---|---|
 | wisselen bij de poort | €5 → **10 munten** (en 10 munten → €5 terug) | 2 munten per euro |
-| festivaleten | 8 | €4 |
-| water | 4 | €2 |
-| Koren-shirt | 12 | €6 |
+| eten | 12 | €6 |
+| water | 6 | €3 |
+| Koren-shirt | 16 | €8 |
 | rookwedstrijd, inleg | 6 | €3 |
 | rookwedstrijd, winst | +18 | €9 |
-| opruimen op de camping | +12 | €6 |
-| boete van de security (cash, geen munten) | −€3 | — |
+| opruimen op de camping | +10 | €5 |
+| boete van de security bij smokkelen (cash, geen munten) | **€8** | — |
 
-Het minimum om het festival te halen is **12 munten** (eten + water): één keer
-opruimen of €6 wisselen. Met shirt en rookwedstrijd erbij is het 30 munten, en
-de wedstrijd geeft 12 munten netto terug. Met eigen wiet (geslaagd smokkelen)
-is de inleg 0 en de winst nog steeds 18.
+Het minimum om het festival te halen is **18 munten** (eten + water). Dat is
+precies één opruimbeurt (10) plus één keer wisselen (€5 → 10): je moet dus
+allebei doen, en dat is de bedoeling — de munten zijn een eigen mini-economie,
+geen sfeerartikel. Met shirt en rookwedstrijd erbij is het 40 munten. Met eigen
+wiet (geslaagd smokkelen) is de inleg 0 en de winst nog steeds 18; word je
+gepakt, dan kost dat €8 cash en sta je buiten de hekken.
 
 ## 5. De worpen
 
@@ -70,7 +74,7 @@ Een worp is d20 + stat (max 15) + 2 als je de skill hebt.
 
 | check | stat | DC | gevolg |
 |---|---|---|---|
-| Kleine deal | S | 12 | €55 of €10 |
+| Kleine deal | S | 12 | €60 of €0 |
 | Deal aan het hek | N | 12 | de helft van je contant kwijt bij mislukken (spaarpot blijft veilig) |
 | Contact leggen | S | 12 | nieuw contact |
 | Gesprek met Stempel | S | 12 | conducteur blijft vriendelijk |
@@ -124,15 +128,24 @@ Bewust niet gefixt — dit is de lijst om later door te rekenen.
    event onbereikbaar wordt. De dag blijft wel in de kop staan als sfeer.
 2. ~~**Hardcore is niet krap.**~~ **Gefixt:** huur €20 in hardcore en de deadline
    van week 9 naar week 6. Dat is één week speling op een doel van vijf weken.
-3. **Klussen zijn een val.** Ze zijn gegarandeerd (€36–48) maar de deal levert
-   verwacht €41,5 op met 30% kans op mislukken. Alleen bij lage S is klussen
-   beter; daarna is de "veilige" route altijd de mindere.
-4. **De smokkel is dubbel winstgevend.** Slagen betekent gratis meedoen én 18
-   munten winnen; mislukken kost €3. De verwachte waarde is sterk positief.
-5. **Het festival is goedkoop.** 12 munten voor eten en water is één opruimbeurt.
-   De munten zijn vooral sfeer, geen economie.
-6. **Verzoeken zijn altijd nadelig.** Je betaalt €10–40 en krijgt vertrouwen dat
-   nergens in geld is uit te drukken. Wie wint wil, weigert alles.
+3. ~~**Klussen zijn een val.**~~ **Gefixt:** de mislukte deal levert niets meer op
+   en de geslaagde €60. Verwacht is dat 0,7 × 60 = **€42**, precies het
+   gemiddelde klusloon (€36–48 is samen €252 over zes plekken). De klus is
+   zekerheid, de deal is de gok; ze zijn nu evenveel waard en de keuze is een
+   keuze.
+4. ~~**De smokkel is dubbel winstgevend.**~~ **Gefixt:** de boete is van €3 naar
+   **€8** cash gegaan. Slagen levert nog steeds gratis meedoen (6 munten) plus 18
+   munten winst; mislukken kost €8 en een extra worp om terug te komen. Verwacht
+   is het nog licht positief — smokkelen mag lonen — maar niet meer gratis.
+5. ~~**Het festival is goedkoop.**~~ **Gefixt:** eten 12 en water 6 (samen 18) is
+   één opruimbeurt (10) **plus** één keer wisselen (€5 → 10). Je moet dus werken
+   én geld meenemen, en het shirt (16) en de wedstrijd (6) zijn echte keuzes
+   geworden.
+6. ~~**Verzoeken zijn altijd nadelig.**~~ **Gefixt:** een verzoek is nu een
+   **lening**. Je geeft €10–40, wint vertrouwen (twee stappen: contact + invite) en
+   de **helft** komt de week erna terug op je telefoon. Nettokost €5–20 voor een
+   vriend op het festival; weigeren kost geen geld maar wel die vriend. De **helft komt terug**
+   in de week erna, als regel in `endWeek()`.
 7. **De stat-cap knelt.** `min(15, stat)` met +2 skill houdt het maximum op 17
    tegen DC 20: de zwaarste worpen blijven 30% — ook voor een doorgewinterde
    speler.

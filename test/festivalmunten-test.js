@@ -59,13 +59,13 @@ const check = (naam, ok, extra = '') => {
   check('en de munten weer weg', ev('game.festivalCoins') === 0);
 
   // 3. Eten en water gaan in munten, niet in euro's.
-  ev("game.cash = 50; game.festivalCoins = 12; game.festivalWorkDone = true");
+  ev("game.cash = 50; game.festivalCoins = 18; game.festivalWorkDone = true");
   ev("game.festivalSupplies.food = false; game.festivalSupplies.water = false");
   ev('festivalTerrein = false'); toon();
-  check('eten kost 8 munten', labels().includes('Koop festivaleten (8 munten)'), labels().slice(0, 100));
-  check('water kost 4 munten', labels().includes('Koop water (4 munten)'));
+  check('eten kost 12 munten', labels().includes('Koop festivaleten (12 munten)'), labels().slice(0, 100));
+  check('water kost 6 munten', labels().includes('Koop water (6 munten)'));
   ev("buttons.find(b=>b.label.includes('festivaleten')).action()"); toon();
-  check('eten betaald uit de munten', ev('game.festivalCoins') === 4, String(ev('game.festivalCoins')));
+  check('eten betaald uit de munten', ev('game.festivalCoins') === 6, String(ev('game.festivalCoins')));
   check('contant bleef staan', ev('game.cash') === 50, String(ev('game.cash')));
   ev("buttons.find(b=>b.label.includes('Koop water')).action()"); toon();
   check('water betaald uit de munten', ev('game.festivalCoins') === 0);
@@ -73,9 +73,9 @@ const check = (naam, ok, extra = '') => {
 
   // 4. Wie zonder munten komt kan opruimen voor munten in plaats van euro's.
   ev("game.festivalCoins = 0; game.festivalWorkDone = false; game.festivalSupplies.food = false"); toon();
-  check('opruimen levert munten op', labels().includes('Help opruimen (+12 munten)'), labels().slice(0, 100));
+  check('opruimen levert munten op', labels().includes('Help opruimen (+10 munten)'), labels().slice(0, 100));
   ev("buttons.find(b=>b.label.includes('Help opruimen')).action()"); toon();
-  check('twaalf munten verdiend', ev('game.festivalCoins') === 12, String(ev('game.festivalCoins')));
+  check('tien munten verdiend', ev('game.festivalCoins') === 10, String(ev('game.festivalCoins')));
   check('geen euro\'s bijgekregen', ev('game.cash') === 50, String(ev('game.cash')));
 
   // 5. Een oud savebestand zonder het veld blijft geldig.

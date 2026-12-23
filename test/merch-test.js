@@ -43,17 +43,17 @@ const check = (naam, ok, extra = '') => {
 
   // 1. Zonder muntjes staat de prijs in de knop en gebeurt er niets.
   ev("game.festivalCoins = 2"); toon();
-  check('de kraam staat op het terrein', labels().includes('Koren-shirt (12 munten) · eerst munten'), labels().slice(0, 120));
+  check('de kraam staat op het terrein', labels().includes('Koren-shirt (16 munten) · eerst munten'), labels().slice(0, 120));
   ev("buttons.find(b=>b.label.includes('Koren-shirt')).action()"); toon();
   check('zonder munten geen shirt', ev("game.favors.has('reward:koren-shirt')") === false);
   check('zonder munten niets betaald', ev('game.festivalCoins') === 2);
 
-  // 2. Met muntjes: €6 eraf, shirt erbij.
+  // 2. Met muntjes: 16 munten (€8) eraf, shirt erbij.
   ev("game.festivalCoins = 20"); toon();
-  check('met munten heet de knop anders', labels().includes('Koop een Koren-shirt bij het kraampje (12 munten)'));
+  check('met munten heet de knop anders', labels().includes('Koop een Koren-shirt bij het kraampje (16 munten)'));
   ev("buttons.find(b=>b.label.includes('Koren-shirt')).action()"); toon();
   check('shirt gekocht', ev("game.favors.has('reward:koren-shirt')") === true);
-  check('12 munten betaald', ev('game.festivalCoins') === 8, String(ev('game.festivalCoins')));
+  check('16 munten betaald', ev('game.festivalCoins') === 4, String(ev('game.festivalCoins')));
   check('maar één keer', labels().includes('Koren-shirt') === false);
 
   // 3. Het shirt staat in de rugzak.

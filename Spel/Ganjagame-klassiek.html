@@ -32,8 +32,8 @@ body.speech-ui main{position:relative!important;height:100dvh!important}
 body.speech-ui main>.scene{position:absolute!important;inset:0 0 var(--scene-dock) 0!important;width:100%!important;height:auto!important;min-height:0!important;flex:none!important}
 body.speech-ui main>#dialogue,body.speech-ui main>#wieltjePanel{position:absolute!important;left:0!important;right:0!important;top:auto!important;bottom:0!important;transform:none!important;width:100%!important;height:var(--scene-dock)!important;min-height:0!important;max-height:var(--scene-dock)!important;flex:none!important;box-sizing:border-box!important;overflow-y:auto!important}
 @media(max-height:500px){:root{--scene-dock:110px}}
-html:lang(ja) body,html:lang(ja) button,html:lang(ja) select{font-family:"Yu Gothic","Hiragino Kaku Gothic ProN","Noto Sans CJK JP",Meiryo,system-ui,sans-serif;line-height:1.55}html:lang(ja) #storyText,html:lang(ja) #wieltjePanel{overflow-wrap:anywhere;word-break:normal}</style><script src="game-language-data.js?v=10"></script><script src="game-language-ja.js?v=7"></script>
-<script src="game-language-ar.js?v=1"></script><script src="game-language.js?v=13"></script></head><body><main><canvas id="game" width="1920" height="1080" aria-hidden="true"></canvas><div class="scene"><img id="sceneArt" alt=""><div class="scene-label"><h1 id="sceneTitle"></h1><span id="sceneSubtitle"></span></div></div><section id="dialogue" aria-label="Verhaal en keuzes"><h2 id="storyTitle"></h2><div id="storyText"></div><div id="classicChoices" aria-label="Keuzes"></div><div id="classicLog" role="status"></div></section></main><details id="tools"><summary>Menu</summary><nav class="savebar" aria-label="Spelmenu"><button onclick="classicFullscreen()">Volledig scherm</button><button onclick="const i=document.getElementById('sceneArt');i.style.objectFit=i.style.objectFit==='contain'?'cover':'contain';this.textContent=i.style.objectFit==='contain'?'Beeld: hele illustratie':'Beeld: vullen'">Beeld: vullen</button><button id="soundButton" onclick="toggleMute()">Geluid: uit</button><button onclick="persistGame(true)">Opslaan</button><button onclick="loadGame()">Laden / hervatten</button><button onclick="exportSave()">Download save</button><button onclick="document.getElementById('saveInput').click()">Importeer save</button><button onclick="newGame()">Nieuwe run</button><input id="saveInput" type="file" accept=".json,application/json" hidden onchange="importSave(this)"></nav><span id="saveStatus" role="status">Automatisch opslaan na keuzes. Via Laden / hervatten ga je verder met je vorige run.</span><p id="controlHelp">1–9: keuze · 0: keuze 10 · Enter: eerste keuze · K: skills · M: geluid. De tekstbalk kan scrollen.</p></details><script>
+html:lang(ja) body,html:lang(ja) button,html:lang(ja) select{font-family:"Yu Gothic","Hiragino Kaku Gothic ProN","Noto Sans CJK JP",Meiryo,system-ui,sans-serif;line-height:1.55}html:lang(ja) #storyText,html:lang(ja) #wieltjePanel{overflow-wrap:anywhere;word-break:normal}</style><script src="game-language-data.js?v=11"></script><script src="game-language-ja.js?v=8"></script>
+<script src="game-language-ar.js?v=2"></script><script src="game-language.js?v=13"></script></head><body><main><canvas id="game" width="1920" height="1080" aria-hidden="true"></canvas><div class="scene"><img id="sceneArt" alt=""><div class="scene-label"><h1 id="sceneTitle"></h1><span id="sceneSubtitle"></span></div></div><section id="dialogue" aria-label="Verhaal en keuzes"><h2 id="storyTitle"></h2><div id="storyText"></div><div id="classicChoices" aria-label="Keuzes"></div><div id="classicLog" role="status"></div></section></main><details id="tools"><summary>Menu</summary><nav class="savebar" aria-label="Spelmenu"><button onclick="classicFullscreen()">Volledig scherm</button><button onclick="const i=document.getElementById('sceneArt');i.style.objectFit=i.style.objectFit==='contain'?'cover':'contain';this.textContent=i.style.objectFit==='contain'?'Beeld: hele illustratie':'Beeld: vullen'">Beeld: vullen</button><button id="soundButton" onclick="toggleMute()">Geluid: uit</button><button onclick="persistGame(true)">Opslaan</button><button onclick="loadGame()">Laden / hervatten</button><button onclick="exportSave()">Download save</button><button onclick="document.getElementById('saveInput').click()">Importeer save</button><button onclick="newGame()">Nieuwe run</button><input id="saveInput" type="file" accept=".json,application/json" hidden onchange="importSave(this)"></nav><span id="saveStatus" role="status">Automatisch opslaan na keuzes. Via Laden / hervatten ga je verder met je vorige run.</span><p id="controlHelp">1–9: keuze · 0: keuze 10 · Enter: eerste keuze · K: skills · M: geluid. De tekstbalk kan scrollen.</p></details><script>
 
 "use strict";
 
@@ -693,6 +693,14 @@ function buildTrust(name,amount) {
 function endWeek() {
   if(game.rentPaidWeek===game.week) game.log="Huur was al betaald. Een week verder.";
   else if(!payRent()){game.debt+=huur();game.log=`Onbetaalde weekhuur: schuld +€${huur()}.`;}
+  // Leningen van cast-leden: de helft van wat je gaf, komt deze week terug.
+  const leningen=[...game.favors].filter(f=>f.startsWith('leent:'));
+  if(leningen.length){
+    let terug=0;
+    for(const l of leningen){ terug+=Number(l.split(':')[2])||0; game.favors.delete(l); }
+    game.cash+=terug;
+    game.log += ` ${leningen.map(l=>l.split(':')[1]).join(' en ')} betaalt je €${terug} terug.`;
+  }
   game.week++;game.visited.clear();
   // Hardcore (§2): week 6 is de laatste. Wie er dan niet staat, haalt het festival niet meer.
   if(game.mode==='hardcore' && game.week>HARDCORE_DEADLINE && !game.favors.has('na-festival')){
@@ -846,13 +854,17 @@ function renderHub() {
     storyPanel(`${naam} klopt aan`,[
       regel?regel[2]:`${naam} vraagt om €${bedrag}.`,
       `Je hebt €${game.cash} contant en €${game.pot} in de spaarpot.`,
-      'De stille weegschaal onthoudt wie je hielp. Wie je laat staan, onthoudt het ook.'
+      'De stille weegschaal onthoudt wie je hielp. Wie je laat staan, onthoudt het ook.',
+      'Helpen hoef je niet arm te maken: wat je leent, komt voor de helft terug.'
     ]);
     button(`Betaal €${bedrag}`,()=>{
       if(game.cash<bedrag){toast('Niet genoeg contant geld.');return;}
       game.cash-=bedrag;game.favors.delete(verzoek);
       buildTrust(naam,2);
-      game.log=`Je gaf ${naam} €${bedrag}. Vertrouwen groeit.`;
+      // Een verzoek is een lening, geen gift: de helft komt volgende week terug.
+      const terug=Math.floor(bedrag/2);
+      if(terug>0) game.favors.add(`leent:${naam}:${terug}`);
+      game.log=`Je gaf ${naam} €${bedrag}. Vertrouwen groeit.`+(terug>0?` Volgende week krijg je €${terug} terug.`:'');
       setScreen('hub');
     },600,170,330,50,C.gold);
     button('Weiger',()=>{
@@ -951,12 +963,14 @@ function renderSpot() {
     }
     setScreen("hub");
   }, 600, 144, 330, 50, C.green);
-  button("Kleine deal (DC 12, €10–55)", () => {
+  // De deal: €60 bij succes, niets bij mislukken. Klussen zijn zeker maar vlak; de deal
+  // is evenveel waard gemiddeld en heeft de hoge uitschieter.
+  button("Kleine deal (DC 12, €60 of niets)", () => {
     useSpot(s);
     const dealOK=skillCheck("S","talk",12,"Kleine deal");
     const checkText=game.log;
-    game.cash+=dealOK?55:10;
-    game.log=checkText+` Opbrengst: €${dealOK?55:10}.`;
+    game.cash+=dealOK?60:0;
+    game.log=checkText+(dealOK?` Opbrengst: €60.`:` Opbrengst: niets. De inleg is weg.`);
     game.log += " Een transactie bouwt geen vertrouwen op.";
     if (s.id === "street") {
       game.log += " De straat voelde niet veilig.";
@@ -1313,6 +1327,12 @@ function renderStrand() {
   },600,234,330,52,C.cyan);
 }
 
+// De economie van het terrein: 2 munten = €1. Eten en water samen (18) is precies één
+// opruimbeurt (10) plus één keer wisselen (€5 → 10). Zo zijn de munten een eigen
+// mini-economie en geen sfeerartikel: je moet werken én wisselen, of diep in je zak.
+const MUNT = { eten: 12, water: 6, shirt: 16, inleg: 6, winst: 18, opruimen: 10 };
+const SMOKKEL_BOETE = 8; // cash, geen munten: smokkelen moet iets kosten als het misgaat
+const WISSEL = { euro: 5, munten: 10 };
 let festivalTerrein = false; // presentatie: welke kant van het festival je bekijkt (geen save-veld)
 function renderFestival() {
   background("festival"); header("Zandhoek · het festival", "Ticket gekocht · de kust is dichtbij");
@@ -1365,20 +1385,23 @@ function renderFestival() {
       rij++;
     }
     if (rij % 2 === 1) y += 34;
-    button(game.festivalSupplies.food ? "Eten geregeld ✓" : game.festivalCoins<8 && !game.festivalWorkDone ? "Help opruimen (+12 munten)" : "Koop festivaleten (8 munten)", () => {
-      if(!game.festivalSupplies.food && game.festivalCoins<8 && !game.festivalWorkDone){game.festivalCoins+=12;game.festivalWorkDone=true;game.log="Campingklus: +12 munten voor eten en water.";render();return;}
-      if (game.festivalSupplies.food) return;
-      if (game.festivalCoins < 8) { toast("Niet genoeg munten. Wissel bij de poort."); return; }
-      game.festivalCoins -= 8; game.festivalSupplies.food = true; game.log = "Eten geregeld. Het was beter dan het eruitzag.";
+    const campingklus = () => {
+      game.festivalCoins += MUNT.opruimen; game.festivalWorkDone = true;
+      game.log = `Campingklus: ${MUNT.opruimen} munten. Eten en water samen kosten ${MUNT.eten + MUNT.water}; de rest wissel je bij de poort.`;
       render();
-    }, 600, y, 330, 30, C.gold); y += 34;
-    button(game.festivalSupplies.water ? "Water geregeld ✓" : !game.festivalWorkDone && game.festivalCoins<4 && game.festivalSupplies.food ? "Help opruimen (+12 munten)" : "Koop water (4 munten)", () => {
-      if(!game.festivalSupplies.water && game.festivalCoins<4 && !game.festivalWorkDone){game.festivalCoins+=12;game.festivalWorkDone=true;game.log="Campingklus: +12 munten voor eten en water.";render();return;}
-      if (game.festivalSupplies.water) return;
-      if (game.festivalCoins < 4) { toast("Niet genoeg munten. Wissel bij de poort."); return; }
-      game.festivalCoins -= 4; game.festivalSupplies.water = true; game.log = "Water geregeld. Goed plan.";
+    };
+    const kopen = (soort, prijs, regel, kleur) => button(
+      game.festivalSupplies[soort] ? (soort === "food" ? "Eten geregeld ✓" : "Water geregeld ✓")
+        : !game.festivalWorkDone && game.festivalCoins < prijs ? `Help opruimen (+${MUNT.opruimen} munten)`
+        : `${soort === "food" ? "Koop festivaleten" : "Koop water"} (${prijs} munten)`, () => {
+      if (game.festivalSupplies[soort]) return;
+      if (!game.festivalWorkDone && game.festivalCoins < prijs) { campingklus(); return; }
+      if (game.festivalCoins < prijs) { toast("Niet genoeg munten. Wissel bij de poort."); return; }
+      game.festivalCoins -= prijs; game.festivalSupplies[soort] = true; game.log = regel;
       render();
-    }, 600, y, 330, 30, C.cyan); y += 34;
+    }, 600, y, 330, 30, kleur);
+    kopen("food", MUNT.eten, "Eten geregeld. Het was beter dan het eruitzag.", C.gold); y += 34;
+    kopen("water", MUNT.water, "Water geregeld. Goed plan.", C.cyan); y += 34;
     button(game.festivalSupplies.rest ? "Rust genomen ✓" : `Rust (${game.festivalRest}/${game.journey?.restNeeded||1})`, () => {
       game.festivalRest++;
       game.festivalSupplies.rest = game.festivalRest >= (game.journey?.restNeeded||1);
@@ -1421,16 +1444,16 @@ function renderFestival() {
     }, 600, y, 330, 30, C.purple); y += 34;
   } else {
     // §9 festivalmunten: op het terrein betaal je met munten, niet met euro's.
-    button(game.cash >= 5 ? "Wissel €5 om voor 10 muntjes" : "Munten wisselen · eerst €5", () => {
-      if (game.cash < 5) { toast("Niet genoeg contant."); return; }
-      game.cash -= 5; game.festivalCoins += 10;
+    button(game.cash >= WISSEL.euro ? `Wissel €${WISSEL.euro} om voor ${WISSEL.munten} muntjes` : `Munten wisselen · eerst €${WISSEL.euro}`, () => {
+      if (game.cash < WISSEL.euro) { toast("Niet genoeg contant."); return; }
+      game.cash -= WISSEL.euro; game.festivalCoins += WISSEL.munten;
       game.log = "Bij de poort wissel je een briefje om. Tien festivalmunten, die je nergens anders uitgeeft.";
       toast("+10 munten");
       render();
     }, 600, y, 330, 30, C.gold); y += 34;
-    if (game.festivalCoins >= 10) {
-      button("Wissel 10 muntjes terug voor €5", () => {
-        game.festivalCoins -= 10; game.cash += 5;
+    if (game.festivalCoins >= WISSEL.munten) {
+      button(`Wissel ${WISSEL.munten} muntjes terug voor €${WISSEL.euro}`, () => {
+        game.festivalCoins -= WISSEL.munten; game.cash += WISSEL.euro;
         game.log = "Je levert een handje munten in bij de poort. Vijf euro, netjes terug.";
         toast("€5 terug");
         render();
@@ -1446,28 +1469,28 @@ function renderFestival() {
           toast("Langs de security");
         } else {
           game.favors.add("smokkel-gepakt");
-          game.cash = Math.max(0, game.cash - 3);
-          game.log += " De beveiliger houdt je tegen, haalt het zakje eruit en wijst naar de uitgang. Je staat weer buiten de hekken, €3 lichter.";
+          game.cash = Math.max(0, game.cash - SMOKKEL_BOETE);
+          game.log += ` De beveiliger houdt je tegen, haalt het zakje eruit, schrijft een bon uit en wijst naar de uitgang. Je staat weer buiten de hekken, €${SMOKKEL_BOETE} lichter.`;
           toast("Eruit gezet");
         }
         render();
       }, 600, y, 330, 30, C.purple); y += 34;
     }
     // De rookwedstrijd: klein geld, veel eer. Eén keer per festival.
-    const inleg = game.favors.has("smokkel-binnen") ? 0 : 6;
+    const inleg = game.favors.has("smokkel-binnen") ? 0 : MUNT.inleg;
     if (!game.favors.has("rookwedstrijd")) {
       button(inleg === 0
         ? "Doe mee aan de rookwedstrijd (eigen wiet)"
-        : game.festivalCoins >= 6 ? "Doe mee aan de rookwedstrijd (6 munten)" : "Rookwedstrijd · eerst 6 munten", () => {
+        : game.festivalCoins >= MUNT.inleg ? `Doe mee aan de rookwedstrijd (${MUNT.inleg} munten)` : `Rookwedstrijd · eerst ${MUNT.inleg} munten`, () => {
         if (game.festivalCoins < inleg) { toast("Niet genoeg munten. Wissel bij de poort."); return; }
         game.festivalCoins -= inleg;
         game.favors.add("rookwedstrijd");
         const ok = skillCheck("D", "hands", 12, "de rookwedstrijd");
         if (ok) {
-          game.festivalCoins += 18;
+          game.festivalCoins += MUNT.winst;
           game.favors.add("rookwedstrijd-gewonnen");
-          game.log += " De jury houdt jouw joint omhoog: strak, recht, geen kreukels. Prijs: 18 munten.";
-          toast("Rookwedstrijd gewonnen: 18 munten");
+          game.log += ` De jury houdt jouw joint omhoog: strak, recht, geen kreukels. Prijs: ${MUNT.winst} munten.`;
+          toast(`Rookwedstrijd gewonnen: ${MUNT.winst} munten`);
         } else {
           game.log += " Je vloei scheurt op het laatste moment. De jury knikt meelevend.";
         }
@@ -1476,11 +1499,11 @@ function renderFestival() {
     }
     // §9 merch: een shirt van de eindband, en het gaat mee naar huis in je rugzak.
     if (!game.favors.has("reward:koren-shirt")) {
-      button(game.festivalCoins >= 12 ? "Koop een Koren-shirt bij het kraampje (12 munten)" : "Koren-shirt (12 munten) · eerst munten", () => {
-        if (game.festivalCoins < 12) { toast("Niet genoeg munten. Wissel bij de poort."); return; }
-        game.festivalCoins -= 12;
+      button(game.festivalCoins >= MUNT.shirt ? `Koop een Koren-shirt bij het kraampje (${MUNT.shirt} munten)` : `Koren-shirt (${MUNT.shirt} munten) · eerst munten`, () => {
+        if (game.festivalCoins < MUNT.shirt) { toast("Niet genoeg munten. Wissel bij de poort."); return; }
+        game.festivalCoins -= MUNT.shirt;
         game.favors.add("reward:koren-shirt");
-        game.log = "Zes euro voor een shirt met een maïskolf erop. De kraamhouder zegt dat het de laatste is. Dat zeggen ze allemaal.";
+        game.log = "Acht euro voor een shirt met een maïskolf erop. De kraamhouder zegt dat het de laatste is. Dat zeggen ze allemaal.";
         toast("Koren-shirt");
         render();
       }, 600, y, 330, 30, C.gold); y += 34;

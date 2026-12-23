@@ -1,5 +1,5 @@
 // Smokkelen en security (§9): je eigen wiet langs de poort krijgen. Lukt het, dan is de
-// rookwedstrijd gratis. Word je gepakt, dan sta je buiten de hekken met €3 minder — en is
+// rookwedstrijd gratis. Word je gepakt, dan sta je buiten de hekken met €8 minder — en is
 // er precies één weg terug, die altijd ergens uitkomt.
 const { JSDOM, VirtualConsole } = require('jsdom');
 const path = require('path');
@@ -54,13 +54,13 @@ const check = (naam, ok, extra = '') => {
   check('rookwedstrijd met eigen wiet', labels().includes('eigen wiet'), labels().slice(0, 120));
   check('geen nieuwe poging meer', labels().includes('langs de security') === false);
 
-  // 3. Gepaakt: eruit, €3 lichter, en alleen de weg terug.
+  // 3. Gepakt: eruit, €8 lichter, en alleen de weg terug.
   ev("['smokkel-binnen','smokkel-terug'].forEach(f=>game.favors.delete(f))");
   ev("game.cash = 10; window.skillCheck = () => false");
   toon();
   ev("buttons.find(b=>b.label.includes('langs de security')).action()");
   check('gepakt onthouden', ev("game.favors.has('smokkel-gepakt')") === true);
-  check('boete van €3', ev('game.cash') === 7, String(ev('game.cash')));
+  check('boete van €8', ev('game.cash') === 2, String(ev('game.cash')));
   ev("window.skillCheck = () => false");
   toon();
   check('buiten de hekken is er één knop', ev('buttons.length') === 1, labels());
