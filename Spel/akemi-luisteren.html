@@ -47,7 +47,7 @@
     <audio id="speler" controls preload="metadata" src="audio/music/akemi.mp3"></audio>
     <canvas id="golf" width="1200" height="96"></canvas>
     <div class="rij">
-      <a class="knop" href="audio/music/akemi.mp3" download>mp3 downloaden (3,1 MB)</a>
+      <a class="knop" href="audio/music/akemi.mp3" download>mp3 downloaden (4,6 MB)</a>
       <a class="knop stil" href="audio/midi/akemi.mid" download>MIDI downloaden (15 kB)</a>
     </div>
     <p class="klein" style="margin-top:.8rem">Het riedeltje boven de golf is de zanglijn —
@@ -72,11 +72,33 @@
   </section>
 
   <section>
+    <h2>Hoe "Mais — Blind" ontworpen is</h2>
+    <table>
+      <tr><th></th><td style="color:#7d8894">links Mais · rechts deze render</td></tr>
+      <tr><th>onder 125 Hz</th><td><b>46,4%</b> · <b>43,9%</b></td></tr>
+      <tr><th>20–63 Hz</th><td>24,9% · 21,0%</td></tr>
+      <tr><th>63–125 Hz</th><td>21,5% · 22,9%</td></tr>
+      <tr><th>4–8 kHz</th><td>9,7% · 10,0%</td></tr>
+      <tr><th>spectraal zwaartepunt</th><td>1276 Hz · 1334 Hz</td></tr>
+      <tr><th>crest / RMS</th><td>15,2 dB · −14,4 dBFS &nbsp;|&nbsp; 16,2 dB · −16,2 dBFS</td></tr>
+      <tr><th>stereobreedte</th><td>5,4% · 5,5%</td></tr>
+      <tr><th>laagste toon</th><td>D1 37,7 Hz (9,1%) · D1 37,7 Hz (10,1%)</td></tr>
+      <tr><th>toonsoort</th><td>D min 0,967 · D min 0,960</td></tr>
+    </table>
+    <p class="klein" style="margin-top:.9rem">Het ontwerp van Mais is: een <b>sub-octaaf
+      onder het riff</b> (D1, niet D2), bijna de helft van de energie onder 125 Hz, het
+      midden leeg (250 Hz–4 kHz samen 25%), een fel hoog als contrast, bijna mono, hard
+      gelimit (piek boven 0 dBFS) en een arrangement met een echte intro en een gat op het eind.
+      Deze render doet hetzelfde: sub-octaaf in het riff, lage shelf, 5,5% breedte en een
+      limiter, met de RMS-curve van het origineel als gain-automatisering.</p>
+  </section>
+
+  <section>
     <h2>Wat er in de MIDI zit</h2>
     <table>
       <tr><th>drums · kanaal 10</th><td>926 hits op het 1/16-grid <span class="goed">gemeten uit de drumstem</span></td></tr>
       <tr><th>bas · kanaal 2 · GM 34</th><td>139 noten <span class="goed">gemeten uit de basstem</span></td></tr>
-      <tr><th>akkoord · kanaal 3 · GM 30</th><td>258 noten, per maat een power-akkoord <span class="klad">redelijk</span></td></tr>
+      <tr><th>riff · kanaal 3 · GM 30</th><td>679 noten, drop-D palm-mute uit de tab <span class="goed">uit de tab</span></td></tr>
       <tr><th>zang · kanaal 4 · GM 85</th><td>410 noten, A2–G5 <span class="klad">klad</span></td></tr>
     </table>
     <p class="klein" style="margin-top:.9rem">GM 85 is <b>Lead 6 (voice)</b> — dezelfde
@@ -95,7 +117,8 @@
     <p class="klein" style="margin:0">
       <code>tools/muziek-scan.py</code> — tempo, tooncentrum, secties, drumgrid<br>
       <code>tools/stem-naar-midi.py</code> — per stem noten, dan een MIDI (480 tikken/kwart)<br>
-      <code>tools/midi-naar-audio.py</code> — eigen synth, mp3 128 kbit/s<br>
+      <code>tools/midi-naar-audio.py</code> — eigen synth, stereo mp3 192 kbit/s<br>
+      <code>tools/mix-vergelijk.py</code> — octaafbanden, toonhoogtes, tempo, toonsoort, crest, stereo<br>
       <code>test/midi-akemi-test.js</code> — leest de MIDI terug: sporen, kanalen, tempo, noten
     </p>
   </section>

@@ -67,6 +67,52 @@ Wat er per stem in zit (gemeten):
 | `Bass` | 139 noten, D1-F#2; rond 60 s o.a. G2/F#2. |
 | `Instruments` | akkoordbed; per maat uit te lezen. |
 
+## 3b. Hoe het Mais-nummer ontworpen is (frequentiemeting)
+
+Gemeten met `tools/mix-vergelijk.py` op beide mp3's — octaafbanden, laagste tonen,
+tempo, toonsoort, crest en stereobreedte, alles met dezelfde formule.
+
+**Mais (Blind):** 4.23 min, RMS −14,4 dBFS, **piek +0,8 dBFS** (het master klipt tegen
+de limiter), crest 15,2 dB, spectraal zwaartepunt 1276 Hz, stereobreedte **5,4%**
+(dus bijna mono), tempo-autocorrelatie 191,4 bpm = 2 × 95,7, toonsoort **D min 0,967**.
+
+| band | aandeel | wat het doet |
+|---|---|---|
+| 20-63 Hz | **24,9%** | de sublaag onder de gitaar |
+| 63-125 Hz | **21,5%** | body van gitaar en bas |
+| 125-250 Hz | 10,8% | rif-fundamenten |
+| 250-500 Hz | 7,5% | — |
+| 500-1000 Hz | 6,1% | — |
+| 1000-2000 Hz | 5,7% | — |
+| 2000-4000 Hz | 6,0% | — |
+| 4000-8000 Hz | **9,7%** | bijt van snare en bekken |
+| 8000-11025 Hz | 6,7% | lucht |
+
+Laagste tonen met aandeel: **D1 37,7 Hz (9,1%)**, D2 75,4 (4,0%), A2 110,4 (2,4%),
+C2 64,6 (2,2%), A1 53,8 (2,0%), F#2 94,2, G2 99,6, D3 145,3.
+
+Daaruit valt het ontwerp af te lezen:
+
+1. **Een sub-octaaf onder het riff.** De grondtoon is niet D2 (73,4 Hz) maar **D1 op
+   37,7 Hz**, en die is met 9,1% het sterkste enkele onderdeel van de mix. Dat is een
+   laag dat je niet op een gitaar speelt: dat is een aparte sublaag (bas-synth of
+   octaver) onder de drop-D-gitaar.
+2. **Bijna de helft van alle energie zit onder 125 Hz** (46,4%). Het nummer is op het
+   laag gebouwd; de rest is detail.
+3. **Het midden is leeg gemaakt.** 250 Hz tot 4 kHz samen is maar 25%. Zo blijft er
+   ruimte voor de stem en klinkt het laag niet modderig.
+4. **Een fel hoog als contrast:** 4-8 kHz is 9,7%, bijna evenveel als 125-250 Hz. Dat
+   is de snare/bekkenbijt die het doffe laag compenseert.
+5. **Bijna mono.** 5,4% zij-signaal: breed genoeg om niet plat te klinken, smal genoeg
+   om het laag bij elkaar te houden.
+6. **Gelimit, niet gelijkmatig.** Piek boven 0 dBFS met een crest van 15,2 dB: hard
+   mastering, maar met ruimte voor de secties. De RMS-curve per 10 s laat de vorm zien:
+   −36 −18 −24 −16 −24 in de eerste 50 s (intro die twee keer opbouwt en terugzakt),
+   daarna stabiel −12 tot −14, en op 230-250 s een **drop-out** naar −21/−19.
+
+Dat is het recept: sub-octaaf, laag zwaar, midden leeg, hoog fel, mono, hard gelimit,
+en een arrangement met een echte intro en een gat op het eind.
+
 ## 4. Wat ik wel en niet kan meten
 
 **Wel:** tempo en grid, tooncentrum, sectiegrenzen, bassnoten per tel, drumgrid per 1/8,
@@ -104,17 +150,27 @@ in drop D (tab: E B G D A D, 108 bpm), en een akkoordenschema krijgt dat nooit. 
 gitaarspoor komt nu uit die tab: 10 maten cyclus, noten op een 1/16-grid, elke noot
 onder de 50 met een kwint erbij (drop-D-powerakkoord), lengte 55 tikken = palm-mute.
 
-Vergelijking met het Mais-nummer (gemeten op de mp3's, zelfde maatstaf):
+Vergelijking met het Mais-nummer, met dezelfde maatstaf (`tools/mix-vergelijk.py`):
 
-| | Mais (Blind-cover) | Akemi, eerste versie | Akemi, nu |
+| | Mais (Blind) | Akemi v1 (akkoorden) | Akemi nu (riff) |
 |---|---|---|---|
-| aandeel onder 120 Hz | 42,1% | 25,2% | **39,4%** |
-| spectraal zwaartepunt | 1335 Hz | 1203 Hz | 1181 Hz |
-| crestfactor | 15,4 dB | 14,5 dB | 13,4 dB |
-| RMS | −14,4 dBFS | −15,6 dBFS | −14,1 dBFS |
+| aandeel onder 125 Hz | 46,4% | 30,6% | **43,9%** |
+| waarvan 20-63 Hz | 24,9% | 19,3% | 21,0% |
+| spectraal zwaartepunt | 1276 Hz | 1203 Hz | 1334 Hz |
+| crestfactor | 15,2 dB | 14,5 dB | 16,2 dB |
+| RMS | −14,4 dBFS | −15,6 dBFS | −16,2 dBFS |
+| stereobreedte | 5,4% | 0% | **5,5%** |
+| toonsoort | D min 0,967 | D min | D min 0,960 |
 
 Het laag zat er dus niet in: dat kwam door akkoorden in het middenregister in plaats van
-een riff op de lage D. Wat er nog niet klopt is het **ritme** van het riff: de noten
+een riff op de lage D. De bandverdeling loopt nu per octaaf binnen een paar procent van
+Mais (21,0/22,9/10,3/9,3/6,1/5,0/6,0/10,0/6,9 tegen 24,9/21,5/10,8/7,5/6,1/5,7/6,0/9,7/6,7).
+Om dat te halen doet de render nu hetzelfde als het origineel: **sub-octaaf in het riff**,
+lage shelf erbij, 180 Hz eraf, hoog boven 7 kHz iets getemperd, **5,5% stereobreedte**
+via een Haas-vertraging van 11 ms, en een **zachte limiter** die de crest naar ~16 dB
+brengt. Met `--vorm google_drive/akemi.m4a` volgt de gain-automatisering de RMS-curve van
+het origineel, zodat de intro zacht blijft en er op het eind ruimte valt — hetzelfde
+arrangement als Mais. Wat er nog niet klopt is het **ritme** van het riff: de noten
 komen uit de tab, de onderlinge afstand is mijn lezing van het 1/16-grid. Een MIDI-export
 uit Guitar Pro maakt dat exact.
 
@@ -147,12 +203,15 @@ Die laatste is het punt: de zang van Mais is een *niet-talige* synthstem. Een br
 een formantbank geeft klinkers zonder woorden - dezelfde stemsoort, geen imitatie van
 een echte zangeres.
 
-Gemeten op de render: duur 194,4 s, piek 0,88, RMS -15,6 dBFS, spectraal zwaartepunt
-1032 Hz (het origineel 1804 Hz - de render is donkerder, er zit geen bekkenwash in).
-De energie-envelope van de render volgt die van de originele mix met **correlatie 0,76**,
-dus de secties en het ritme zitten op de goede plek.
+Gemeten op de render (nu): duur 193,5 s, RMS −16,2 dBFS, piek 0,0 dBFS, crest 16,2 dB,
+spectraal zwaartepunt 1334 Hz (Mais 1276), stereobreedte 5,5% (Mais 5,4%).
+De RMS-curve per 10 s: −40 −40 −42 −39 −36 in de intro, daarna −12 tot −16 — dezelfde
+vorm als Mais. De laagband-onsetcorrelatie met het origineel steeg van 0,38 naar **0,49**
+doordat de gain-automatisering de secties op hun plek legt; het riff-ritme zelf is nog
+steeds mijn lezing van de tab.
 
-Opnieuw: `python3 tools/midi-naar-audio.py --midi Spel/audio/midi/akemi.mid --uit Spel/audio/music/akemi.mp3`
+Opnieuw: `python3 tools/midi-naar-audio.py --midi Spel/audio/midi/akemi.mid --uit Spel/audio/music/akemi.mp3 --vorm google_drive/akemi.m4a`
+(`--mono` slaat de stereobreedte over, `--wav` schrijft wav)
 (`--zelftest` controleert de renderer op duur, niveau, clipping en of de formanten
 inderdaad bovenop liggen). De mp3 staat net als de andere muziek niet in git.
 

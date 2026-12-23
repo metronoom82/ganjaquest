@@ -188,7 +188,75 @@ def zang(noot, duur, vorige=None, sr=SR, rng=None):
 
 # ---------------------------------------------------------------- mixen
 
-def render(midi_pad, uit_pad, sr=SR, mp3=True):
+def stereobreedte(mono, sr=SR, breedte=0.055):
+    """Bijna mono, maar niet helemaal: de Mais-track meet 5,4% zij-signaal.
+    Een korte Haas-vertraging (11 ms) op het rechterkanaal geeft precies dat gevoel."""
+    vertraging = int(0.011 * sr)
+    links = mono.copy()
+    rechts = np.concatenate([np.zeros(vertraging, dtype=mono.dtype), mono[:-vertraging]])
+    rechts *= 1.04
+    # zij aandeel terugrekenen naar de gevraagde breedte
+    mid = (links + rechts) / 2
+    zij = (links - rechts) / 2
+    huidig = np.sqrt((zij ** 2).mean()) / (np.sqrt((mid ** 2).mean()) + 1e-9)
+    if huidig > 1e-9:
+        zij *= breedte / huidig
+    links = mid + zij
+    rechts = mid - zij
+    return np.clip(links, -1, 1), np.clip(rechts, -1, 1)
+
+
+def eq_tilt(x, sr=SR, laag_db=4.5, laag_hz=70, mid_omlaag_db=-2.0, mid_hz=180, hoog_db=-1.5, hoog_hz=7000):
+    """Laag erbij, laag-mid eraf: dat is het verschil tussen Mais en mijn eerste mix."""
+    n = len(x)
+    N = 1
+    while N < 2 * n:
+        N *= 2
+    S = np.fft.rfft(x, N)
+    f = np.fft.rfftfreq(N, 1 / sr)
+    laag = 1 / (1 + (f / laag_hz) ** 4)
+    mid = 1 / (1 + ((f - mid_hz) / (mid_hz * 0.8)) ** 4)
+    versterking = np.ones_like(f)
+    versterking += (10 ** (laag_db / 20) - 1) * laag
+    versterking += (10 ** (mid_omlaag_db / 20) - 1) * mid
+    hoog = 1 / (1 + (hoog_hz / np.maximum(f, 1e-6)) ** 4)
+    versterking += (10 ** (hoog_db / 20) - 1) * hoog
+    return np.fft.irfft(S * versterking, N)[:n]
+
+
+def vorm_van(pad, lengte, sr=SR, blok=0.5):
+    """RMS-envelope van een referentieopname, gladgemaakt - als gain-automatisering."""
+    x = _lees_module().laad(pad, sr)
+    h = max(1, int(blok * sr))
+    rms = np.array([np.sqrt((x[i:i + h] ** 2).mean()) for i in range(0, len(x) - h, h)])
+    db = 20 * np.log10(rms + 1e-9)
+    db = np.convolve(db, np.ones(9) / 9, 'same')
+    # naar een gain tussen 0,30 (stil) en 1,0 (vol), zodat het niveau blijft kloppen
+    onder, boven = np.percentile(db, 10), np.percentile(db, 95)
+    genormeerd = np.clip((db - onder) / max(boven - onder, 1e-6), 0, 1)
+    gain = 0.30 + 0.70 * genormeerd ** 0.8
+    tellen = np.arange(len(gain))
+    nieuw = np.linspace(0, len(gain) - 1, lengte)
+    return np.clip(np.interp(nieuw, tellen, gain), 0.02, 1.4)
+
+
+def master(x, doel_crest=15.0, sr=SR):
+    """Zachte limiter: haalt de crest naar het niveau van de referentie (Mais 15,2 dB)."""
+    piek = np.abs(x).max()
+    if piek <= 0:
+        return x
+    x = x / piek
+    for _ in range(24):
+        crest = 20 * np.log10(np.abs(x).max() / (np.sqrt((x ** 2).mean()) + 1e-12))
+        if crest <= doel_crest + 0.3:
+            break
+        aandrijving = 1.15 + 0.05 * (crest - doel_crest) * 4
+        x = np.tanh(x * aandrijving) / np.tanh(aandrijving)
+        x = x / (np.abs(x).max() + 1e-12)
+    return x
+
+
+def render(midi_pad, uit_pad, sr=SR, mp3=True, vorm_pad=None, stereo=True):
     snm = _lees_module()
     gegevens = snm.lees_midi(midi_pad)
     tpq = gegevens['tpq']
@@ -235,13 +303,29 @@ def render(midi_pad, uit_pad, sr=SR, mp3=True):
             if j > i:
                 buffer[i:j] += niveaus.get(naam, 0.3) * sig[:j - i]
 
+    buffer = eq_tilt(buffer, sr)
+    if vorm_pad:
+        g = vorm_van(vorm_pad, len(buffer), sr)
+        buffer = buffer * g
+    buffer = master(buffer)
     piek = np.abs(buffer).max()
     if piek > 0:
-        buffer = buffer / piek * 0.89
+        buffer = buffer / piek * 0.95
     buffer = np.tanh(buffer * 1.15)             # zachte begrenzing, geen clipping
     top = np.abs(buffer).max()
     if top > 0:
         buffer = buffer / top * 0.95
+    if stereo:
+        links, rechts = stereobreedte(buffer, sr)
+        data16 = np.stack([(np.clip(links, -1, 1) * 32767).astype(np.int16),
+                           (np.clip(rechts, -1, 1) * 32767).astype(np.int16)], axis=1)
+        if mp3:
+            _schrijf_mp3(data16, uit_pad, sr, stereo=True)
+        else:
+            _schrijf_wav_stereo(data16, uit_pad, sr)
+        return {'bpm': bpm, 'duur_s': round(len(data16) / sr, 1), 'noten': len(alles),
+                'piek': round(float(np.abs(buffer).max()), 3), 'uit': uit_pad,
+                'bytes': os.path.getsize(uit_pad), 'stereo': True}
     data16 = (np.clip(buffer, -1, 1) * 32767).astype(np.int16)
 
     if mp3:
@@ -257,18 +341,31 @@ def render(midi_pad, uit_pad, sr=SR, mp3=True):
             'bytes': os.path.getsize(uit_pad)}
 
 
-def _schrijf_mp3(data16, pad, sr):
+def _schrijf_wav_stereo(data16, pad, sr):
+    with wave.open(pad, 'wb') as w:
+        w.setnchannels(2)
+        w.setsampwidth(2)
+        w.setframerate(sr)
+        w.writeframes(data16.tobytes())
+
+
+def _schrijf_mp3(data16, pad, sr, stereo=False):
     import av
     container = av.open(pad, 'w', format='mp3')
     stream = container.add_stream('libmp3lame', rate=sr)
-    stream.bit_rate = 128000
-    stream.layout = 'mono'
+    stream.bit_rate = 192000 if stereo else 128000
+    stream.layout = 'stereo' if stereo else 'mono'
     frame_len = 1152
     for i in range(0, len(data16), frame_len):
         blok = data16[i:i + frame_len]
-        if len(blok) < frame_len:
-            blok = np.pad(blok, (0, frame_len - len(blok)))
-        frame = av.AudioFrame.from_ndarray(blok.reshape(1, -1), format='s16', layout='mono')
+        if stereo:
+            if len(blok) < frame_len:
+                blok = np.pad(blok, ((0, frame_len - len(blok)), (0, 0)))
+            frame = av.AudioFrame.from_ndarray(blok.reshape(1, -1), format='s16', layout='stereo')
+        else:
+            if len(blok) < frame_len:
+                blok = np.pad(blok, (0, frame_len - len(blok)))
+            frame = av.AudioFrame.from_ndarray(blok.reshape(1, -1), format='s16', layout='mono')
         frame.sample_rate = sr
         for pakket in stream.encode(frame):
             container.mux(pakket)
@@ -311,13 +408,15 @@ def main():
     ap.add_argument('--midi', default='Spel/audio/midi/akemi.mid')
     ap.add_argument('--uit', default='Spel/audio/music/akemi.mp3')
     ap.add_argument('--wav', action='store_true', help='schrijf wav in plaats van mp3')
+    ap.add_argument('--vorm', help='volg de dynamiek (RMS-envelope) van dit bestand')
+    ap.add_argument('--mono', action='store_true', help='geen stereobreedte toevoegen')
     ap.add_argument('--zelftest', action='store_true')
     a = ap.parse_args()
     if a.zelftest:
         zelftest()
         return
     os.makedirs(os.path.dirname(a.uit), exist_ok=True)
-    info = render(a.midi, a.uit, mp3=not a.wav)
+    info = render(a.midi, a.uit, mp3=not a.wav, vorm_pad=a.vorm, stereo=not a.mono)
     print(f"gerenderd {info['uit']}  {info['duur_s']}s  {info['noten']} noten  "
           f"{info['bytes']/1e6:.1f} MB  (tempo {info['bpm']} bpm)")
 
