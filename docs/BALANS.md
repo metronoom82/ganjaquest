@@ -16,7 +16,7 @@ Stand: 22 december 2026.
 | treinreis naar de kust | **€24** | de reis, `journey` |
 | je leven herstellen | max(€1.000, schuld + €15) | `renderChoice()` |
 | schuld bij de start | **€50** | `INITIAL_STATE.debt` |
-| huur | **€15 per week** | `endWeek()`; niet betaald = schuld +€15 |
+| huur | **€15 per week** (hardcore **€20**) | `huur()`, `endWeek()`; niet betaald = schuld +€15 (hardcore +€20) |
 | stadsrit Sluisdam ↔ Rotgors | **€15** | hub |
 
 ## 2. Wat je per week kunt verdienen
@@ -105,12 +105,15 @@ Je hebt per week twee avonden (het derde en het zesde bezoek), dus je moet die w
 
 ## 7. Hardcore
 
-De deadline is **week 9**. Wie dan het festival niet gehaald heeft, krijgt het
-einde van de gemiste deadline. Wie het festival wél haalde (`na-festival`) loopt
-niet meer tegen de deadline aan.
+Hardcore is geen sfeerstand maar een krappere economie: de huur is **€20** in
+plaats van €15, en de deadline is **week 6**. Wie dan het festival niet gehaald
+heeft, krijgt het einde van de gemiste deadline. Wie het festival wél haalde
+(`na-festival`) loopt niet meer tegen de deadline aan.
 
-Met ±€220 per week is €1.000 in vijf weken haalbaar, dus er zit **vier weken
-speling** in hardcore. De deadline bijt alleen bij wie weken laat liggen.
+Met €20 huur en één treinrit blijft er ±€215 per week over: €1.000 is in vijf
+weken haalbaar, dus er zit **één week speling**. Eén week laten liggen en je moet
+diezelfde week dubbel zo hard werken — en dat kan niet, want elke plek is één
+keer per week.
 
 ## 8. Wat er nu scheef staat
 
@@ -119,8 +122,8 @@ Bewust niet gefixt — dit is de lijst om later door te rekenen.
 1. ~~**De agenda drijft.**~~ **Gefixt:** de agendamomenten hangen nu aan week +
    moment in plaats van aan een vaste dag, dus de klok mag drijven zonder dat een
    event onbereikbaar wordt. De dag blijft wel in de kop staan als sfeer.
-2. **Hardcore is niet krap.** Vier weken speling op een doel van vijf weken.
-   Strenger maken kan met een deadline van week 6, of door het doel te verhogen.
+2. ~~**Hardcore is niet krap.**~~ **Gefixt:** huur €20 in hardcore en de deadline
+   van week 9 naar week 6. Dat is één week speling op een doel van vijf weken.
 3. **Klussen zijn een val.** Ze zijn gegarandeerd (€36–48) maar de deal levert
    verwacht €41,5 op met 30% kans op mislukken. Alleen bij lage S is klussen
    beter; daarna is de "veilige" route altijd de mindere.

@@ -46,14 +46,19 @@ const check = (naam, ok, extra = '') => {
   ev("buttons.find(b=>b.label.includes('Speelmodus')).action()");
   check('wisselen zet hardcore', ev("game.mode") === 'hardcore', String(ev('game.mode')));
   toonIntro();
-  check('de knop vertelt de deadline', labels().includes('week 9 is de laatste'), labels().slice(0, 100));
+  check('de knop vertelt de deadline', labels().includes('week 6 is de laatste'), labels().slice(0, 100));
   ev("buttons.find(b=>b.label.includes('Speelmodus')).action()");
   check('terug naar vrijspelen', ev("game.mode") === 'vrij');
 
-  // 2. Hardcore: week 9 voorbij betekent einde.
-  ev("game.mode = 'hardcore'; game.week = 9; game.favors.delete('na-festival'); game.cash = 100; game.rentPaidWeek = 0");
+  // 2. Hardcore: week 6 voorbij betekent einde.
+  ev("game.mode = 'hardcore'; game.week = 6; game.favors.delete('na-festival'); game.cash = 100; game.rentPaidWeek = 0");
   ev("endWeek()");
-  check('na week 9 is de run voorbij', ev("game.screen") === 'endingLife', String(ev('game.screen')));
+  check('na week 6 is de run voorbij', ev("game.screen") === 'endingLife', String(ev('game.screen')));
+  // En de huur is in hardcore €20 in plaats van €15: dezelfde week, minder over.
+  check('hardcore-huur is €20', ev("game.mode='hardcore'; huur()") === 20, String(ev("huur()")));
+  check('gewone huur is €15', ev("game.mode='vrij'; huur()") === 15, String(ev("huur()")));
+  ev("game.mode='hardcore'; game.cash = 100; game.rentPaidWeek = 0; payRent()");
+  check('betalen kost €20', ev('game.cash') === 80, String(ev('game.cash')));
   check('het einde noemt de deadline', String(ev('game.ending')).includes('deadline'), String(ev('game.ending')).slice(0, 70));
 
   // 3. Vrijspelen: geen einde, je gaat gewoon door.

@@ -65,7 +65,7 @@ function inhoud() {
     }
   } catch { /* geen spots: overslaan */ }
 
-  const modus = g.mode === 'hardcore' ? 'Hardcore: week 9 is de laatste.' : 'Vrijspelen.';
+  const modus = g.mode === 'hardcore' ? 'Hardcore: week 6 is de laatste, huur €20.' : 'Vrijspelen.';
   return `
     <div class="regel">${klokTekst()} · ${g.city || ''} · ${modus}</div>
     <div class="regel">${stats}</div>

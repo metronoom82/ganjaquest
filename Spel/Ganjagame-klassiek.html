@@ -674,10 +674,15 @@ function startFestival() {
   setScreen("journey");
 }
 
+// De huur: €15 in een gewoon spel, €20 in hardcore. Hardcore is geen sfeerstand maar
+// een krappere economie: minder over per week én een eerdere deadline.
+function huur() { return game.mode==='hardcore' ? 20 : 15; }
+// Hardcore-deadline: week 6 is de laatste week waarin je het festival kunt halen.
+const HARDCORE_DEADLINE = 6;
 function payRent() {
   if(game.rentPaidWeek===game.week){toast("Deze week is de huur al betaald.");return false;}
-  if(game.cash<15){toast("Niet genoeg contant geld.");return false;}
-  game.cash-=15;game.rentPaidWeek=game.week;game.log="Huur voor deze week betaald.";return true;
+  if(game.cash<huur()){toast("Niet genoeg contant geld.");return false;}
+  game.cash-=huur();game.rentPaidWeek=game.week;game.log="Huur voor deze week betaald.";return true;
 }
 function buildTrust(name,amount) {
   if(!name)return;
@@ -687,11 +692,11 @@ function buildTrust(name,amount) {
 }
 function endWeek() {
   if(game.rentPaidWeek===game.week) game.log="Huur was al betaald. Een week verder.";
-  else if(!payRent()){game.debt+=15;game.log="Onbetaalde weekhuur: schuld +€15.";}
+  else if(!payRent()){game.debt+=huur();game.log=`Onbetaalde weekhuur: schuld +€${huur()}.`;}
   game.week++;game.visited.clear();
-  // Hardcore (§2): week 9 is de laatste. Wie er dan niet staat, haalt het festival niet meer.
-  if(game.mode==='hardcore' && game.week>9 && !game.favors.has('na-festival')){
-    game.ending = "Het festival is geweest. Jij stond er niet: de deadline was week 9 en de weken zijn op. Wat je aanleg je ook leerde, dit jaar is voorbij.";
+  // Hardcore (§2): week 6 is de laatste. Wie er dan niet staat, haalt het festival niet meer.
+  if(game.mode==='hardcore' && game.week>HARDCORE_DEADLINE && !game.favors.has('na-festival')){
+    game.ending = `Het festival is geweest. Jij stond er niet: de deadline was week ${HARDCORE_DEADLINE} en de weken zijn op. Wat je aanleg je ook leerde, dit jaar is voorbij.`;
     game.log = "Hardcore: je deadline is verstreken.";
     setScreen('endingLife');
     return;
@@ -734,10 +739,10 @@ function renderIntro() {
     "Eerst: het skatepark, midden in de nacht. Je hebt je aggressive inlines aan. Een joint gloeit in het donker."
   ], "intro");
   button("Begin de nacht", () => window.openingRitual?.open(), 600, 152);
-  button(game.mode === "hardcore" ? "Speelmodus: hardcore (week 9 is de laatste)" : "Speelmodus: vrijspelen (geen deadline)", () => {
+  button(game.mode === "hardcore" ? `Speelmodus: hardcore (week ${HARDCORE_DEADLINE} is de laatste)` : "Speelmodus: vrijspelen (geen deadline)", () => {
     game.mode = game.mode === "hardcore" ? "vrij" : "hardcore";
     game.log = game.mode === "hardcore"
-      ? "Hardcore: het festival is in week 9. Ben je er dan niet, dan is het voorbij."
+      ? `Hardcore: het festival is in week ${HARDCORE_DEADLINE} en de huur is €20 in plaats van €15. Ben je er dan niet, dan is het voorbij.`
       : "Vrijspelen: geen deadline. De schuld tikt wel door.";
     render();
   }, 600, 215, 330, 48, game.mode === "hardcore" ? C.red : C.purple);
@@ -862,7 +867,7 @@ function renderHub() {
   background("city"); header(game.city, `Week ${game.week} · dag ${klok().dag} · ${klok().moment} · ${game.city}`);
   panel(28, 123, 530, 385, "De telefoon");
   text(`€${game.cash} bij je  ·  €${game.pot} in de spaarpot`, 50, 166, 15, C.green, "bold");
-  text(`Schuld €${game.debt}  ·  Huur €15/week`, 50, 196, 13, game.debt ? C.red : C.dim);
+  text(`Schuld €${game.debt}  ·  Huur €${huur()}/week`, 50, 196, 13, game.debt ? C.red : C.dim);
   wrap(`Contacten: ${Array.from(game.contacts).join(", ") || "nog niemand"}`, 50, 224, 450, 12, C.cyan, 16);
   rect(50, 263, 475, 1, C.edge);
   wrap("Elke plek één keer per week. Werk of doe een kleine, abstracte deal; deze prototype simuleert geen echte verkoopmethodes.", 50, 281, 450, 12, C.muted, 18);
@@ -876,7 +881,7 @@ function renderHub() {
   if (canStartFestival()) {
     wrap(game.city === "Sluisdam" ? "Je hebt €1.000 bij elkaar. Bekijk thuis je toekomst." : "Spaardoel bereikt. Reis terug naar Sluisdam om thuis te kiezen.", 50, 393, 450, 12, C.gold, 18);
   } else {
-    wrap(`Nog €${1000 - totalMoney()} tot het spaardoel.${game.mode === "hardcore" ? " Hardcore: week 9 is de laatste." : ""} Besparen kan, maar de week tikt door.`, 50, 393, 450, 12, C.cream, 18);
+    wrap(`Nog €${1000 - totalMoney()} tot het spaardoel.${game.mode === "hardcore" ? ` Hardcore: week ${HARDCORE_DEADLINE} is de laatste.` : ""} Besparen kan, maar de week tikt door.`, 50, 393, 450, 12, C.cream, 18);
   }
 
   let y = 119;
@@ -1041,7 +1046,7 @@ function renderHomeMoney() {
     game.cash -= 100; game.pot += 100; game.log = "€100 veilig in de spaarpot.";
     render();
   }, 600, 209);
-  button(game.rentPaidWeek===game.week ? "Huur al betaald ✓" : "Betaal €15 huur", () => {
+  button(game.rentPaidWeek===game.week ? "Huur al betaald ✓" : `Betaal €${huur()} huur`, () => {
     payRent();
     render();
   }, 600, 270, 330, 48, C.amber);
@@ -1643,7 +1648,7 @@ function updateMobileReader() {
     Object.entries(SKILLS).forEach(([id,v])=>add('p',`${v.name}: ${game.skills.has(id)?'geleerd':`${game.practice[id]||0}/${v.need}`} — ${v.desc}`));
   } else {
     add('p',`Contacten: ${[...game.contacts].join(', ')}`);
-    add('p',`Spaardoel: €1.000. Huur deze week: ${game.rentPaidWeek===game.week?'betaald':'nog €15'}. Elke locatie één hoofdactie per week.`);
+    add('p',`Spaardoel: €1.000. Huur deze week: ${game.rentPaidWeek===game.week?'betaald':`nog €${huur()}`}. Elke locatie één hoofdactie per week.`);
   }
   const log=add('p',game.log);log.className='reader-log';
   const choices=[...buttons];
