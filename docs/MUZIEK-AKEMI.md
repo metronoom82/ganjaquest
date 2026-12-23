@@ -52,6 +52,21 @@ laag, en een lange boog (rustig tot 80 s, dan vol, terug, dan het laatste derde 
 De eerste 40 s geven een dubbelzinnig tempo (71,8 = 1,5 × 107,7) — dat leest als een
 half-time of vrij intro, niet als een andere maatsoort.
 
+## 3b. De stems
+
+In Drive-map `download_stems`: `Vocals.wav`, `Drums.wav`, `Bass.wav`, `Instruments.wav`
+(elk 16-bit 44,1 kHz stereo, 33,6 MB) plus `Original.wav` (2,4 MB). Hier staan ze als
+mono 22,05 kHz in `google_drive/` (8,4 MB per stuk, die map staat in `.gitignore`).
+
+Wat er per stem in zit (gemeten):
+
+| stem | wat de meting laat zien |
+|---|---|
+| `Vocals` | stil tot ~7,5 s (korte frase), dan stil tot 42 s, daarna vrijwel doorlopend tot ~180 s. Sterk bewerkt: de spectraalpieken staan in een kam met ~35 Hz afstand en er staan octaven boven elkaar, dus de zanglijn is gedubbeld/bewerkt. Bereik A2-G5. |
+| `Drums` | kale drumpartij, 926 hits op het 1/16-grid; kick 248, snare 288, hat 411 (gemeten met een absolute vloer, anders triggert de ruis). |
+| `Bass` | 139 noten, D1-F#2; rond 60 s o.a. G2/F#2. |
+| `Instruments` | akkoordbed; per maat uit te lezen. |
+
 ## 4. Wat ik wel en niet kan meten
 
 **Wel:** tempo en grid, tooncentrum, sectiegrenzen, bassnoten per tel, drumgrid per 1/8,
@@ -67,29 +82,42 @@ Daarom: **een monofone bron is wel te transcriberen.** Alleen zang, alleen gitaa
 een fluitmelodie los opgenomen geeft een betrouwbare notenlijst — dat is precies wat
 een audio-naar-MIDI-tool ook nodig heeft.
 
-## 5. De drie routes
+## 5. Wat er nu ligt
 
-### A · Jij levert de noten, ik doe de rest (zelfde route als Mais)
-Jij (of je MIDI-tool) levert de melodie of het hele arrangement als `.mid`, zoals
-Nincam toen. Ik doe: stem-patch gelijk aan Mais, kanaalindeling, toonhoogtecontrole,
-de render naar `Spel/audio/music/akemi.mp3`, registratie in `game-audio.js`, de
-Winamp-track + radiostation, de ontsluiting en de credits. Eén commit per deel, test
-per deel. **Snelst en het meest betrouwbaar.**
+`Spel/audio/midi/akemi.mid` — 14,8 kB, formaat 1, 480 tikken per kwart, tempo
+**107,56 bpm**, gemaakt met `tools/stem-naar-midi.py` uit de vier stems.
 
-### B · Ik bouw het arrangement op de meting, jij corrigeert de melodie
-Ik maak `Spel/audio/midi/akemi.mid` met de gemeten maten: 108 bpm, 86 maten, 4/4,
-drums op het gemeten grid, bas op de gemeten grondtonen, akkoorden per maat, en de
-lead op de synth-voice-patch. De melodie-track krijgt wat de meting toelaat en wordt
-daarna door jou gecorrigeerd — of blijft leeg tot je een kale take stuurt.
-**Nadeel:** het ritme en de harmonie zijn echt gemeten, de melodie is het niet.
+| spoor | kanaal | GM | inhoud | betrouwbaarheid |
+|---|---|---|---|---|
+| tempo | — | — | 107,56 bpm, 4/4 | gemeten |
+| `drums` | 10 | — | 926 hits: kick 36, snare 38, hat 42 | **goed** (kale stem, 1/16-grid) |
+| `bas` | 2 | 34 Electric Bass | 139 noten, D1-F#2 | **goed** (kale stem) |
+| `akkoord` | 3 | 30 Overdriven Guitar | 258 noten, 86 maten, per maat een power-akkoord | redelijk (chroma per maat) |
+| `zang` | 4 | **85 Lead 6 (voice)** | 410 noten, A2-G5 | **klad** — de zangstem is bewerkt, dus dit is een leidraad |
 
-### C · Jij stuurt een kale take
-Een opname met alleen de zang- of gitaarlijn (telefoon is genoeg, als er maar niets
-anders doorheen klinkt). Dan transcribeer ik die naar noten, zet ik hem op de Mais-stem
-en bouw ik het arrangement eromheen. **Beste kwaliteit zonder dat jij noten hoeft te
-typen.**
+De zanglijn staat bewust op GM 85: dat is dezelfde niet-talige synthstem als de zang in
+het Mais-nummer. "Dezelfde stem" is in MIDI-termen niets anders dan die patch.
 
-## 6. Wat er daarna nog bij hoort (alle routes)
+Akkoorden zoals gemeten, eerste maten: `D Am D Dm Am Dm Am Dm Am F Dm Am F Am F Dm`.
+
+Opnieuw maken: `python3 tools/stem-naar-midi.py --stems google_drive --uit Spel/audio/midi/akemi.mid`
+(vereist `pip install av numpy`; `--zelftest` controleert de MIDI-schrijver zelf).
+`test/midi-akemi-test.js` leest het bestand terug: kop, sporen, kanalen, tempo,
+noten zonder noot-off, en het zangbereik.
+
+## 6. Als de zanglijn exact moet worden
+
+Het arrangement staat; alleen de zanglijn is een klad. Twee routes naar een exacte lijn:
+
+**Kale take.** Een opname met alleen de zang (telefoon is genoeg, als er niets anders
+doorheen klinkt). Daar werkt de transcriptie wel betrouwbaar op — dezelfde methode,
+andere bron. Dan is de zanglijn binnen één ronde klaar.
+
+**Jouw noten.** Lever de zanglijn als `.mid` of lead sheet; ik zet hem op de Mais-patch
+en schuif hem in het arrangement. Snelst en foutloos, want dan komt er geen meting aan
+te pas.
+
+## 7. Wat er daarna nog bij hoort
 
 1. `.mid` in `Spel/audio/midi/` (klein, mag in git).
 2. Render naar mp3 → `Spel/audio/music/akemi.mp3` (staat niet in git; hoort in de
@@ -100,7 +128,12 @@ typen.**
 6. Test: `node test/load-test.js` (scripts laden), plus een check dat de track in de
    Winamp verschijnt na ontsluiting.
 
-## 7. Open punt
+## 8. Open punt
 
-Route A, B of C — en bij B: is er een kale take of een lead sheet van de melodie, of
-moet ik die als "klad" opleveren met de noten die de meting haalt?
+De instrumentale tracks zijn klaar; de zanglijn is een klad. Wie het nummer écht in het
+spel wil hebben, moet daarna nog: de MIDI renderen naar `Spel/audio/music/akemi.mp3`,
+hem in `game-audio.js` registreren (bestand + `trackTrim`), de Winamp-track en het
+radiostation toevoegen, de creditsregel zetten, en `node test/load-test.js` draaien.
+
+Voor een exacte zanglijn is één van deze twee nodig: een kale zangtake (dan is de
+transcriptie wel betrouwbaar), of de noten van de maker zelf.
