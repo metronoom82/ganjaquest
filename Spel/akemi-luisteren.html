@@ -41,6 +41,9 @@
 
   <section>
     <h2>Luisteren</h2>
+    <button id="start" class="knop" style="font-size:1rem;padding:.7rem 1.2rem;margin-bottom:.9rem">
+      ▶ Speel Akemi
+    </button>
     <audio id="speler" controls preload="metadata" src="audio/music/akemi.mp3"></audio>
     <canvas id="golf" width="1200" height="96"></canvas>
     <div class="rij">
@@ -93,6 +96,22 @@
   </section>
 </main>
 <script>
+// Afspelen: de knop doet het werk, autoplay proberen we eerst (browsers blokkeren
+// ongevraagd geluid, dus de knop blijft altijd staan).
+(() => {
+  const speler = document.getElementById('speler');
+  const knop = document.getElementById('start');
+  knop.addEventListener('click', async () => {
+    try {
+      if (speler.paused) { await speler.play(); knop.textContent = '⏸ Pauze'; }
+      else { speler.pause(); knop.textContent = '▶ Speel Akemi'; }
+    } catch (e) { knop.textContent = '▶ Speel Akemi (klik nog eens)'; }
+  });
+  speler.addEventListener('play', () => { knop.textContent = '⏸ Pauze'; });
+  speler.addEventListener('pause', () => { knop.textContent = '▶ Speel Akemi'; });
+  speler.play().catch(() => { /* geblokkeerd: de knop staat er al */ });
+})();
+
 // Golfvorm uit de mp3 zelf, zodat je ziet waar de secties zitten.
 (async () => {
   const canvas = document.getElementById('golf');

@@ -10,6 +10,7 @@ aangemaakt uit de vier stems die in Drive-map `download_stems` liggen.
 | het nummer als MIDI | `Spel/audio/midi/akemi.mid` (15 kB) | **ja** |
 | het nummer als mp3 (render) | `Spel/audio/music/akemi.mp3` (3,1 MB) | nee — net als alle muziek in de repo |
 | luisterpagina | `Spel/akemi-luisteren.html` | ja |
+| serveert die pagina op `/` | `tools/akemi-speler.py` | ja |
 | het gereedschap | `tools/stem-naar-midi.py`, `tools/midi-naar-audio.py`, `tools/muziek-scan.py` | ja |
 | de test | `test/midi-akemi-test.js` | ja |
 | de cijfers en het waarom | `docs/MUZIEK-AKEMI.md` | ja |
@@ -19,7 +20,8 @@ De mp3 staat óók in Drive, map **final assets**, als `akemi-render.mp3`:
 
 ## Luisteren
 
-1. **In de browser:** open `Spel/akemi-luisteren.html` — speler, golfvorm en de metingen.
+1. **In de preview:** `python3 tools/akemi-speler.py --port 8080` en open de poort-8080-
+   preview; de pagina komt op `/` met een ▶-knop, golfvorm en de metingen.
 2. **Lokaal:** `Spel/audio/music/akemi.mp3` in een muziekspeler.
 3. **Drive:** de link hierboven.
 4. **In je DAW:** `Spel/audio/midi/akemi.mid` importeren.
