@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ganja Quest · live playthrough met dev-specs</title>
+<style>
+  :root{color-scheme:dark;--ink:#f3ead6;--gold:#e6c782;--dim:#8f8878;--ok:#7ec98a;--fout:#e8776a;--loopt:#7fb2d6;--paneel:#14161c;--rand:#3a3730}
+  *{box-sizing:border-box}
+  body{margin:0;background:#0a0c10;color:var(--ink);font:14px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+  header{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:10px 16px;border-bottom:1px solid var(--rand);background:#10131a;position:sticky;top:0;z-index:5}
+  h1{font:500 16px/1.3 Georgia,serif;margin:0;color:var(--gold)}
+  header .spacer{flex:1}
+  button{font:13px system-ui;background:#202126;color:var(--ink);border:1px solid #57503f;padding:7px 12px;border-radius:4px;cursor:pointer}
+  button:hover:not(:disabled){border-color:var(--gold);color:var(--gold)}
+  button:disabled{opacity:.45;cursor:default}
+  button.primair{background:#2a2410;border-color:var(--gold);color:var(--gold)}
+  .chip{font:12px ui-monospace,monospace;color:var(--dim);border:1px solid var(--rand);border-radius:999px;padding:3px 10px;white-space:nowrap}
+  .chip b{color:var(--ink);font-weight:600}
+  main{display:grid;grid-template-columns:minmax(300px,420px) 1fr;gap:14px;padding:14px 16px 40px;align-items:start}
+  @media(max-width:900px){main{grid-template-columns:1fr}}
+  section{background:var(--paneel);border:1px solid var(--rand);border-radius:8px;padding:12px}
+  h2{font:600 12px/1.3 system-ui;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);margin:0 0 10px}
+  ol.specs{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+  ol.specs li{display:grid;grid-template-columns:14px 1fr;gap:8px;font-size:13px;padding:6px 8px;border-radius:6px;background:#191c23;border-left:3px solid var(--rand)}
+  ol.specs li .dot{width:10px;height:10px;border-radius:50%;background:#4a453a;margin-top:5px}
+  ol.specs li.wacht{opacity:.55}
+  ol.specs li.loopt{border-left-color:var(--loopt)} ol.specs li.loopt .dot{background:var(--loopt)}
+  ol.specs li.ok{border-left-color:var(--ok)} ol.specs li.ok .dot{background:var(--ok)}
+  ol.specs li.fout{border-left-color:var(--fout)} ol.specs li.fout .dot{background:var(--fout)}
+  ol.specs li.over{border-left-color:#5c574c}
+  ol.specs li b{display:block;font-weight:600}
+  ol.specs li small{color:var(--dim);font-size:11.5px}
+  ol.specs li em{display:block;font-style:normal;color:var(--gold);font:12px ui-monospace,monospace;margin-top:3px}
+  .frame-wrap{position:relative;background:#05070a;border:1px solid var(--rand);border-radius:6px;overflow:hidden;aspect-ratio:16/9;min-height:260px}
+  .frame-wrap iframe{width:100%;height:100%;border:0;display:block;background:#05070a}
+  .klaar{position:absolute;inset:auto 0 0 0;padding:8px 12px;background:#0f1a12e6;border-top:1px solid var(--ok);color:var(--ok);font:13px ui-monospace,monospace}
+  table{width:100%;border-collapse:collapse;font:12.5px ui-monospace,monospace;margin-top:4px}
+  th,td{text-align:right;padding:3px 6px;border-bottom:1px solid #23262e}
+  th:first-child,td:first-child{text-align:left;color:var(--dim)}
+  #log{height:230px;overflow:auto;font:12px ui-monospace,monospace;background:#0c0e13;border:1px solid var(--rand);border-radius:6px;padding:8px}
+  #log div{white-space:pre-wrap;padding:1px 0;color:#c9c3b8}
+  #log div.klus{color:#b7d6a8} #log div.huur,#log div.trein{color:#e6c782} #log div.verzoek{color:#e0a3d6}
+  #log div.doel{color:#7ec98a;font-weight:600} #log div.fout{color:#e8776a} #log div.lezen{color:#6f7d8a} #log div.keuze{color:#e6c782;font-weight:600}
+  .rij{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+  .klein{font-size:12px;color:var(--dim)}
+  select{background:#202126;color:var(--ink);border:1px solid #57503f;padding:6px;border-radius:4px;font:13px system-ui}
+</style>
+</head>
+<body>
+<header>
+  <h1>Ganja Quest · live playthrough</h1>
+  <span class="chip">week <b id="cWeek">1</b></span>
+  <span class="chip">contant <b id="cCash">€0</b></span>
+  <span class="chip">pot <b id="cPot">€0</b></span>
+  <span class="chip">schuld <b id="cDebt">€50</b></span>
+  <span class="chip">totaal <b id="cTotal">€0</b> / €1.000</span>
+  <span class="chip">scherm <b id="cScreen">–</b></span>
+  <span class="spacer"></span>
+  <select id="snelheid" aria-label="Snelheid">
+    <option value="1400">rustig · 1,4 s per klik</option>
+    <option value="700" selected>normaal · 0,7 s</option>
+    <option value="250">snel · 0,25 s</option>
+    <option value="0">direct · alles in één keer</option>
+  </select>
+  <button id="btnStart" class="primair">▶ Start de run</button>
+  <button id="btnPauze" disabled>⏸ Pauze</button>
+  <button id="btnReset" disabled>↺ Opnieuw</button>
+</header>
+
+<main>
+  <section>
+    <h2>Dev-specs · waar de test op let</h2>
+    <ol class="specs" id="specs"></ol>
+    <h2 style="margin-top:16px">Spaargeld per week</h2>
+    <table>
+      <thead><tr><th>week</th><th>contant</th><th>pot</th><th>schuld</th><th>totaal</th></tr></thead>
+      <tbody id="weken"><tr><td colspan="5" class="klein">nog geen week afgesloten</td></tr></tbody>
+    </table>
+  </section>
+
+  <section>
+    <div class="rij">
+      <span class="klein" id="status">De driver speelt het spel door op de echte knoppen te klikken — klussen, huur betalen, de trein, verzoeken, sparen tot €1.000 en dan de weegschaal.</span>
+    </div>
+    <div class="frame-wrap">
+      <iframe id="spel" src="Ganjagame-klassiek.html" title="Ganja Quest"></iframe>
+      <div class="klaar" id="klaar" hidden></div>
+    </div>
+    <h2 style="margin-top:14px">Wat de speler doet</h2>
+    <div id="log"><div class="klein">Nog niet gestart.</div></div>
+  </section>
+</main>
+
+<script src="playthrough-driver.js"></script>
+<script>
+(() => {
+  'use strict';
+  const ifr = document.getElementById('spel');
+  const el = id => document.getElementById(id);
+  const specsLijst = el('specs'), logBox = el('log'), wekenBox = el('weken');
+  const klaarBox = el('klaar');
+
+  let w = null, p = null, timer = null, bezig = false, gestart = false;
+  const specRijen = new Map();
+
+  // De spec-lijst staat direct klaar, nog voordat de run begint.
+  function bouwSpecs() {
+    specsLijst.replaceChildren();
+    for (const s of window.Playthrough.SPECS) {
+      const li = document.createElement('li');
+      li.className = 'wacht';
+      li.dataset.id = s.id;
+      li.innerHTML = '<span class="dot"></span><span><b></b><small></small><em></em></span>';
+      li.querySelector('b').textContent = s.titel;
+      li.querySelector('small').textContent = s.uitleg;
+      specsLijst.append(li);
+      specRijen.set(s.id, li);
+    }
+  }
+
+  function zetSpec(id, staat, waarde) {
+    const li = specRijen.get(id);
+    if (!li) return;
+    li.className = staat;
+    const em = li.querySelector('em');
+    em.textContent = waarde ? String(waarde) : '';
+    em.hidden = !waarde;
+  }
+
+  function kop() {
+    if (!w || !p) return;
+    const s = p.snap();
+    el('cWeek').textContent = s.week;
+    el('cCash').textContent = '€' + s.cash;
+    el('cPot').textContent = '€' + s.pot;
+    el('cDebt').textContent = '€' + s.debt;
+    el('cTotal').textContent = '€' + s.total;
+    el('cScreen').textContent = s.screen;
+    tekenWeken();
+    toonUitslag(p.toets(s));
+  }
+
+  let laatsteWeken = 0;
+  function tekenWeken() {
+    const weken = p.metingen.weken;
+    if (weken.length === laatsteWeken) return;
+    laatsteWeken = weken.length;
+    wekenBox.replaceChildren();
+    if (!weken.length) {
+      wekenBox.innerHTML = '<tr><td colspan="5" class="klein">nog geen week afgesloten</td></tr>';
+      return;
+    }
+    for (const wk of weken) {
+      const tr = document.createElement('tr');
+      tr.innerHTML = `<td>week ${wk.week}</td><td>€${wk.cash}</td><td>€${wk.pot}</td><td>€${wk.debt}</td><td><b>€${wk.totaal}</b></td>`;
+      wekenBox.append(tr);
+    }
+  }
+
+  function toonUitslag(eind) {
+    const u = eind.uitslag, m = eind.metingen;
+    const waar = {
+      start: m.start ? `week ${m.start.week} · €${m.start.cash}/€${m.start.pot}/€${m.start.debt}` : '',
+      klus: `${m.klussen.length} klussen${m.klussen.filter(k => !k.ok).length ? ` · ${m.klussen.filter(k => !k.ok).length} fout` : ''}`,
+      huur: `${m.weken.length} weken afgesloten`,
+      trein: `${m.treinen.length} ritten`,
+      deal: 'de knop staat er (deze run klust)',
+      verzoek: `${m.verzoeken.length} verzoeken betaald`,
+      doel: eind.wekenTotDoel ? `week ${eind.wekenTotDoel}` : 'nog niet',
+      weegschaal: m.festivalGekozen ? `€500 betaald · ${m.festivalGekozen.na.screen}` : 'nog niet',
+      festival: 'eigen tests',
+      einde: 'eigen tests',
+      fouten: m.vastgelopen ? `vastgelopen op ${m.vastgelopen.scherm}` : `${m.fouten.length} fouten`
+    };
+    for (const [id, ok] of Object.entries(u)) {
+      if (ok === null) { zetSpec(id, 'over', 'overgeslagen — ' + waar[id]); continue; }
+      const loopt = !ok && !eindKlaar;
+      zetSpec(id, ok ? 'ok' : loopt ? 'loopt' : 'fout', waar[id]);
+    }
+  }
+
+  function logRegels() {
+    logBox.replaceChildren();
+    const regels = p.log.slice(-120);
+    if (!regels.length) { logBox.innerHTML = '<div class="klein">Nog niets gedaan.</div>'; return; }
+    for (const r of regels) {
+      const d = document.createElement('div');
+      d.className = r.soort;
+      const t = new Date(r.t).toLocaleTimeString('nl-NL', { hour12: false });
+      d.textContent = `${t}  ${r.tekst}`;
+      logBox.append(d);
+    }
+    logBox.scrollTop = logBox.scrollHeight;
+  }
+
+  let eindKlaar = false;
+  function stapKlaar(r) {
+    if (r.klaar) {
+      eindKlaar = true;
+      stop();
+      const s = p.snap();
+      klaarBox.hidden = false;
+      klaarBox.textContent = r.klaarSoort === 'festival'
+        ? `Klaar: spaardoel gehaald in week ${p.toets().wekenTotDoel}, bewijs betaald, reis begonnen (${s.screen}/${s.stage}).`
+        : `Klaar na ${p.metingen.stappen} klikken op scherm ${s.screen}.`;
+      el('status').textContent = 'De run is klaar. De specs hiernaast zijn de eindstand.';
+      el('btnStart').disabled = true;
+      document.querySelectorAll('ol.specs li.loopt').forEach(li => { if (li.querySelector('em').textContent === '') li.className = 'wacht'; });
+    }
+    kop(); logRegels();
+    toonUitslag(p.toets());
+  }
+
+  function tik() {
+    if (!bezig || !p) return;
+    let r;
+    try { r = p.stap(); } catch (e) { p.fout('driver: ' + e.message); r = { klaar: true }; }
+    stapKlaar(r);
+    if (r.klaar) return;
+    const ms = Number(el('snelheid').value);
+    timer = setTimeout(tik, r.wacht ? Math.min(ms, 300) : ms);
+  }
+
+  function stop() { bezig = false; clearTimeout(timer); el('btnPauze').disabled = true; el('btnStart').disabled = false; }
+
+  function start() {
+    if (!w) return;
+    if (!gestart) {
+      gestart = true;
+      p = window.Playthrough.maak(w);
+      p.metingen.fouten.push(...spelFouten);
+      p.start();
+      el('btnReset').disabled = false;
+      el('status').textContent = 'De run loopt. Kijk mee: elke klik wordt hieronder gelogd, de specs links kleuren mee.';
+    }
+    eindKlaar = false;
+    klaarBox.hidden = true;
+    bezig = true;
+    el('btnPauze').disabled = false;
+    el('btnStart').disabled = true;
+    kop(); logRegels();
+    timer = setTimeout(tik, 200);
+  }
+
+  el('btnStart').onclick = start;
+  el('btnPauze').onclick = () => { stop(); el('status').textContent = 'Gepauzeerd. Druk op Start om verder te spelen.'; };
+  el('btnReset').onclick = () => { stop(); gestart = false; eindKlaar = false; laatsteWeken = 0; klaarBox.hidden = true;
+    wekenBox.innerHTML = '<tr><td colspan="5" class="klein">nog geen week afgesloten</td></tr>';
+    logBox.innerHTML = '<div class="klein">Opnieuw beginnen…</div>';
+    bouwSpecs(); el('status').textContent = 'Klaar voor een nieuwe run.'; el('btnStart').disabled = false; el('btnReset').disabled = true;
+    ifr.contentWindow.location.reload(); };
+
+  // Fouten uit het spel zelf (console) tellen mee als spec. Ruis van een canvas dat
+  // nog geen afmeting heeft (jsdom, eerste frame) is geen fout van het spel.
+  const spelFouten = [];
+  const negeren = /drawImage|InvalidStateError|Not implemented|CanvasRenderingContext2D|ResizeObserver|play\(\)/;
+  const meldFout = tekst => {
+    if (negeren.test(tekst)) return;
+    spelFouten.push(tekst);
+    if (p) p.metingen.fouten.push(tekst);
+  };
+  bouwSpecs();
+  ifr.addEventListener('load', () => {
+    w = ifr.contentWindow;
+    w.addEventListener('error', e => meldFout('error: ' + (e.message || '').slice(0, 160)));
+    w.addEventListener('unhandledrejection', e => meldFout('rejection: ' + String(e.reason).slice(0, 160)));
+    el('status').textContent = 'Spel geladen. Druk op Start.';
+    el('btnStart').disabled = false;
+  });
+})();
+</script>
+</body>
+</html>

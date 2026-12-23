@@ -49,6 +49,11 @@ staat. Het theoretische maximum is €360.
 Met huur en één treinrit eraf blijft er ±€220 per week over. Vanaf €0 naar €1.000 is dat **ongeveer vijf
 weken** — mits je elke week alle zes plekken doet.
 
+**Gemeten, niet geschat:** `test/playthrough-test.js` speelt de hele week-loop door op de
+echte knoppen en komt op **€230 per week** (na huur, trein en de betaalde verzoeken) en het
+spaardoel in **week 5**. Dat is de onderkant van de rekensom, met de zekere route (klussen)
+in plaats van de gok (de deal).
+
 ## 4. Het festival, in munten
 
 | post | munten | omgerekend |
@@ -164,3 +169,24 @@ er veranderd is en welke test het vasthoudt.
 Wie een bedrag, een DC of een deadline verandert, past deze tabel aan. De test
 `test/balans-document-test.js` controleert de belangrijkste getallen tegen de
 code, zodat het document niet losraakt van het spel.
+
+## 10. De doorloop: kijken hoe het speelt
+
+`Spel/playthrough-driver.js` is een speler in code: hij klikt de echte knoppen aan
+(klussen, huur betalen, de trein, verzoeken, sparen, de weegschaal) en meet
+onderweg de specs uit dit document. Twee harnassen gebruiken hem:
+
+| harnas | wat het doet |
+|---|---|
+| `test/playthrough-test.js` | speelt de run headless en toetst de getallen (staat in de suite) |
+| `Spel/playthrough-live.html` | hetzelfde, maar zichtbaar: het spel in een frame, de specs ernaast en elke klik in een log. Open `…/Spel/playthrough-live.html` en druk op **Start de run**. |
+
+Wat de doorloop bijhoudt: het startbedrag tegen `INITIAL_STATE`, elk klusloon tegen
+`spots[].pay`, de huur per weekwissel, de prijs van de trein, de verzoeken, de week
+waarin €1.000 gehaald wordt, en of de weegschaal het bewijs van €500 afrekent en de
+reis laat beginnen. Het festival en het eindscherm hebben eigen tests; de doorloop
+stopt bij de weegschaal.
+
+**Uitkomst (21 december 2026):** 89 klikken, €1.000 in **week 5**, €230 per week
+gemiddeld, en alle specs groen. Voor hardcore (huur €20, deadline week 6) betekent
+dat één week speling — precies zoals in §7 bedoeld.

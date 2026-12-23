@@ -919,7 +919,7 @@ function renderHub() {
     if(Math.random()<0.45)game.favors.add("city-train-chat");else game.favors.delete("city-train-chat");
     setScreen("train");
   }, 600, 419, 330, 39, C.cyan);
-  button(canStartFestival() ? "Week +1" : "Week afsluiten (huur €15)", endWeek, 600, canStartFestival() ? 458 : 463,
+  button(canStartFestival() ? "Week +1" : `Week afsluiten (huur €${huur()})`, endWeek, 600, canStartFestival() ? 458 : 463,
     canStartFestival() ? 155 : 330, 44, C.amber);
 
   if (canStartFestival() && game.city === "Sluisdam") {

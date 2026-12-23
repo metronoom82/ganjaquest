@@ -4,7 +4,7 @@ De Budmaster-bijbel (`game_bible.md`) is de spelontwerp-bron voor dezelfde werel
 uitvoert. Deze lijst legt naast elkaar wat er in de bijbel staat en wat er in het spel zit, zodat
 "vul aan" een lijst is en geen gevoel.
 
-Stand: 22 december 2026. Wat in deze ronde is bijgebouwd staat er als **nu gebouwd** bij.
+Stand: 21 december 2026. Wat in deze ronde is bijgebouwd staat er als **nu gebouwd** bij.
 
 ## Wat er staat
 
@@ -17,7 +17,7 @@ Stand: 22 december 2026. Wat in deze ronde is bijgebouwd staat er als **nu gebou
 | §3 backstage-route Graai | bij het kraakpand een route achter het doek verdienen | **nu gebouwd** — deur boven bij Lepel, joint backstage op het festival |
 | §3 beroving op straat | straatdeal kan fout gaan: helft van je contant kwijt, spaarpot veilig | **nu gebouwd** — riskante deal plus tweede check om los te komen |
 | §3 de kust | Zandhoek is de boulevard aan zee | **nu gebouwd** — eigen scherm als aankomst |
-| §4 week & tijd | één bezoek per plek per week, events op plek en tijd | deels — weeklimiet ja, getimede events nee |
+| §4 week & tijd | één bezoek per plek per week, events op plek en tijd | ja — weeklimiet (`useSpot`) en drie getimede events op week + moment |
 | §5 personages | Bikkel, Wieltje, Toeter, Duit, Lepel, Stekker, Bandje, Vlinder, Stempel, Hakkie & Beukie, Graai, Sub | ja, met één afwijking: Duit zit in het jeugdhonk en Bandje in de metalclub |
 | §6 fotolijstje | vier foto's, elk met eigen skill | ja |
 | §7 beat 1–4 | proloog, beatdown, ochtend, skatewedstrijd, het zakje | ja |
@@ -34,9 +34,9 @@ Stand: 22 december 2026. Wat in deze ronde is bijgebouwd staat er als **nu gebou
 
 | bijbel | wat er nog niet is | waarom het blijft liggen |
 |---|---|---|
-| §9 muntjes-economie | festivalmunten als eigen valuta | **nu gebouwd** — het festival heeft eigen munten (`festivalCoins`): bij de poort wissel je €5 voor 10 munten en terug, eten (8), water (4), de rookwedstrijd (6) en het shirt (12) betaal je in munten, en opruimen levert 12 munten op. Oude saves zonder het veld laden met 0 munten (`test/festivalmunten-test.js`) |
-| §9 smokkelen en security | wiet de camping op, eruit gezet worden als quest | **nu gebouwd** — één poging bij de poort (N · DC 12): lukt het, dan is de rookwedstrijd gratis; mislukt het, dan sta je buiten de hekken met €3 boete en maar één knop (terugpraten, S · DC 13, dat altijd ergens uitkomt) (`test/smokkelen-test.js`) |
-| §9 merch en de rookwedstrijd | kraampjes, joint-rollwedstrijd | **nu gebouwd** — de joint-rollwedstrijd (€3 inleg, één worp op steady hands, €9 als de joint heel blijft) en het merchkraampje: een Koren-shirt van €6 dat in je rugzak belandt en op het eindscherm terugkomt (`test/rookwedstrijd-test.js`, `test/merch-test.js`) |
+| §9 muntjes-economie | festivalmunten als eigen valuta | **nu gebouwd** — het festival heeft eigen munten (`festivalCoins`): bij de poort wissel je €5 voor 10 munten en terug, eten (12), water (6), de rookwedstrijd (6) en het shirt (16) betaal je in munten, en opruimen levert 10 munten op. Eten en water samen is precies één opruimbeurt plus één keer wisselen. Oude saves zonder het veld laden met 0 munten (`test/festivalmunten-test.js`, `test/balans-economie-test.js`) |
+| §9 smokkelen en security | wiet de camping op, eruit gezet worden als quest | **nu gebouwd** — één poging bij de poort (N · DC 12): lukt het, dan is de rookwedstrijd gratis; mislukt het, dan sta je buiten de hekken met €8 boete en maar één knop (terugpraten, S · DC 13, dat altijd ergens uitkomt) (`test/smokkelen-test.js`) |
+| §9 merch en de rookwedstrijd | kraampjes, joint-rollwedstrijd | **nu gebouwd** — de joint-rollwedstrijd (6 munten inleg, één worp op steady hands, 18 munten als de joint heel blijft) en het merchkraampje: een Koren-shirt van 16 munten dat in je rugzak belandt en op het eindscherm terugkomt (`test/rookwedstrijd-test.js`, `test/merch-test.js`) |
 | §9 cd en Winamp | de cd van het optreden in je eigen Winamp | **nu gebouwd** — de cd krijg je alleen als je zelf op het podium stond; het nummer speelt in Winamp en de cd staat in je rugzak |
 | §9 voorprogramma (Japans) | in het Japans heeft de band een voorprogramma dat je kunt ontmoeten en waar je muziek van krijgt | **nu gebouwd** — alleen zichtbaar als de taal Japans is; de demo komt in Winamp en de cassette ligt daarna in je rugzak |
 | §9 voorprogramma op het podium | het voorprogramma speelt op hetzelfde podium, met eigen personages | **nu gebouwd** — *Dreadlock Kitten*: dreadlock-kitty als zanger, twee gitaren, bas, drums en turn-tables in `Spel/voorprogramma-optreden.js`, op het doek van `koren-finale.webp` (knop in het Japans, `test/voorprogramma-band-test.js`) |
