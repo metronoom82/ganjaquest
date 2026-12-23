@@ -95,7 +95,7 @@ for (let n = 0; n < aantalSporen; n += 1) {
 }
 
 const perNaam = Object.fromEntries(sporen.map((s) => [s.naam, s]));
-for (const nodig of ['drums', 'bas', 'akkoord', 'zang']) {
+for (const nodig of ['drums', 'bas', 'riff', 'zang']) {
   if (!perNaam[nodig]) fouten.push(`spoor "${nodig}" ontbreekt`);
   else if (!perNaam[nodig].noten.length) fouten.push(`spoor "${nodig}" heeft geen noten`);
 }
@@ -104,8 +104,18 @@ if (perNaam.tempo && Math.abs(perNaam.tempo.bpm - 107.56) > 0.5) {
 }
 if (perNaam.drums && perNaam.drums.kanaal !== 9) fouten.push('drums horen op kanaal 10 (index 9)');
 if (perNaam.bas && perNaam.bas.kanaal !== 1) fouten.push('bas hoort op kanaal 2 (index 1)');
-if (perNaam.akkoord && perNaam.akkoord.kanaal !== 2) fouten.push('akkoorden horen op kanaal 3 (index 2)');
+if (perNaam.riff && perNaam.riff.kanaal !== 2) fouten.push('het riff hoort op kanaal 3 (index 2)');
 if (perNaam.zang && perNaam.zang.kanaal !== 3) fouten.push('zang hoort op kanaal 4 (index 3)');
+
+// Het riff moet in drop D op de lage snaar blijven (D2-D4 gemeten uit de tab).
+if (perNaam.riff) {
+  const noten = perNaam.riff.noten.map((x) => x.noot);
+  const laag = Math.min(...noten);
+  const hoog = Math.max(...noten);
+  if (laag > 38 || hoog > 63) fouten.push(`riffbereik ${laag}-${hoog} valt buiten 38-63 (drop D)`);
+  const teLang = perNaam.riff.noten.filter((x) => x.eind - x.start > 60);
+  if (teLang.length) fouten.push(`${teLang.length} riffnoten klinken te lang voor palm-mute`);
+}
 
 // De zanglijn moet binnen een zingbaar bereik blijven (A2-G5 gemeten).
 if (perNaam.zang) {
