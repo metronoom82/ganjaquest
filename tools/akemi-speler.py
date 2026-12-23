@@ -21,8 +21,15 @@ class Handler(SimpleHTTPRequestHandler):
     TYPES = {".mp3": "audio/mpeg", ".mid": "audio/midi", ".html": "text/html; charset=utf-8",
              ".js": "text/javascript", ".css": "text/css", ".md": "text/markdown; charset=utf-8"}
 
-    def _stuur_bestand(self, pad: Path):
+    def _stuur_bestand(self, pad: Path, basis: str = None):
         data = pad.read_bytes()
+        if basis and pad.suffix.lower() == ".html":
+            # De pagina staat op "/" maar verwijst met relatieve paden naar Spel/...
+            # zonder <base> wordt dat /audio/... en dat is 404.
+            tekst = data.decode("utf-8")
+            if "<base " not in tekst:
+                tekst = tekst.replace("<head>", f'<head>\n<base href="{basis}">', 1)
+            data = tekst.encode("utf-8")
         totaal = len(data)
         soort = self.TYPES.get(pad.suffix.lower(), "application/octet-stream")
         bereik = self.headers.get("Range", "")
@@ -52,9 +59,16 @@ class Handler(SimpleHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(data)
 
+    ALIAS = {"/akemi.mp3": "Spel/audio/music/akemi.mp3",
+             "/akemi.mid": "Spel/audio/midi/akemi.mid",
+             "/akemi": "Spel/akemi-luisteren.html"}
+
     def do_GET(self):
         if self.path in ("/", "/index.html"):
-            self._stuur_bestand(PAGINA)
+            self._stuur_bestand(PAGINA, basis="/Spel/")
+            return
+        if self.path.split("?")[0] in self.ALIAS:
+            self._stuur_bestand(WORTEL / self.ALIAS[self.path.split("?")[0]])
             return
         pad = (WORTEL / self.path.lstrip("/").split("?")[0]).resolve()
         if pad.is_file() and str(pad).startswith(str(WORTEL)):
@@ -66,6 +80,8 @@ class Handler(SimpleHTTPRequestHandler):
         pad = (WORTEL / self.path.lstrip("/").split("?")[0]).resolve()
         if self.path in ("/", "/index.html"):
             pad = PAGINA
+        if self.path.split("?")[0] in self.ALIAS:
+            pad = WORTEL / self.ALIAS[self.path.split("?")[0]]
         if pad.is_file() and str(pad).startswith(str(WORTEL)):
             self.send_response(200)
             self.send_header("Content-Type", self.TYPES.get(pad.suffix.lower(), "application/octet-stream"))

@@ -52,6 +52,11 @@
     </div>
     <p class="klein" style="margin-top:.8rem">Het riedeltje boven de golf is de zanglijn —
       een leidraad, geen transcriptie. Zie de noot onderaan.</p>
+    <p id="hulp" class="klein" style="display:none;margin-top:.8rem;color:#e3b341">
+      De speler krijgt het bestand hier niet geladen. Directe links:
+      <a href="/akemi.mp3">mp3</a> · <a href="/akemi.mid">MIDI</a>
+      — of open <code>Spel/akemi-luisteren.html</code> rechtstreeks vanaf schijf.
+    </p>
   </section>
 
   <section>
@@ -110,6 +115,9 @@
   speler.addEventListener('play', () => { knop.textContent = '⏸ Pauze'; });
   speler.addEventListener('pause', () => { knop.textContent = '▶ Speel Akemi'; });
   speler.play().catch(() => { /* geblokkeerd: de knop staat er al */ });
+  // Als het bestand niet laadt (verkeerd pad, proxy die audio blokkeert): zeg het en
+  // geef de directe link, in plaats van een speler die eindeloos "loading" toont.
+  speler.addEventListener('error', () => { document.getElementById('hulp').style.display = 'block'; });
 })();
 
 // Golfvorm uit de mp3 zelf, zodat je ziet waar de secties zitten.
