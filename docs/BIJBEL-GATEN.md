@@ -48,6 +48,9 @@ Stand: 22 december 2026. Wat in deze ronde is bijgebouwd staat er als **nu gebou
 
 | §2 beelden per plek | elke plek een eigen illustratie | **nu gebouwd** — de drie skateplekken deelden `deal.webp`; nu heeft de inlinewedstrijd `skate-contest.webp`, het park van Wieltje `skate-vrij.webp` en de tweede stad `skate-nacht.webp` (`test/skate-beelden-test.js`) |
 
+De bedragen, kansen en deadlines staan bij elkaar in `docs/BALANS.md`; daar staat ook
+wat er scheef is en nog doorgerekend moet worden.
+
 ## Hoe dit bijgehouden wordt
 
 De bijbel is één bestand van 48 kB in de Budmaster-set; deze lijst is de vertaling ervan naar de
