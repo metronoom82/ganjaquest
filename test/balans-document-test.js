@@ -31,6 +31,7 @@ const paren = [
   ['rookwedstrijd DC 12', /skillCheck\("D", "hands", 12, "de rookwedstrijd"\)/, '| Rookwedstrijd | D | 12 |'],
   ['kleine deal DC 12', /skillCheck\("S","talk",12,"Kleine deal"\)/, '| 12 |'],
   ['kleine deal €60 of niets', /game\.cash\+=dealOK\?60:0/, '**€60** bij succes, **€0** bij mislukken'],
+  ['trick-ladder tot DC 22', /\["Een soul grind", 5, 22\]/, '8 · 10 · 14 · 18 · 22'],
   ['smokkelboete €8', /const SMOKKEL_BOETE = 8/, '**€8**'],
   ['verzoek komt half terug', /leent:\$\{naam\}:\$\{terug\}/, 'helft komt terug**'],
   ['kluslonen 36–48', /pay: 36/, '36 · 38 · 40 · 42 · 44 · 48'],
@@ -47,8 +48,10 @@ for (const [naam, codeRe, docNaald] of paren) {
   check(`${naam}: in het document`, doc.includes(docNaald), docNaald);
 }
 
-check('het document noemt de openstaande punten', doc.includes('## 8. Wat er nu scheef staat'));
-check('het document zegt dat de balans niet gefixt is', /Aan de balans is \*\*niets veranderd\*\*/.test(doc));
+check('het document noemt de zeven punten', doc.includes('## 8. De zeven scheef-punten'));
+const gefixt = (doc.match(/~~\*\*/g) || []).length;
+check('alle zeven punten zijn afgevinkt', gefixt === 7, `${gefixt}/7`);
+check('het document zegt dat de balans herrekend is', /die later is nu geweest/.test(doc));
 
 console.log(fout ? `\n${fout} controle(s) mislukt` : '\nalles goed');
 process.exit(fout ? 1 : 0);

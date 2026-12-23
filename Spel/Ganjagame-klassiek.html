@@ -32,8 +32,8 @@ body.speech-ui main{position:relative!important;height:100dvh!important}
 body.speech-ui main>.scene{position:absolute!important;inset:0 0 var(--scene-dock) 0!important;width:100%!important;height:auto!important;min-height:0!important;flex:none!important}
 body.speech-ui main>#dialogue,body.speech-ui main>#wieltjePanel{position:absolute!important;left:0!important;right:0!important;top:auto!important;bottom:0!important;transform:none!important;width:100%!important;height:var(--scene-dock)!important;min-height:0!important;max-height:var(--scene-dock)!important;flex:none!important;box-sizing:border-box!important;overflow-y:auto!important}
 @media(max-height:500px){:root{--scene-dock:110px}}
-html:lang(ja) body,html:lang(ja) button,html:lang(ja) select{font-family:"Yu Gothic","Hiragino Kaku Gothic ProN","Noto Sans CJK JP",Meiryo,system-ui,sans-serif;line-height:1.55}html:lang(ja) #storyText,html:lang(ja) #wieltjePanel{overflow-wrap:anywhere;word-break:normal}</style><script src="game-language-data.js?v=11"></script><script src="game-language-ja.js?v=8"></script>
-<script src="game-language-ar.js?v=2"></script><script src="game-language.js?v=13"></script></head><body><main><canvas id="game" width="1920" height="1080" aria-hidden="true"></canvas><div class="scene"><img id="sceneArt" alt=""><div class="scene-label"><h1 id="sceneTitle"></h1><span id="sceneSubtitle"></span></div></div><section id="dialogue" aria-label="Verhaal en keuzes"><h2 id="storyTitle"></h2><div id="storyText"></div><div id="classicChoices" aria-label="Keuzes"></div><div id="classicLog" role="status"></div></section></main><details id="tools"><summary>Menu</summary><nav class="savebar" aria-label="Spelmenu"><button onclick="classicFullscreen()">Volledig scherm</button><button onclick="const i=document.getElementById('sceneArt');i.style.objectFit=i.style.objectFit==='contain'?'cover':'contain';this.textContent=i.style.objectFit==='contain'?'Beeld: hele illustratie':'Beeld: vullen'">Beeld: vullen</button><button id="soundButton" onclick="toggleMute()">Geluid: uit</button><button onclick="persistGame(true)">Opslaan</button><button onclick="loadGame()">Laden / hervatten</button><button onclick="exportSave()">Download save</button><button onclick="document.getElementById('saveInput').click()">Importeer save</button><button onclick="newGame()">Nieuwe run</button><input id="saveInput" type="file" accept=".json,application/json" hidden onchange="importSave(this)"></nav><span id="saveStatus" role="status">Automatisch opslaan na keuzes. Via Laden / hervatten ga je verder met je vorige run.</span><p id="controlHelp">1–9: keuze · 0: keuze 10 · Enter: eerste keuze · K: skills · M: geluid. De tekstbalk kan scrollen.</p></details><script>
+html:lang(ja) body,html:lang(ja) button,html:lang(ja) select{font-family:"Yu Gothic","Hiragino Kaku Gothic ProN","Noto Sans CJK JP",Meiryo,system-ui,sans-serif;line-height:1.55}html:lang(ja) #storyText,html:lang(ja) #wieltjePanel{overflow-wrap:anywhere;word-break:normal}</style><script src="game-language-data.js?v=12"></script><script src="game-language-ja.js?v=9"></script>
+<script src="game-language-ar.js?v=3"></script><script src="game-language.js?v=13"></script></head><body><main><canvas id="game" width="1920" height="1080" aria-hidden="true"></canvas><div class="scene"><img id="sceneArt" alt=""><div class="scene-label"><h1 id="sceneTitle"></h1><span id="sceneSubtitle"></span></div></div><section id="dialogue" aria-label="Verhaal en keuzes"><h2 id="storyTitle"></h2><div id="storyText"></div><div id="classicChoices" aria-label="Keuzes"></div><div id="classicLog" role="status"></div></section></main><details id="tools"><summary>Menu</summary><nav class="savebar" aria-label="Spelmenu"><button onclick="classicFullscreen()">Volledig scherm</button><button onclick="const i=document.getElementById('sceneArt');i.style.objectFit=i.style.objectFit==='contain'?'cover':'contain';this.textContent=i.style.objectFit==='contain'?'Beeld: hele illustratie':'Beeld: vullen'">Beeld: vullen</button><button id="soundButton" onclick="toggleMute()">Geluid: uit</button><button onclick="persistGame(true)">Opslaan</button><button onclick="loadGame()">Laden / hervatten</button><button onclick="exportSave()">Download save</button><button onclick="document.getElementById('saveInput').click()">Importeer save</button><button onclick="newGame()">Nieuwe run</button><input id="saveInput" type="file" accept=".json,application/json" hidden onchange="importSave(this)"></nav><span id="saveStatus" role="status">Automatisch opslaan na keuzes. Via Laden / hervatten ga je verder met je vorige run.</span><p id="controlHelp">1–9: keuze · 0: keuze 10 · Enter: eerste keuze · K: skills · M: geluid. De tekstbalk kan scrollen.</p></details><script>
 
 "use strict";
 
@@ -417,7 +417,7 @@ function renderSkills() {
   panel(28,123,530,385,"Aanleg & oefening");
   const names={S:"Sociaal",T:"Timing",O:"Oplettendheid",N:"Nuchter",E:"Energy",D:"Defense"};
   Object.entries(names).forEach(([k,v],i)=>text(`${k}  ${v}: ${game.stats[k]}`,47,161+i*25,14));
-  wrap("d20 + stat + skill (+2). Leren: 3 oefeningen. Iedere 6 oefeningen per stat: +1 aanleg, tot 8. DC 8 / 12 / 16 / 20. Mislukken geeft ook oefening.",47,323,480,13,C.cream,20);
+  wrap("d20 + stat + skill (+2). Leren: 3 oefeningen. Iedere 6 oefeningen per stat: +1 aanleg, tot 8. De zwaarste worpen gaan tot DC 22; met aanleg 15 en een skill (+17) haal je die in 80% van de gevallen. Mislukken geeft ook oefening.",47,323,480,13,C.cream,20);
   const last=game.checkHistory.at(-1);
   if(last) wrap(game.log,47,424,480,12,C.cyan,18);
   Object.entries(SKILLS).forEach(([id,v],i)=>{
@@ -797,16 +797,18 @@ function renderSkate() {
     "Op je aggressive inlines rol je het skatepark in. Je kiest een trick op de ramps en rails; Bikkel blijft voor.",
     "Een riskantere trick levert meer applaus op, maar vandaag is de winst niet het punt."
   ], "skate");
+  // De ladder van de trick-run. Een volleerd skater (stat 15 + skill = +17) haalt de
+  // zwaarste nog in 80% van de worpen; een beginner kiest de eerste twee.
   const tricks = [
-    ["Vooruit rijden", 1],
-    ["Achteruit rijden", 2],
-    ["Een 180 draaien", 3],
-    ["Een 360 draaien", 4],
-    ["Een soul grind", 5]
+    ["Vooruit rijden", 1, 8],
+    ["Achteruit rijden", 2, 10],
+    ["Een 180 draaien", 3, 14],
+    ["Een 360 draaien", 4, 18],
+    ["Een soul grind", 5, 22]
   ];
   tricks.forEach((t, i) => button(t[0], () => {
     game.skateTricks++;
-    const success = skillCheck("T","board",[8,8,12,16,20][i],t[0]);
+    const success = skillCheck("T","board",t[2],t[0]);
     if(success) game.skateScore += t[1];
     if (game.skateTricks >= 3) setScreen("deal");
     else render();

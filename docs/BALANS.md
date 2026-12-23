@@ -1,11 +1,12 @@
 # Balans — alle getallen op één rij
 
-Dit document zet neer wat er nu in de code staat: bedragen, kansen, prijzen en
-deadlines. Aan de balans is **niets veranderd** — dit is de inventarisatie zodat
-"balans fixen" later een invuloefening is en geen speurtocht. `test/balans-document-test.js`
-bewaakt dat de getallen hieronder niet stilletjes van de code af gaan lopen.
+Dit document zet neer wat er in de code staat: bedragen, kansen, prijzen en
+deadlines — en wat er aan herrekend is. Het begon als inventarisatie ("balans fixen
+later"), en die later is nu geweest: de zeven scheve punten uit §8 zijn één voor
+één doorgewerkt, met per punt een test. `test/balans-document-test.js` bewaakt dat
+de getallen hieronder niet stilletjes van de code af gaan lopen.
 
-Stand: 22 december 2026.
+Stand: 21 december 2026.
 
 ## 1. De grens
 
@@ -84,10 +85,14 @@ Een worp is d20 + stat (max 15) + 2 als je de skill hebt.
 | Smokkelen bij de poort | N | 12 | gratis rookwedstrijd, of €3 boete en buiten de hekken |
 | Terugpraten bij de security | S | 13 | weer binnen |
 | Rookwedstrijd | D | 12 | 18 munten |
-| Inlinewedstrijd, per trick | T | 8 · 8 · 12 · 16 · 20 | punten |
+| Inlinewedstrijd, per trick | T | 8 · 10 · 14 · 18 · 22 | punten |
 
-Kans bij stat 5 (zonder skill): DC 8 = 90%, DC 12 = 70%, DC 13 = 65%, DC 16 = 50%,
-DC 20 = 30%.
+Kans bij stat 5 (zonder skill): DC 8 = 90%, DC 10 = 80%, DC 12 = 70%, DC 13 = 65%,
+DC 14 = 60%, DC 18 = 40%, DC 22 = 20%.
+
+Kans bij het maximum (+17: aanleg 15 plus een skill): DC 18 is dan niet meer te
+missen, DC 22 lukt in 80%. De ladder is dus zo gekozen dat de bovenkant voor een
+volleerde speler een gok blijft in plaats van een automatisme.
 
 ## 6. De klok
 
@@ -119,9 +124,10 @@ weken haalbaar, dus er zit **één week speling**. Eén week laten liggen en je 
 diezelfde week dubbel zo hard werken — en dat kan niet, want elke plek is één
 keer per week.
 
-## 8. Wat er nu scheef staat
+## 8. De zeven scheef-punten (allemaal herrekend)
 
-Bewust niet gefixt — dit is de lijst om later door te rekenen.
+Dit was de lijst om later door te rekenen. Alles is nu gedaan; elk punt noemt wat
+er veranderd is en welke test het vasthoudt.
 
 1. ~~**De agenda drijft.**~~ **Gefixt:** de agendamomenten hangen nu aan week +
    moment in plaats van aan een vaste dag, dus de klok mag drijven zonder dat een
@@ -146,9 +152,12 @@ Bewust niet gefixt — dit is de lijst om later door te rekenen.
    de **helft** komt de week erna terug op je telefoon. Nettokost €5–20 voor een
    vriend op het festival; weigeren kost geen geld maar wel die vriend. De **helft komt terug**
    in de week erna, als regel in `endWeek()`.
-7. **De stat-cap knelt.** `min(15, stat)` met +2 skill houdt het maximum op 17
-   tegen DC 20: de zwaarste worpen blijven 30% — ook voor een doorgewinterde
-   speler.
+7. ~~**De stat-cap knelt.**~~ **Gefixt, en het probleem was het omgekeerde.** De
+   cap (`min(15, stat)` plus +2 skill) houdt het maximum op +17, dus tegen DC 20
+   hoefde een volleerde speler alleen maar 3 te rollen: 90%. De zwaarste worpen
+   waren een automatisme, niet een risico. De trick-ladder loopt nu tot **DC 22**
+   (8 · 10 · 14 · 18 · 22): 80% op het maximum, 20% voor een beginner. De cap
+   zelf blijft 15 — die is niet het probleem.
 
 ## 9. Hoe dit bijgehouden wordt
 
