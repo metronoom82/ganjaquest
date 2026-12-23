@@ -44,7 +44,7 @@ Stand: 22 december 2026. Wat in deze ronde is bijgebouwd staat er als **nu gebou
 | §4 getimede events | events op plek én tijd, gemist is gemist | **nu gebouwd** — de klok telt momenten (elk eerste bezoek aan een plek is een half dagdeel: ochtend, middag, avond, dag 1–7) en er is een kleine agenda met drie momenten die maar één keer bestaan (`test/getimede-events-test.js`). De hub toont de klok in de kop en de agenda van de week in het paneel |
 | §2 modi | hardcore met harde deadline, vrijspelen zonder | **nu gebouwd** — op het introscherm kies je de speelmodus. Vrijspelen kent geen deadline; hardcore eindigt in week 9 als je het festival dan niet gehaald hebt (`test/modi-test.js`). De balans tussen beide volgt later, zoals afgesproken |
 | §10 NG+ | opnieuw beginnen met behouden skillz | **nu gebouwd** — het eindscherm biedt NG+ naast doorspelen en helemaal opnieuw; skillz, oefening, aanleg, foto en Vlinder blijven, geld en vlaggen gaan terug naar de beginsituatie. Balans volgt later, zoals afgesproken |
-| §8 Het Schrift | diegetische skill-invoer | de skillregistratie gebeurt nu automatisch; dit is een UI-idee, geen mechanic |
+| §8 Het Schrift | diegetische skill-invoer | **nu gebouwd als scherm** — `Spel/schrift-closeup.js`: een notitieboek (J of de hubknop) met je aanleg en oefenstreepjes, de plekken die je deze week zag en je laatste worpen met uitslag. De invoer zelf blijft automatisch; dit is het schrift eromheen (`test/schrift-test.js`) |
 
 | §2 beelden per plek | elke plek een eigen illustratie | **nu gebouwd** — de drie skateplekken deelden `deal.webp`; nu heeft de inlinewedstrijd `skate-contest.webp`, het park van Wieltje `skate-vrij.webp` en de tweede stad `skate-nacht.webp` (`test/skate-beelden-test.js`) |
 
