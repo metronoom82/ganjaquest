@@ -41,23 +41,23 @@ const check = (naam, ok, extra = '') => {
   ev("sceneTests.launch('festival'); festivalTerrein = true");
 
   // 1. Zonder muntjes geen inleg: de knop zegt wat je nodig hebt en er gebeurt niets.
-  ev("game.cash = 0"); toon();
-  check('zonder muntjes staat de prijs in de knop', ev("buttons.some(b=>b.label.includes('Rookwedstrijd · eerst'))") === true,
+  ev("game.festivalCoins = 0"); toon();
+  check('zonder munten staat de prijs in de knop', ev("buttons.some(b=>b.label.includes('Rookwedstrijd · eerst 6 munten'))") === true,
     ev("buttons.map(b=>b.label).join(' | ')").slice(0, 70));
   ev("buttons.find(b=>b.label.toLowerCase().includes('rookwedstrijd')).action()"); toon();
-  check('zonder muntjes geen worp', ev('game.checkHistory.length') === 0);
+  check('zonder munten geen worp', ev('game.checkHistory.length') === 0);
   check('zonder muntjes geen vlag', ev("game.favors.has('rookwedstrijd')") === false);
   check('nog steeds te proberen', ev("buttons.some(b=>b.label.includes('Rookwedstrijd'))") === true);
 
   // 2. Met muntjes: €3 eraf, één worp, en €9 erbij als de handen steady zijn.
   //    (D hoog zetten maakt de worp zeker goed; de kans zelf is een d20.)
-  ev("game.cash = 10; game.stats.D = 40; game.checkHistory.length = 0"); toon();
-  check('met muntjes heet de knop anders', ev("buttons.some(b=>b.label.includes('Doe mee aan de rookwedstrijd (€3)'))") === true);
+  ev("game.festivalCoins = 10; game.stats.D = 40; game.checkHistory.length = 0"); toon();
+  check('met munten heet de knop anders', ev("buttons.some(b=>b.label.includes('Doe mee aan de rookwedstrijd (6 munten)'))") === true);
   ev("buttons.find(b=>b.label.includes('Rookwedstrijd')||b.label.includes('rookwedstrijd')).action()");
   check('één worp geregistreerd', ev('game.checkHistory.length') === 1);
   check('de worp gaat over steady hands', String(ev("game.checkHistory[0].stat")) === 'D', String(ev("game.checkHistory[0].stat")));
   check('de worp is gelukt', ev("game.favors.has('rookwedstrijd-gewonnen')") === true);
-  check('inleg eraf, prijs erbij: €16', ev('game.cash') === 16, String(ev('game.cash')));
+  check('inleg eraf, prijs erbij: 22 munten', ev('game.festivalCoins') === 22, String(ev('game.festivalCoins')));
   check('de praatregel noemt de wedstrijd', String(ev('game.log')).toLowerCase().includes('rookwedstrijd'),
     String(ev('game.log')).slice(0, 70));
 

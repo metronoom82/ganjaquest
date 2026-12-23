@@ -61,7 +61,7 @@ const check = (naam, ok, extra = '') => {
   toon();
   check('terreinzijde past op het scherm', onderkant() <= HOOGTE, `onderkant ${onderkant()}`);
   check('terreinzijde heeft de poort', labels().includes('security'));
-  check('terreinzijde heeft de wedstrijd', labels().includes('rookwedstrijd'));
+  check('terreinzijde heeft de wedstrijd', labels().toLowerCase().includes('rookwedstrijd'));
   check('terreinzijde heeft de band', labels().includes('voorprogramma'));
   check('terreinzijde heeft geen zoekrijen', labels().includes('Zoek Bikkel') === false);
   check('Naar Mais staat er ook hier', labels().includes('Naar Mais'));

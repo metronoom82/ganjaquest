@@ -34,7 +34,7 @@ Stand: 22 december 2026. Wat in deze ronde is bijgebouwd staat er als **nu gebou
 
 | bijbel | wat er nog niet is | waarom het blijft liggen |
 |---|---|---|
-| §9 muntjes-economie | festivalmunten van €2 als eigen valuta | het spel rekent nu in euro's contant; een tweede valuta is een verbouwing van de festivalinterface, geen toevoeging |
+| §9 muntjes-economie | festivalmunten als eigen valuta | **nu gebouwd** — het festival heeft eigen munten (`festivalCoins`): bij de poort wissel je €5 voor 10 munten en terug, eten (8), water (4), de rookwedstrijd (6) en het shirt (12) betaal je in munten, en opruimen levert 12 munten op. Oude saves zonder het veld laden met 0 munten (`test/festivalmunten-test.js`) |
 | §9 smokkelen en security | wiet de camping op, eruit gezet worden als quest | **nu gebouwd** — één poging bij de poort (N · DC 12): lukt het, dan is de rookwedstrijd gratis; mislukt het, dan sta je buiten de hekken met €3 boete en maar één knop (terugpraten, S · DC 13, dat altijd ergens uitkomt) (`test/smokkelen-test.js`) |
 | §9 merch en de rookwedstrijd | kraampjes, joint-rollwedstrijd | **nu gebouwd** — de joint-rollwedstrijd (€3 inleg, één worp op steady hands, €9 als de joint heel blijft) en het merchkraampje: een Koren-shirt van €6 dat in je rugzak belandt en op het eindscherm terugkomt (`test/rookwedstrijd-test.js`, `test/merch-test.js`) |
 | §9 cd en Winamp | de cd van het optreden in je eigen Winamp | **nu gebouwd** — de cd krijg je alleen als je zelf op het podium stond; het nummer speelt in Winamp en de cd staat in je rugzak |

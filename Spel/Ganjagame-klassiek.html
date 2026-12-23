@@ -64,7 +64,7 @@ const game = {
   pot: 0,
   debt: 50,
   week: 1,
-  rentPaidWeek: 0, rapport: {}, statPractice: {}, festivalWorkDone: false, festivalRest: 0,
+  rentPaidWeek: 0, rapport: {}, statPractice: {}, festivalWorkDone: false, festivalRest: 0, festivalCoins: 0,
   city: "Sluisdam",
   visited: new Set(),
   contacts: new Set(["Bikkel"]),
@@ -136,6 +136,7 @@ function validateSave(envelope) {
   safe(envelope);
   if(!object(envelope)||envelope.format!=='budmaster-prime'||envelope.version!==1||!object(envelope.data))fail();
   const d=envelope.data;
+  if(d.festivalCoins===undefined)d.festivalCoins=0; // oude saves kennen nog geen festivalmunten
   const allowed=new Set([...Object.keys(INITIAL_STATE),'currentSpot','journey','stempelMet','stempelGoodwill']);
   if(Object.keys(d).some(k=>!allowed.has(k)))fail();
   for(const [k,initial] of Object.entries(INITIAL_STATE)) {
@@ -1247,6 +1248,7 @@ function renderFestival() {
   storyPanel("Camping · regen op het tentdoek", [
     `Vrienden gevonden: ${game.festivalFound.size}. Uitgenodigd vóór vertrek: ${present}/${need.length}.`,
     `Eten: ${game.festivalSupplies.food ? "geregeld" : "nodig"} · Water: ${game.festivalSupplies.water ? "geregeld" : "nodig"} · Rust: ${game.festivalSupplies.rest ? "genomen" : "nodig"}.`,
+    `Munten: ${game.festivalCoins} · contant: €${game.cash}. Op het terrein betaal je met munten; bij de poort wissel je om.`,
     game.festivalStage === 0
       ? `Alleen uitgenodigde vrienden zijn hier. ${game.journey?.delay>=30 ? "Bikkel is al richting podium; zoek hem na je eerste tocht naar Mais." : "Zoek je vrienden vóór de band."} ${game.journey?.helped ? "Een geholpen reiziger heeft water voor je geregeld." : "Regel eten en water."}`
       : "Je bent bij het podium. Zoek hier eventueel Bikkel voordat je nogmaals Naar Mais kiest. Alleen gevonden vrienden tellen mee."
@@ -1290,18 +1292,18 @@ function renderFestival() {
       rij++;
     }
     if (rij % 2 === 1) y += 34;
-    button(game.festivalSupplies.food ? "Eten geregeld ✓" : game.cash<4 && !game.festivalWorkDone ? "Help opruimen (+€6)" : "Koop festivaleten (€4)", () => {
-      if(!game.festivalSupplies.food && game.cash<4 && !game.festivalWorkDone){game.cash+=6;game.festivalWorkDone=true;game.log="Campingklus: +€6 voor eten en water.";render();return;}
+    button(game.festivalSupplies.food ? "Eten geregeld ✓" : game.festivalCoins<8 && !game.festivalWorkDone ? "Help opruimen (+12 munten)" : "Koop festivaleten (8 munten)", () => {
+      if(!game.festivalSupplies.food && game.festivalCoins<8 && !game.festivalWorkDone){game.festivalCoins+=12;game.festivalWorkDone=true;game.log="Campingklus: +12 munten voor eten en water.";render();return;}
       if (game.festivalSupplies.food) return;
-      if (game.cash < 4) { toast("Niet genoeg muntjes."); return; }
-      game.cash -= 4; game.festivalSupplies.food = true; game.log = "Eten geregeld. Het was beter dan het eruitzag.";
+      if (game.festivalCoins < 8) { toast("Niet genoeg munten. Wissel bij de poort."); return; }
+      game.festivalCoins -= 8; game.festivalSupplies.food = true; game.log = "Eten geregeld. Het was beter dan het eruitzag.";
       render();
     }, 600, y, 330, 30, C.gold); y += 34;
-    button(game.festivalSupplies.water ? "Water geregeld ✓" : !game.festivalWorkDone && game.cash<2 && game.festivalSupplies.food ? "Help opruimen (+€6)" : "Koop water (€2)", () => {
-      if(!game.festivalSupplies.water && game.cash<2 && !game.festivalWorkDone){game.cash+=6;game.festivalWorkDone=true;game.log="Campingklus: +€6 voor eten en water.";render();return;}
+    button(game.festivalSupplies.water ? "Water geregeld ✓" : !game.festivalWorkDone && game.festivalCoins<4 && game.festivalSupplies.food ? "Help opruimen (+12 munten)" : "Koop water (4 munten)", () => {
+      if(!game.festivalSupplies.water && game.festivalCoins<4 && !game.festivalWorkDone){game.festivalCoins+=12;game.festivalWorkDone=true;game.log="Campingklus: +12 munten voor eten en water.";render();return;}
       if (game.festivalSupplies.water) return;
-      if (game.cash < 2) { toast("Niet genoeg muntjes."); return; }
-      game.cash -= 2; game.festivalSupplies.water = true; game.log = "Water geregeld. Goed plan.";
+      if (game.festivalCoins < 4) { toast("Niet genoeg munten. Wissel bij de poort."); return; }
+      game.festivalCoins -= 4; game.festivalSupplies.water = true; game.log = "Water geregeld. Goed plan.";
       render();
     }, 600, y, 330, 30, C.cyan); y += 34;
     button(game.festivalSupplies.rest ? "Rust genomen ✓" : `Rust (${game.festivalRest}/${game.journey?.restNeeded||1})`, () => {
@@ -1345,6 +1347,22 @@ function renderFestival() {
       render();
     }, 600, y, 330, 30, C.purple); y += 34;
   } else {
+    // §9 festivalmunten: op het terrein betaal je met munten, niet met euro's.
+    button(game.cash >= 5 ? "Wissel €5 om voor 10 muntjes" : "Munten wisselen · eerst €5", () => {
+      if (game.cash < 5) { toast("Niet genoeg contant."); return; }
+      game.cash -= 5; game.festivalCoins += 10;
+      game.log = "Bij de poort wissel je een briefje om. Tien festivalmunten, die je nergens anders uitgeeft.";
+      toast("+10 munten");
+      render();
+    }, 600, y, 330, 30, C.gold); y += 34;
+    if (game.festivalCoins >= 10) {
+      button("Wissel 10 muntjes terug voor €5", () => {
+        game.festivalCoins -= 10; game.cash += 5;
+        game.log = "Je levert een handje munten in bij de poort. Vijf euro, netjes terug.";
+        toast("€5 terug");
+        render();
+      }, 600, y, 330, 30, C.dim); y += 34;
+    }
     // §9 smokkelen: één poging om je eigen wiet langs de poort te krijgen.
     if (game.festivalStage === 0 && !game.favors.has("smokkel-binnen") && !game.favors.has("smokkel-gepakt")) {
       button("Neem je wiet mee langs de security (N · DC 12)", () => {
@@ -1363,20 +1381,20 @@ function renderFestival() {
       }, 600, y, 330, 30, C.purple); y += 34;
     }
     // De rookwedstrijd: klein geld, veel eer. Eén keer per festival.
-    const inleg = game.favors.has("smokkel-binnen") ? 0 : 3;
+    const inleg = game.favors.has("smokkel-binnen") ? 0 : 6;
     if (!game.favors.has("rookwedstrijd")) {
       button(inleg === 0
         ? "Doe mee aan de rookwedstrijd (eigen wiet)"
-        : game.cash >= 3 ? "Doe mee aan de rookwedstrijd (€3)" : "Rookwedstrijd · eerst €3 muntjes", () => {
-        if (game.cash < inleg) { toast("Niet genoeg muntjes."); return; }
-        game.cash -= inleg;
+        : game.festivalCoins >= 6 ? "Doe mee aan de rookwedstrijd (6 munten)" : "Rookwedstrijd · eerst 6 munten", () => {
+        if (game.festivalCoins < inleg) { toast("Niet genoeg munten. Wissel bij de poort."); return; }
+        game.festivalCoins -= inleg;
         game.favors.add("rookwedstrijd");
         const ok = skillCheck("D", "hands", 12, "de rookwedstrijd");
         if (ok) {
-          game.cash += 9;
+          game.festivalCoins += 18;
           game.favors.add("rookwedstrijd-gewonnen");
-          game.log += " De jury houdt jouw joint omhoog: strak, recht, geen kreukels. Prijs: €9.";
-          toast("Rookwedstrijd gewonnen: €9");
+          game.log += " De jury houdt jouw joint omhoog: strak, recht, geen kreukels. Prijs: 18 munten.";
+          toast("Rookwedstrijd gewonnen: 18 munten");
         } else {
           game.log += " Je vloei scheurt op het laatste moment. De jury knikt meelevend.";
         }
@@ -1385,9 +1403,9 @@ function renderFestival() {
     }
     // §9 merch: een shirt van de eindband, en het gaat mee naar huis in je rugzak.
     if (!game.favors.has("reward:koren-shirt")) {
-      button(game.cash >= 6 ? "Koop een Koren-shirt bij het kraampje (€6)" : "Koren-shirt (€6) · eerst muntjes", () => {
-        if (game.cash < 6) { toast("Niet genoeg muntjes."); return; }
-        game.cash -= 6;
+      button(game.festivalCoins >= 12 ? "Koop een Koren-shirt bij het kraampje (12 munten)" : "Koren-shirt (12 munten) · eerst munten", () => {
+        if (game.festivalCoins < 12) { toast("Niet genoeg munten. Wissel bij de poort."); return; }
+        game.festivalCoins -= 12;
         game.favors.add("reward:koren-shirt");
         game.log = "Zes euro voor een shirt met een maïskolf erop. De kraamhouder zegt dat het de laatste is. Dat zeggen ze allemaal.";
         toast("Koren-shirt");
