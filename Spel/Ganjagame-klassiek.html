@@ -621,7 +621,9 @@ function moneyPanel() {
   text(`WEEK                ${game.week}`, 52, 275, 17, C.cyan, "bold");
   rect(50, 318, 475, 1, C.edge);
   wrap("De flyer ligt naast de pot. De balans op je telefoon zegt wat je bij je draagt; de spaarpot is thuis.", 52, 337, 450, 13, C.muted, 21);
-  wrap("Eerst €1.000 sparen, dan kiezen. Festival: €500 + €24 trein, de rest neem je mee. Je leven herstellen: minimaal €1.000.", 52, 407, 450, 13, C.cream, 21);
+  wrap(canStartFestival()
+    ? "Je geld is genoeg. Zet het op de weegschaal; daar wegen de twee levens."
+    : `Je spaart naar €1.000. Bij die grens zet je het op de weegschaal en wegen de twee levens. Nog €${1000 - totalMoney()}.`, 52, 407, 450, 13, C.cream, 21);
 }
 
 function addCash(amount, label) {
@@ -886,7 +888,7 @@ function renderHub() {
     }, 600, y, 330, 43, done ? C.dim : s.color);
     y += 49;
   }
-  if(game.city === "Sluisdam") button("Thuis: sparen / uitgeven", () => setScreen("homeMoney"), 600, 320, 330, 43, C.gold);
+  if(game.city === "Sluisdam") button("Thuis: de geldtafel", () => setScreen("homeMoney"), 600, 320, 330, 43, C.gold);
   else button(game.raveDone ? "Terug naar de rave" : "Bezoek de buitenrave",()=>setScreen("rave"),600,320,330,43,C.purple);
   button("Sla je schrift open (J)", () => window.schrift?.open?.(), 600, 365, 330, 38, C.purple);
   button(game.city === "Sluisdam" ? "Trein naar Rotgors (€15)" : "Trein terug naar Sluisdam (€15)", () => {
@@ -1026,7 +1028,7 @@ function renderSpot() {
 
 function renderHomeMoney() {
   if(game.city !== "Sluisdam"){setScreen("hub");renderHub();return;}
-  background("home"); header("Thuis", "De spaarpot staat naast de flyer");
+  background("home"); header("De geldtafel", "Wat je bij je hebt en wat thuis staat");
   moneyPanel();
   button("Stop €50 in de spaarpot", () => {
     if (game.cash < 50) { toast("Je hebt geen €50 bij je."); return; }
@@ -1048,7 +1050,14 @@ function renderHomeMoney() {
     game.cash-=amount;game.debt-=amount;game.log=`Schuld afgelost: €${amount}.`;
     render();
   }, 600, 331, 330, 48, C.red);
-  button("Terug naar de week", () => setScreen("hub"), 600, 392, 330, 48, C.cyan);
+  // De weegschaal staat op deze tafel. Zodra je genoeg hebt, kun je hem gebruiken.
+  button(canStartFestival() ? "Zet je geld op de weegschaal" : `De weegschaal · nog €${1000 - totalMoney()} te gaan`,
+    () => {
+      if (!canStartFestival()) { toast(`De weegschaal weegt pas bij €1.000. Je mist nog €${1000 - totalMoney()}.`); return; }
+      setScreen("choice");
+    }, 600, 392, 330, 44, canStartFestival() ? C.gold : C.dim);
+  button("Terug naar de week", () => setScreen("hub"), 600, 447, 165, 40, C.cyan);
+  button("Bekijk de flyer", () => window.homeFlyer?.open?.(), 765, 447, 165, 40, C.purple);
 }
 
 function renderTrain() {
@@ -1126,10 +1135,15 @@ function renderRave() {
 function renderChoice() {
   if(game.city !== "Sluisdam"){setScreen("hub");renderHub();return;}
   background("home"); header("De weegschaal", "€1.000 · twee levens");
+  const levenKost = Math.max(1000, game.debt + 15);
+  const genoeg = totalMoney() - levenKost;
+  const geld = n => "€" + Number(n).toLocaleString("nl-NL");
   storyPanel("Waar gaat het geld heen?", [
-    "Het festivalbewijs kost €500. De treinreis kost apart €24; het overige geld blijft voor onderweg en op het terrein.",
-    `Je leven herstellen kost €${Math.max(1000,game.debt+15)}: minimaal €1.000, maar nooit minder dan schuld plus huur.`,
-    `Op dit moment: €${game.cash} op zak en €${game.pot} in de spaarpot.`
+    `Links: het festival. €500 voor het bewijs, €24 voor de trein; de rest gaat mee het terrein op.`,
+    `Rechts: je leven. ${geld(levenKost)} om schuld en huur te dekken en opnieuw te beginnen.`,
+    genoeg >= 0
+      ? `Op de weegschaal: ${geld(totalMoney())}. Genoeg voor allebei — de keuze is nu echt aan jou.`
+      : `Op de weegschaal: ${geld(totalMoney())}. Genoeg voor het festival, ${geld(-genoeg)} te weinig voor je leven.`
   ], "weegschaal");
   button("Kies het festival", startFestival, 600, 161, 330, 52, C.gold);
   button("Probeer je leven te fixen", () => {
@@ -1142,7 +1156,7 @@ function renderChoice() {
     game.ending = "Je betaalt de schuld en vangt de huur op. Misschien is ontsnappen niet de enige manier om opnieuw te beginnen.";
     setScreen("endingLife");
   }, 600, 226, 330, 52, C.green);
-  button("Nog even nadenken", () => setScreen("hub"), 600, 291, 330, 52, C.cyan);
+  button("Laat het nog even liggen", () => setScreen("homeMoney"), 600, 291, 330, 52, C.cyan);
 }
 
 function festivalTask(name) {
