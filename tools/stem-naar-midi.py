@@ -382,6 +382,52 @@ def akkoord_per_maat(inst, grid, duur):
     return uit
 
 
+
+
+# ---------------------------------------------------------------- het riff
+
+# Uit de tab (Guitar Pro, drop D: E B G D A D, 108 bpm, palm-mute): de noten per maat
+# op een 1/16-grid. Dit is het hart van het nummer - een akkoord per maat uit een
+# chroma-schatting krijgt dat nooit, want dit is een riff en geen akkoordenschema.
+# per maat: (positie in 1/16, midi)
+RIFF_MATEN = [
+    [(0, 38), (4, 50), (7, 62), (10, 50), (13, 57)],          # 1  (0 . 0 7 0 2)
+    [(2, 60), (6, 57), (9, 50), (13, 57)],                    # 2  (1 . 2 0 2)
+    [(0, 38), (4, 50), (7, 62), (10, 50), (13, 57)],          # 3
+    [(2, 60), (6, 57), (9, 50), (13, 57)],                    # 4
+    [(0, 38), (4, 50), (7, 62), (10, 50), (13, 57)],          # 5
+    [(2, 60), (6, 57), (9, 50), (13, 57)],                    # 6
+    [(0, 38), (4, 45), (8, 55), (10, 45), (12, 50)],          # 7  (0 5 7 5)
+    [(0, 50), (0, 45), (4, 50), (6, 45), (8, 50)],            # 8  (5 7 5 7)
+    [(0, 55), (0, 50), (0, 45), (6, 50), (9, 45), (12, 50)],  # 9  (5 7 8 7 8)
+    [(0, 50), (2, 50), (4, 50), (6, 55), (8, 50), (10, 50)],  # 10 (5 8 7 8 7 8)
+]
+RIFF_MUTE_TIKKEN = 55          # palm-mute: korte noten, geen uitklinkende akkoorden
+
+
+def riffnoten(duur, grid):
+    """Het riff als noten op het 1/16-grid, met een kwint erbij in het laag."""
+    beat = 60.0 / grid.get('bpm', 108.0)
+    zestiende = beat / 4
+    uit = []
+    maat = 0
+    t = grid.get('fase_s', 0.0)
+    while t < duur - beat:
+        patroon = RIFF_MATEN[maat % len(RIFF_MATEN)]
+        for pos, midi in patroon:
+            start = t + pos * zestiende
+            s = int(round(start / zestiende)) * (TPQ // 4)
+            noot = [midi]
+            if midi <= 50:                       # drop-D powerakkoord
+                noot.append(midi + 7)
+            for n in noot:
+                uit.append((s, s + RIFF_MUTE_TIKKEN, n, 84))
+        maat += 1
+        t += 4 * beat
+    uit.sort()
+    return uit
+
+
 # ---------------------------------------------------------------- MIDI schrijven
 
 def vl(tik):
@@ -426,6 +472,33 @@ def schrijf_midi(pad, sporen, bpm, tpq=TPQ):
     with open(pad, 'wb') as f:
         f.write(kop + b''.join(blokken))
     return len(blokken)
+
+
+def herschrijf_met_riff(bron, uit):
+    """Vervang het gitaarspoor van een bestaande MIDI door het riff uit de tab.
+    Drums, bas en zang blijven staan: die kwamen uit de stems en zijn al gemeten."""
+    m = lees_midi(bron)
+    tpq = m['tpq']
+    sporen = []
+    for sp in m['sporen']:
+        if sp['naam'] in ('tempo', ''):
+            continue
+        if sp['naam'] == 'akkoord':
+            continue
+        noten = [(n[0], n[1], n[2], 96 if sp['naam'] == 'zang' else 88) for n in sp['noten']]
+        prog = {'drums': None, 'bas': GM_BAS, 'zang': GM_ZANG}.get(sp['naam'], GM_GITAAR)
+        sporen.append((sp['naam'], sp['kanaal'], prog, noten))
+    bpm = next((s['bpm'] for s in m['sporen'] if s['bpm']), 108.0)
+    laatste = max((n[1] for sp in m['sporen'] for n in sp['noten']), default=0)
+    duur_s = laatste * 60.0 / bpm / tpq
+    grid = {'bpm': bpm, 'fase_s': 0.0}
+    noten = riffnoten(duur_s, grid)
+    print(f"riff    {len(noten)} noten uit de tab, {len(RIFF_MATEN)} maten cyclus")
+    sporen.append(('riff', KANAAL['akkoord'], GM_GITAAR, noten))
+    n = schrijf_midi(uit, sporen, bpm)
+    print(f"geschreven {uit} ({n} sporen, {os.path.getsize(uit)} bytes)")
+    controleer(uit)
+    return bpm
 
 
 # ---------------------------------------------------------------- controle
@@ -513,7 +586,7 @@ def controleer(pad):
 
 # ---------------------------------------------------------------- bouwen
 
-def bouw(stem_map, uit, min_maat=4):
+def bouw(stem_map, uit, riff_mode=False, min_maat=4):
     duur_max = 0
     audio = {}
     for soort, pad in stem_map.items():
@@ -564,8 +637,14 @@ def bouw(stem_map, uit, min_maat=4):
               if noten else 'bas     geen noten')
         sporen.append(('bas', KANAAL['bas'], GM_BAS, noten))
 
-    # akkoorden
-    if 'instrumenten' in audio:
+    # riff (uit de tab) of anders akkoorden uit de chroma
+    if riff_mode:
+        noten = riffnoten(duur_max, grid)
+        reeks = [f'{b+1}:' + ''.join(naam(n[2])[0] for n in riffnoten(4 * 60 / bpm + 0.001, grid)[:4])
+                 for b in range(min(6, len(RIFF_MATEN)))]
+        print(f"riff    {len(noten)} noten, {len(RIFF_MATEN)} maten cyclus, palm-mute")
+        sporen.append(('riff', KANAAL['akkoord'], GM_GITAAR, noten))
+    elif 'instrumenten' in audio:
         akkoorden = akkoord_per_maat(audio['instrumenten'], grid, duur_max)
         noten = []
         for ak in akkoorden:
@@ -661,10 +740,16 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument('--stems', default='google_drive', help='map met Drums.wav, Bass.wav, Instruments.wav, Vocals.wav')
     ap.add_argument('--uit', default='Spel/audio/midi/akemi.mid')
+    ap.add_argument('--riff-uit-bestaand', metavar='MIDI',
+                    help='neem een bestaande MIDI en vervang het gitaarspoor door het riff')
+    ap.add_argument('--riff', action='store_true', help='gitaar uit de tab in plaats van chroma-akkoorden')
     ap.add_argument('--zelftest', action='store_true')
     a = ap.parse_args()
     if a.zelftest:
         zelftest()
+        return
+    if a.riff_uit_bestaand:
+        herschrijf_met_riff(a.riff_uit_bestaand, a.uit)
         return
     verwacht = {'drums': 'Drums', 'bas': 'Bass', 'instrumenten': 'Instruments', 'zang': 'Vocals'}
     stem_map = {}
@@ -677,7 +762,7 @@ def main():
     if not stem_map:
         sys.exit(f'geen stems gevonden in {a.stems}')
     os.makedirs(os.path.dirname(a.uit), exist_ok=True)
-    bouw(stem_map, a.uit)
+    bouw(stem_map, a.uit, riff_mode=a.riff)
 
 
 if __name__ == '__main__':

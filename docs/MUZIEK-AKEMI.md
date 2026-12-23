@@ -98,7 +98,25 @@ een audio-naar-MIDI-tool ook nodig heeft.
 De zanglijn staat bewust op GM 85: dat is dezelfde niet-talige synthstem als de zang in
 het Mais-nummer. "Dezelfde stem" is in MIDI-termen niets anders dan die patch.
 
-Akkoorden zoals gemeten, eerste maten: `D Am D Dm Am Dm Am Dm Am F Dm Am F Am F Dm`.
+**Het riff, niet de akkoorden.** De eerste versie had een akkoord per maat uit een
+chroma-schatting. Dat is voor dit nummer de verkeerde vorm: het is een palm-muted riff
+in drop D (tab: E B G D A D, 108 bpm), en een akkoordenschema krijgt dat nooit. Het
+gitaarspoor komt nu uit die tab: 10 maten cyclus, noten op een 1/16-grid, elke noot
+onder de 50 met een kwint erbij (drop-D-powerakkoord), lengte 55 tikken = palm-mute.
+
+Vergelijking met het Mais-nummer (gemeten op de mp3's, zelfde maatstaf):
+
+| | Mais (Blind-cover) | Akemi, eerste versie | Akemi, nu |
+|---|---|---|---|
+| aandeel onder 120 Hz | 42,1% | 25,2% | **39,4%** |
+| spectraal zwaartepunt | 1335 Hz | 1203 Hz | 1181 Hz |
+| crestfactor | 15,4 dB | 14,5 dB | 13,4 dB |
+| RMS | −14,4 dBFS | −15,6 dBFS | −14,1 dBFS |
+
+Het laag zat er dus niet in: dat kwam door akkoorden in het middenregister in plaats van
+een riff op de lage D. Wat er nog niet klopt is het **ritme** van het riff: de noten
+komen uit de tab, de onderlinge afstand is mijn lezing van het 1/16-grid. Een MIDI-export
+uit Guitar Pro maakt dat exact.
 
 Opnieuw maken: `python3 tools/stem-naar-midi.py --stems google_drive --uit Spel/audio/midi/akemi.mid`
 (vereist `pip install av numpy`; `--zelftest` controleert de MIDI-schrijver zelf).

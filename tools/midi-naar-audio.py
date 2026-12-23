@@ -133,9 +133,27 @@ def bas(noot, duur, sr=SR):
     f = 440 * 2 ** ((noot - 69) / 12)
     t = np.arange(n) / sr
     freqs = np.full(n, f)
-    sig = zaagtand(freqs, n, sr) + 0.6 * np.sin(2 * np.pi * np.cumsum(freqs) / sr)
-    sig = laagdoorlaat(sig, max(180, f * 6), sr)
+    sig = zaagtand(freqs, n, sr) + 1.1 * np.sin(2 * np.pi * np.cumsum(freqs) / sr)
+    sig = laagdoorlaat(sig, max(220, f * 8), sr)
     return sig * enkel(n, 0.004, 0.09, 0.75, 0.06, sr)
+
+
+def riff(noot, duur, sr=SR):
+    """Palm-muted drop-D gitaar: kort, veel drive, met een octaaf eronder voor gewicht.
+    Dit is de klank die het Mais-nummer ook heeft: laag zwaar, mid ingehouden."""
+    n = max(1, int(duur * sr))
+    f = 440 * 2 ** ((noot - 69) / 12)
+    sig = np.zeros(n)
+    for det in (-0.06, 0.05, 0.11):
+        sig += zaagtand(np.full(n, f * 2 ** (det / 12)), n, sr)
+    sub = zaagtand(np.full(n, f / 2), n, sr) * 0.55
+    sig = laagdoorlaat(sig + sub, 3200, sr)
+    sig = np.tanh(sig * 3.2)                      # stevige distortion
+    sig = laagdoorlaat(sig, 5200, sr)
+    # palm-mute: snel uitdoven, korte klik in de attack
+    t = np.arange(n) / sr
+    env = np.exp(-t * 26) * (1 - np.exp(-t * 700))
+    return sig * env
 
 
 def gitaar(noot, duur, sr=SR):
@@ -184,7 +202,7 @@ def render(midi_pad, uit_pad, sr=SR, mp3=True):
     spoor_map = {s['naam']: s for s in gegevens['sporen']}
     rng = np.random.default_rng(1234)
 
-    niveaus = {'drums': 0.95, 'bas': 0.62, 'akkoord': 0.26, 'zang': 0.46}
+    niveaus = {'drums': 0.95, 'bas': 0.88, 'akkoord': 0.26, 'riff': 0.52, 'zang': 0.38}
 
     for naam, spoor in spoor_map.items():
         if not spoor['noten']:
@@ -203,6 +221,8 @@ def render(midi_pad, uit_pad, sr=SR, mp3=True):
                     sig = 1.5 * hat(int(0.06 * sr), rng)
             elif naam == 'bas':
                 sig = bas(noot, lengte + 0.03, sr)
+            elif naam == 'riff':
+                sig = riff(noot, max(0.09, lengte + 0.05), sr)
             elif naam == 'akkoord':
                 sig = gitaar(noot, lengte + 0.02, sr)
             elif naam == 'zang':
