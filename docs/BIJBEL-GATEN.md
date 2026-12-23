@@ -46,6 +46,8 @@ Stand: 22 december 2026. Wat in deze ronde is bijgebouwd staat er als **nu gebou
 | §10 NG+ | opnieuw beginnen met behouden skillz | **nu gebouwd** — het eindscherm biedt NG+ naast doorspelen en helemaal opnieuw; skillz, oefening, aanleg, foto en Vlinder blijven, geld en vlaggen gaan terug naar de beginsituatie. Balans volgt later, zoals afgesproken |
 | §8 Het Schrift | diegetische skill-invoer | de skillregistratie gebeurt nu automatisch; dit is een UI-idee, geen mechanic |
 
+| §2 beelden per plek | elke plek een eigen illustratie | **nu gebouwd** — de drie skateplekken deelden `deal.webp`; nu heeft de inlinewedstrijd `skate-contest.webp`, het park van Wieltje `skate-vrij.webp` en de tweede stad `skate-nacht.webp` (`test/skate-beelden-test.js`) |
+
 ## Hoe dit bijgehouden wordt
 
 De bijbel is één bestand van 48 kB in de Budmaster-set; deze lijst is de vertaling ervan naar de

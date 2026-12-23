@@ -258,17 +258,17 @@ function newGame() {
    3) geef de scherm-functie de art-key mee:
       storyPanel("Titel", ["tekst..."], "station")
    ------------------------------------------------------------------ */
-const EMBEDDED_ART = {"scene0":"achtergronden-herstel/intro.webp","scene1":"achtergronden-herstel/intro.webp","scene2":"achtergronden-herstel/deal.webp","scene3":"achtergronden-herstel/deal.webp","scene4":"achtergronden-herstel/cafe.webp","scene5":"achtergronden-herstel/soup.webp","scene6":"achtergronden-herstel/youth.webp","scene7":"achtergronden-herstel/metal.webp","scene8":"achtergronden-herstel/street.webp","scene9":"assets/woonkamer-mais-herbouwd.png","scene10":"achtergronden-herstel/trainGrimy.webp","scene11":"achtergronden-herstel/rave.webp","scene12":"achtergronden-herstel/festival.webp","scene13":"achtergronden-herstel/camping.webp","scene14":"achtergronden-herstel/podium.webp","scene15":"achtergronden-herstel/station.webp","trainRegular":"achtergronden-herstel/train.webp","trainClean":"achtergronden-herstel/trainClean.webp"};
+const EMBEDDED_ART = {"scene0":"achtergronden-herstel/intro.webp","scene1":"achtergronden-herstel/intro.webp","scene2":"achtergronden-herstel/deal.webp","scene3":"achtergronden-herstel/deal.webp","scene4":"achtergronden-herstel/cafe.webp","scene5":"achtergronden-herstel/soup.webp","scene6":"achtergronden-herstel/youth.webp","scene7":"achtergronden-herstel/metal.webp","scene8":"achtergronden-herstel/street.webp","scene9":"assets/woonkamer-mais-herbouwd.png","scene10":"achtergronden-herstel/trainGrimy.webp","scene11":"achtergronden-herstel/rave.webp","scene12":"achtergronden-herstel/festival.webp","scene13":"achtergronden-herstel/camping.webp","scene14":"achtergronden-herstel/podium.webp","scene15":"achtergronden-herstel/station.webp","trainRegular":"achtergronden-herstel/train.webp","trainClean":"achtergronden-herstel/trainClean.webp","skateNacht":"achtergronden-herstel/skate-nacht.webp","skateContest":"achtergronden-herstel/skate-contest.webp","skateVrij":"achtergronden-herstel/skate-vrij.webp"};
 const ART = {
   intro: EMBEDDED_ART.scene0,
   beatdown: EMBEDDED_ART.scene1,
   idle: EMBEDDED_ART.scene0,
   deal: EMBEDDED_ART.scene2,
-  skate: EMBEDDED_ART.scene2,
-  contestStreet: EMBEDDED_ART.scene3,
+  skate: EMBEDDED_ART.skateContest,
+  contestStreet: EMBEDDED_ART.skateNacht,
   cafe: EMBEDDED_ART.scene4,
   soup: EMBEDDED_ART.scene5,
-  skatepark: EMBEDDED_ART.scene2,
+  skatepark: EMBEDDED_ART.skateVrij,
   youth: EMBEDDED_ART.scene6,
   metal: EMBEDDED_ART.scene7,
   street: EMBEDDED_ART.scene8,
