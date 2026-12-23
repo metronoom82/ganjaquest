@@ -19,6 +19,10 @@ const check = (naam, ok, extra = '') => {
   check('oude saves krijgen de klok erbij', html.includes('d.clockSlots===undefined'));
   check('de agenda bestaat', html.includes('const AGENDA=['));
   check('drie momenten in de agenda', (html.match(/id:'[a-z-]+', week:/g) || []).length === 3);
+  // De klok loopt door over de weken heen, dus een vaste dag in de agenda zou na een
+  // paar weken nooit meer vallen. Het event hangt aan week + moment.
+  check('de agenda hangt aan het moment, niet aan de dag', /id:'[a-z-]+', week:\d+, dag:/.test(html) === false);
+  check('de hub noemt geen weekdagen meer', html.includes('dagen[e.dag-1]') === false);
   check('elk bezoek telt mee', html.includes('function useSpot(s)') && (html.match(/game\.visited\.add\(s\.id\);/g) || []).length === 1);
 
   const vc = new VirtualConsole();
@@ -59,9 +63,22 @@ const check = (naam, ok, extra = '') => {
   toonSpot();
   check('het event staat klaar', labels().includes('Doe mee: De kelder af'), labels().slice(0, 90));
 
+  // Hetzelfde event valt ook op een andere dag, als het maar avond is: de klok drijft,
+  // het moment niet.
+  ev("sceneTests.launch('spot:metal'); game.week = 2; game.clockSlots = 2; game.favors.delete('event:kelder-sessie')");
+  check('klok staat op dag 1 avond', ev('klok().moment') === 'avond' && ev('klok().dag') === 1);
+  toonSpot();
+  check('op een andere dag telt het ook', labels().includes('Doe mee: De kelder af'), labels().slice(0, 90));
+
+  ev("sceneTests.launch('spot:metal'); game.week = 2; game.clockSlots = 11; game.favors.delete('event:kelder-sessie')");
   ev("game.week = 3");
   toonSpot();
   check('een week later is het voorbij', labels().includes('De kelder af') === false);
+
+  ev("game.week = 2; game.clockSlots = 0");
+  toonSpot();
+  check('in de ochtend geen event', labels().includes('De kelder af') === false);
+  ev("game.clockSlots = 11");
 
   // 3. Meedoen levert het moment (en een tientje) op, één keer.
   ev("game.week = 2; game.cash = 20");

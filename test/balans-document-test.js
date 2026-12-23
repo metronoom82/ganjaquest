@@ -31,9 +31,9 @@ const paren = [
   ['kleine deal DC 12', /skillCheck\("S","talk",12,"Kleine deal"\)/, '| 12 |'],
   ['kluslonen 36–48', /pay: 36/, '36 · 38 · 40 · 42 · 44 · 48'],
   ['hardcore deadline week 9', /game\.mode==='hardcore' && game\.week>9/, '**week 9**'],
-  ['agenda week 2 dag 4', /id:'kelder-sessie', week:2, dag:4, moment:'avond'/, 'week 2, dag 4, avond'],
-  ['agenda week 3 dag 2', /id:'soep-om-twaalf', week:3, dag:2/, 'week 3, dag 2, avond'],
-  ['agenda week 4 dag 6', /id:'park-na-achten', week:4, dag:6/, 'week 4, dag 6, avond'],
+  ['agenda week 2 avond', /id:'kelder-sessie', week:2, moment:'avond'/, 'week 2, avond'],
+  ['agenda week 3 avond', /id:'soep-om-twaalf', week:3, moment:'avond'/, 'week 3, avond'],
+  ['agenda week 4 avond', /id:'park-na-achten', week:4, moment:'avond'/, 'week 4, avond'],
 ];
 
 check('het document bestaat', doc.length > 2000, `${doc.length} tekens`);

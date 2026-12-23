@@ -88,15 +88,20 @@ DC 20 = 30%.
 ## 6. De klok
 
 Elk eerste bezoek aan een plek in een week is één moment. Drie momenten zijn een
-dag; zeven dagen is een ronde. De klok loopt **door over de weken heen**.
+dag; zeven dagen is een ronde. De klok loopt **door over de weken heen** — de dagen
+drijven dus, en daarom hangen de agendamomenten aan de **week en het moment**, niet
+aan een dag.
 
 Agenda:
 
 | moment | plek | wanneer |
 |---|---|---|
-| De kelder af | metalclub | week 2, dag 4, avond |
-| Soep om twaalf uur | De Vrije Lepel | week 3, dag 2, avond |
-| Park na sluitingstijd | skatepark | week 4, dag 6, avond |
+| De kelder af | metalclub | week 2, avond (+€15) |
+| Soep om twaalf uur | De Vrije Lepel | week 3, avond |
+| Park na sluitingstijd | skatepark | week 4, avond (+€10) |
+
+Je hebt per week twee avonden (het derde en het zesde bezoek), dus je moet die week
+één van je avondbezoeken aan die plek besteden. De hub noemt de agenda van de week.
 
 ## 7. Hardcore
 
@@ -111,10 +116,9 @@ speling** in hardcore. De deadline bijt alleen bij wie weken laat liggen.
 
 Bewust niet gefixt — dit is de lijst om later door te rekenen.
 
-1. **De agenda drijft.** De klok loopt door over weken heen en de dag is
-   `(momenten ÷ 3) mod 7`. Na vier weken zes bezoeken zit je op dag 2, niet op
-   dag 6. De drie agendamomenten zijn dus vooral geluk. Twee oplossingen: de klok
-   per week laten resetten, of events op *moment* hangen in plaats van op *dag*.
+1. ~~**De agenda drijft.**~~ **Gefixt:** de agendamomenten hangen nu aan week +
+   moment in plaats van aan een vaste dag, dus de klok mag drijven zonder dat een
+   event onbereikbaar wordt. De dag blijft wel in de kop staan als sfeer.
 2. **Hardcore is niet krap.** Vier weken speling op een doel van vijf weken.
    Strenger maken kan met een deadline van week 6, of door het doel te verhogen.
 3. **Klussen zijn een val.** Ze zijn gegarandeerd (€36–48) maar de deal levert

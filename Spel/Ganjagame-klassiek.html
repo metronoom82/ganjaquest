@@ -102,15 +102,17 @@ const SCREENS=['intro','beatdown','home','skate','deal','hub','spot','homeMoney'
 const MOMENTEN=['ochtend','middag','avond'];
 function klok(){const n=game.clockSlots||0;return{week:game.week,dag:(Math.floor(n/3)%7)+1,moment:MOMENTEN[n%3]};}
 // De agenda: een paar momenten die maar één keer bestaan. Ben je er niet, dan mis je ze.
+// Ze hangen aan de week en het moment (ochtend/middag/avond), niet aan een dag: de klok
+// loopt door over de weken heen, dus een vaste dag zou na een paar weken niet meer vallen.
 const AGENDA=[
-  {id:'kelder-sessie', week:2, dag:4, moment:'avond', spot:'metal', gift:15, titel:'De kelder af',
+  {id:'kelder-sessie', week:2, moment:'avond', spot:'metal', gift:15, titel:'De kelder af',
    line:'Bandje trekt je mee de kelder in: drie bands, geen publiek, wel bier. Aan het eind drukt iemand je een tientje in de hand omdat je bleef staan.'},
-  {id:'soep-om-twaalf', week:3, dag:2, moment:'avond', spot:'soup', gift:0, titel:'Soep om twaalf uur',
+  {id:'soep-om-twaalf', week:3, moment:'avond', spot:'soup', gift:0, titel:'Soep om twaalf uur',
    line:'Om middernacht schenkt Lepel de laatste pan uit. Wie er dan nog zit, hoort waarom De Vrije Lepel nooit van Graai was.'},
-  {id:'park-na-achten', week:4, dag:6, moment:'avond', spot:'skatepark', gift:10, titel:'Park na sluitingstijd',
+  {id:'park-na-achten', week:4, moment:'avond', spot:'skatepark', gift:10, titel:'Park na sluitingstijd',
    line:'Wieltje heeft het hek open. In het donker, met één bouwlamp, is het park drie keer zo groot.'}
 ];
-function agendaNu(spotId){return AGENDA.filter(e=>e.week===game.week&&e.dag===klok().dag&&e.moment===klok().moment&&(!spotId||e.spot===spotId));}
+function agendaNu(spotId){return AGENDA.filter(e=>e.week===game.week&&e.moment===klok().moment&&(!spotId||e.spot===spotId));}
 function agendaDezeWeek(){return AGENDA.filter(e=>e.week===game.week);}
 function eventGehad(id){return game.favors.has('event:'+id);}
 function useSpot(s){if(!game.visited.has(s.id)){game.visited.add(s.id);game.clockSlots=(game.clockSlots||0)+1;return true}return false}
@@ -866,8 +868,7 @@ function renderHub() {
   wrap("Elke plek één keer per week. Werk of doe een kleine, abstracte deal; deze prototype simuleert geen echte verkoopmethodes.", 50, 281, 450, 12, C.muted, 18);
   const ag=agendaDezeWeek();
   if(ag.length){
-    const dagen=['ma','di','wo','do','vr','za','zo'];
-    const tekst=ag.map(e=>`${eventGehad(e.id)?'✓ ':''}${dagen[e.dag-1]} ${e.moment} · ${e.spot}`).join('  ·  ');
+    const tekst=ag.map(e=>`${eventGehad(e.id)?'✓ ':''}${e.moment} · ${e.spot}`).join('  ·  ');
     wrap(`Op de agenda: ${tekst}`, 50, 322, 450, 11, C.amber, 16);
   }
   wrap(`Bezocht deze week: ${localSpots.filter(s=>game.visited.has(s.id)).length}/${localSpots.length} in ${game.city}.`, 50, 351, 450, 12, C.cream, 18);
