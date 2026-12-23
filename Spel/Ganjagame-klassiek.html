@@ -64,7 +64,7 @@ const game = {
   pot: 0,
   debt: 50,
   week: 1,
-  rentPaidWeek: 0, rapport: {}, statPractice: {}, festivalWorkDone: false, festivalRest: 0, festivalCoins: 0,
+  rentPaidWeek: 0, rapport: {}, statPractice: {}, festivalWorkDone: false, festivalRest: 0, festivalCoins: 0, clockSlots: 0,
   city: "Sluisdam",
   visited: new Set(),
   contacts: new Set(["Bikkel"]),
@@ -98,6 +98,22 @@ const SAVE_VERSION=1;
 const INITIAL_STATE=JSON.parse(JSON.stringify(game,(_,v)=>v instanceof Set?[...v]:v));
 const SET_FIELDS=['skills','visited','contacts','invited','favors','festivalFound','festivalHelped'];
 const SCREENS=['intro','beatdown','home','skate','deal','hub','spot','homeMoney','train','rave','choice','journey','strand','festival','endingFestival','endingLife','end'];
+// De klok telt momenten, niet minuten: elk bezoek aan een plek is een half dagdeel.
+const MOMENTEN=['ochtend','middag','avond'];
+function klok(){const n=game.clockSlots||0;return{week:game.week,dag:(Math.floor(n/3)%7)+1,moment:MOMENTEN[n%3]};}
+// De agenda: een paar momenten die maar één keer bestaan. Ben je er niet, dan mis je ze.
+const AGENDA=[
+  {id:'kelder-sessie', week:2, dag:4, moment:'avond', spot:'metal', gift:15, titel:'De kelder af',
+   line:'Bandje trekt je mee de kelder in: drie bands, geen publiek, wel bier. Aan het eind drukt iemand je een tientje in de hand omdat je bleef staan.'},
+  {id:'soep-om-twaalf', week:3, dag:2, moment:'avond', spot:'soup', gift:0, titel:'Soep om twaalf uur',
+   line:'Om middernacht schenkt Lepel de laatste pan uit. Wie er dan nog zit, hoort waarom De Vrije Lepel nooit van Graai was.'},
+  {id:'park-na-achten', week:4, dag:6, moment:'avond', spot:'skatepark', gift:10, titel:'Park na sluitingstijd',
+   line:'Wieltje heeft het hek open. In het donker, met één bouwlamp, is het park drie keer zo groot.'}
+];
+function agendaNu(spotId){return AGENDA.filter(e=>e.week===game.week&&e.dag===klok().dag&&e.moment===klok().moment&&(!spotId||e.spot===spotId));}
+function agendaDezeWeek(){return AGENDA.filter(e=>e.week===game.week);}
+function eventGehad(id){return game.favors.has('event:'+id);}
+function useSpot(s){if(!game.visited.has(s.id)){game.visited.add(s.id);game.clockSlots=(game.clockSlots||0)+1;return true}return false}
 let runStarted=false;
 let saveFailureShown=false;
 function saveStatus(message) {
@@ -137,6 +153,7 @@ function validateSave(envelope) {
   if(!object(envelope)||envelope.format!=='budmaster-prime'||envelope.version!==1||!object(envelope.data))fail();
   const d=envelope.data;
   if(d.festivalCoins===undefined)d.festivalCoins=0; // oude saves kennen nog geen festivalmunten
+  if(d.clockSlots===undefined)d.clockSlots=0; // en geen klok
   const allowed=new Set([...Object.keys(INITIAL_STATE),'currentSpot','journey','stempelMet','stempelGoodwill']);
   if(Object.keys(d).some(k=>!allowed.has(k)))fail();
   for(const [k,initial] of Object.entries(INITIAL_STATE)) {
@@ -820,13 +837,19 @@ function renderHub() {
     return;
   }
   const localSpots=spots.filter(s=>s.city===game.city);
-  background("city"); header(game.city, `Week ${game.week} · ${game.city}`);
+  background("city"); header(game.city, `Week ${game.week} · dag ${klok().dag} · ${klok().moment} · ${game.city}`);
   panel(28, 123, 530, 385, "De telefoon");
   text(`€${game.cash} bij je  ·  €${game.pot} in de spaarpot`, 50, 166, 15, C.green, "bold");
   text(`Schuld €${game.debt}  ·  Huur €15/week`, 50, 196, 13, game.debt ? C.red : C.dim);
   wrap(`Contacten: ${Array.from(game.contacts).join(", ") || "nog niemand"}`, 50, 224, 450, 12, C.cyan, 16);
   rect(50, 263, 475, 1, C.edge);
   wrap("Elke plek één keer per week. Werk of doe een kleine, abstracte deal; deze prototype simuleert geen echte verkoopmethodes.", 50, 281, 450, 12, C.muted, 18);
+  const ag=agendaDezeWeek();
+  if(ag.length){
+    const dagen=['ma','di','wo','do','vr','za','zo'];
+    const tekst=ag.map(e=>`${eventGehad(e.id)?'✓ ':''}${dagen[e.dag-1]} ${e.moment} · ${e.spot}`).join('  ·  ');
+    wrap(`Op de agenda: ${tekst}`, 50, 322, 450, 11, C.amber, 16);
+  }
   wrap(`Bezocht deze week: ${localSpots.filter(s=>game.visited.has(s.id)).length}/${localSpots.length} in ${game.city}.`, 50, 351, 450, 12, C.cream, 18);
   if (game.favors.has("na-festival")) wrap(game.favors.has("onstage") ? "De zomer is voorbij. Je hebt op dat podium gestaan; dat neemt niemand meer weg." : "De zomer is voorbij. De stad is er nog, en jij ook.", 50, 371, 450, 12, C.gold, 18);
   if (canStartFestival()) {
@@ -870,7 +893,7 @@ function renderSpot() {
     game.log="Deze locatie is hier niet beschikbaar of is deze week al bezocht.";
     setScreen("hub");renderHub();return;
   }
-  header(s ? s.name : "Sluisdam", `Week ${game.week} · één bezoek per plek`);
+  header(s ? s.name : "Sluisdam", `Week ${game.week} · dag ${klok().dag} · ${klok().moment} · één bezoek per plek`);
   const arrivals={
     skatepark:["Wieltje zit op de rand van de ramp en trekt zijn inlines strak. Naast hem ligt een bezem: het park kan een opruimbeurt gebruiken.","Je kunt helpen, samen een veilige landing oefenen of even blijven praten."],
     cafe:["Toeter tikt tegen een radio die alleen maar kraakt. Achter de bar wachten lege kratten en ongewassen kopjes.","Er is werk genoeg. Of kijk je eerst waar die storing vandaan komt?"],
@@ -880,8 +903,19 @@ function renderSpot() {
     street:["Een scooter verdwijnt om de hoek. Bij het hek staat iemand te wachten; hier kent niemand je naam.","Er ligt een klus, maar geen vast contact. Blijf opletten en bewaar je kalmte."]
   };
   storyPanel(s.name, arrivals[s.id], s.id);
+  // §4 getimede events: alleen hier, alleen nu. Wie er niet is, mist het.
+  const nuEvent = agendaNu(s.id).filter(e => !eventGehad(e.id))[0];
+  if (nuEvent) {
+    button(`Doe mee: ${nuEvent.titel}`, () => {
+      game.favors.add('event:' + nuEvent.id);
+      if (nuEvent.gift) addCash(nuEvent.gift, nuEvent.titel);
+      game.log = nuEvent.line;
+      toast(nuEvent.titel);
+      render();
+    }, 600, 96, 330, 34, C.purple);
+  }
   button("Neem een klusje", () => {
-    game.visited.add(s.id);
+    useSpot(s);
     addCash(s.pay+(game.skills.has("endurance")?4:0), "Klusje");
     practiceSkill("endurance");
     buildTrust(s.contact,(game.rapport[s.contact]||0)<1?1:0);
@@ -891,7 +925,7 @@ function renderSpot() {
     setScreen("hub");
   }, 600, 144, 330, 50, C.green);
   button("Kleine deal (DC 12, €10–55)", () => {
-    game.visited.add(s.id);
+    useSpot(s);
     const dealOK=skillCheck("S","talk",12,"Kleine deal");
     const checkText=game.log;
     game.cash+=dealOK?55:10;
@@ -903,7 +937,7 @@ function renderSpot() {
     setScreen("hub");
   }, 600, 207, 330, 50, C.gold);
   button("Praat met iemand", () => {
-    game.visited.add(s.id);
+    useSpot(s);
     const success = skillCheck("S","talk",12,"Contact leggen");
     buildTrust(s.contact,success?2:1);
     game.log+=" Gesprekken leveren vertrouwen en oefening op, geen geld.";
@@ -918,7 +952,7 @@ function renderSpot() {
   };
   const ex=exercises[s.id];
   button(ex[0]+" (DC 12)",()=>{
-    game.visited.add(s.id);
+    useSpot(s);
     const ok=skillCheck(ex[1],ex[2],12,ex[0]);
     game.cash+=ok?24:12;buildTrust(s.contact,1);
     game.log+=` Opdrachtbeloning: €${ok?24:12}; inzet bouwt vertrouwen op.`;
@@ -928,7 +962,7 @@ function renderSpot() {
   let extraY = 396;
   if (s.id === "street") {
     button("Deal aan het hek · riskant (N · DC 12)", () => {
-      game.visited.add(s.id);
+      useSpot(s);
       const gelukt = skillCheck("N","nerve",12,"Deal aan het hek");
       const eerste = game.log;
       if (gelukt) {
@@ -955,7 +989,7 @@ function renderSpot() {
   // Wie de naam Graai kent, kan bij Lepel om de deur boven vragen (bijbel §3 en §9).
   if (s.id === "soup" && game.graaiRevealed && !game.favors.has("backstage-route")) {
     button("Vraag Lepel naar de deur boven (S · DC 13)", () => {
-      game.visited.add(s.id);
+      useSpot(s);
       const ok = skillCheck("S","talk",13,"De deur boven");
       if (ok) {
         game.favors.add("backstage-route");
