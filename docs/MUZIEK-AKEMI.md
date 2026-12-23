@@ -105,6 +105,34 @@ Opnieuw maken: `python3 tools/stem-naar-midi.py --stems google_drive --uit Spel/
 `test/midi-akemi-test.js` leest het bestand terug: kop, sporen, kanalen, tempo,
 noten zonder noot-off, en het zangbereik.
 
+## 5b. De render (hoorbaar bestand)
+
+`Spel/audio/music/akemi.mp3` komt uit `tools/midi-naar-audio.py`: een eigen synth, geen
+extern instrument. Het spel speelt nu eenmaal mp3 (`game-audio.js`), dus zonder render
+blijft een `.mid` stil.
+
+Wat er in de synth zit:
+
+| spoor | klank |
+|---|---|
+| drums | kick = sinus met aflopende toonhoogte, snare = hoogdoorlaat ruis + 190 Hz body, hat = ruis boven 7 kHz |
+| bas | zaagtand + sub, laagdoorlaat, korte attack |
+| akkoord | drie licht ontstelde zaagtanden door een distortion, laagdoorlaat 4,2 kHz |
+| zang | **formantsynth**: zaagtand + ruis door F1 730 / F2 1090 / F3 2440 Hz met vibrato en glijders |
+
+Die laatste is het punt: de zang van Mais is een *niet-talige* synthstem. Een bron door
+een formantbank geeft klinkers zonder woorden - dezelfde stemsoort, geen imitatie van
+een echte zangeres.
+
+Gemeten op de render: duur 194,4 s, piek 0,88, RMS -15,6 dBFS, spectraal zwaartepunt
+1032 Hz (het origineel 1804 Hz - de render is donkerder, er zit geen bekkenwash in).
+De energie-envelope van de render volgt die van de originele mix met **correlatie 0,76**,
+dus de secties en het ritme zitten op de goede plek.
+
+Opnieuw: `python3 tools/midi-naar-audio.py --midi Spel/audio/midi/akemi.mid --uit Spel/audio/music/akemi.mp3`
+(`--zelftest` controleert de renderer op duur, niveau, clipping en of de formanten
+inderdaad bovenop liggen). De mp3 staat net als de andere muziek niet in git.
+
 ## 6. Als de zanglijn exact moet worden
 
 Het arrangement staat; alleen de zanglijn is een klad. Twee routes naar een exacte lijn:
