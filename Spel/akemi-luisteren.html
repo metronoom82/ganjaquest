@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Akemi — luisteren en nameten</title>
+<style>
+  :root { color-scheme: dark; }
+  body { margin: 0; padding: 2rem 1.25rem 4rem; background: #0e1013; color: #d9dde3;
+         font: 15px/1.55 -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 62rem; margin: 0 auto; }
+  h1 { font-size: 1.5rem; margin: 0 0 .25rem; color: #f2f4f7; letter-spacing: .01em; }
+  .sub { color: #8b949e; margin: 0 0 1.75rem; font-size: .9rem; }
+  section { background: #161a20; border: 1px solid #232a33; border-radius: 10px;
+            padding: 1.1rem 1.25rem; margin-bottom: 1.25rem; }
+  h2 { font-size: .8rem; text-transform: uppercase; letter-spacing: .09em;
+       color: #7d8894; margin: 0 0 .9rem; font-weight: 600; }
+  audio { width: 100%; margin-bottom: .75rem; }
+  canvas { width: 100%; height: 96px; display: block; background: #10141a;
+           border-radius: 6px; border: 1px solid #232a33; }
+  table { width: 100%; border-collapse: collapse; font-size: .9rem; }
+  th, td { text-align: left; padding: .34rem .5rem; border-bottom: 1px solid #1e242c; }
+  th { color: #7d8894; font-weight: 600; width: 34%; }
+  td b { color: #f2f4f7; }
+  .goed { color: #57d18b; }
+  .klad { color: #e3b341; }
+  a { color: #58a6ff; }
+  .rij { display: flex; gap: .6rem; flex-wrap: wrap; margin-top: .9rem; }
+  .knop { display: inline-block; padding: .5rem .85rem; border-radius: 7px;
+          background: #1f6feb; color: #fff; text-decoration: none; font-size: .87rem; }
+  .knop.stil { background: #21262d; color: #c9d1d9; border: 1px solid #30363d; }
+  code { background: #10141a; padding: .1rem .35rem; border-radius: 4px; font-size: .86em; }
+  .klein { font-size: .85rem; color: #8b949e; }
+  .kladblok { border-left: 3px solid #e3b341; padding-left: .8rem; margin: .8rem 0 0; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Akemi</h1>
+  <p class="sub">Uit vier stems gemeten, als MIDI vastgelegd, met een eigen synth gerenderd.</p>
+
+  <section>
+    <h2>Luisteren</h2>
+    <audio id="speler" controls preload="metadata" src="audio/music/akemi.mp3"></audio>
+    <canvas id="golf" width="1200" height="96"></canvas>
+    <div class="rij">
+      <a class="knop" href="audio/music/akemi.mp3" download>mp3 downloaden (3,1 MB)</a>
+      <a class="knop stil" href="audio/midi/akemi.mid" download>MIDI downloaden (15 kB)</a>
+    </div>
+    <p class="klein" style="margin-top:.8rem">Het riedeltje boven de golf is de zanglijn —
+      een leidraad, geen transcriptie. Zie de noot onderaan.</p>
+  </section>
+
+  <section>
+    <h2>Wat er in het nummer zit (gemeten)</h2>
+    <table>
+      <tr><th>Duur</th><td><b>3:11</b> — 190,9 s, AAC 44,1 kHz stereo</td></tr>
+      <tr><th>Tempo</th><td><b>107,56 bpm</b>, 4/4, 86 maten (autocorrelatie van de onsets)</td></tr>
+      <tr><th>Tooncentrum</th><td>A min / D min — modaal, met een drone in het laag</td></tr>
+      <tr><th>Secties</th><td>0–80 rustig · 80–94 vol · 94–134 rustig · 134–172 vol · 174–189 vol</td></tr>
+      <tr><th>Bas</th><td>139 noten, D1–F#2</td></tr>
+      <tr><th>Drums</th><td>926 hits: kick 248 · snare 288 · hat 411</td></tr>
+    </table>
+  </section>
+
+  <section>
+    <h2>Wat er in de MIDI zit</h2>
+    <table>
+      <tr><th>drums · kanaal 10</th><td>926 hits op het 1/16-grid <span class="goed">gemeten uit de drumstem</span></td></tr>
+      <tr><th>bas · kanaal 2 · GM 34</th><td>139 noten <span class="goed">gemeten uit de basstem</span></td></tr>
+      <tr><th>akkoord · kanaal 3 · GM 30</th><td>258 noten, per maat een power-akkoord <span class="klad">redelijk</span></td></tr>
+      <tr><th>zang · kanaal 4 · GM 85</th><td>410 noten, A2–G5 <span class="klad">klad</span></td></tr>
+    </table>
+    <p class="klein" style="margin-top:.9rem">GM 85 is <b>Lead 6 (voice)</b> — dezelfde
+      niet-talige synthstem als de zang in het Mais-nummer. De render gebruikt daar een
+      formantbank voor (F1 730 / F2 1090 / F3 2440 Hz): klinkers zonder woorden.</p>
+    <div class="kladblok">
+      <b>Waarom de zanglijn een klad is.</b> De zangstem is bewerkt: de spectraalpieken
+      staan in een kam met ~35 Hz afstand en er staan octaven op elkaar. Daar zit geen
+      enkele zanglijn in om te volgen. Ritme en richting kloppen, de noten niet altijd.
+      Met een kale zangtake is diezelfde meting wél betrouwbaar.
+    </div>
+  </section>
+
+  <section>
+    <h2>Hoe het gemaakt is</h2>
+    <p class="klein" style="margin:0">
+      <code>tools/muziek-scan.py</code> — tempo, tooncentrum, secties, drumgrid<br>
+      <code>tools/stem-naar-midi.py</code> — per stem noten, dan een MIDI (480 tikken/kwart)<br>
+      <code>tools/midi-naar-audio.py</code> — eigen synth, mp3 128 kbit/s<br>
+      <code>test/midi-akemi-test.js</code> — leest de MIDI terug: sporen, kanalen, tempo, noten
+    </p>
+  </section>
+</main>
+<script>
+// Golfvorm uit de mp3 zelf, zodat je ziet waar de secties zitten.
+(async () => {
+  const canvas = document.getElementById('golf');
+  const ctx = canvas.getContext('2d');
+  ctx.fillStyle = '#10141a';
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+  try {
+    const data = await (await fetch('audio/music/akemi.mp3')).arrayBuffer();
+    const ac = new (window.AudioContext || window.webkitAudioContext)();
+    const buffer = await ac.decodeAudioData(data);
+    const kanaal = buffer.getChannelData(0);
+    const stappen = canvas.width;
+    const blok = Math.floor(kanaal.length / stappen);
+    const midden = canvas.height / 2;
+    for (let i = 0; i < stappen; i++) {
+      let piek = 0;
+      for (let j = 0; j < blok; j += 16) piek = Math.max(piek, Math.abs(kanaal[i * blok + j] || 0));
+      const h = Math.max(1, piek * (canvas.height - 8));
+      ctx.fillStyle = `hsl(${205 - piek * 40}, 70%, ${34 + piek * 26}%)`;
+      ctx.fillRect(i, midden - h / 2, 1, h);
+    }
+    ac.close();
+  } catch (e) {
+    ctx.fillStyle = '#8b949e';
+    ctx.font = '13px sans-serif';
+    ctx.fillText('golfvorm niet tekenen: ' + e.message, 12, 26);
+  }
+})();
+</script>
+</body>
+</html>

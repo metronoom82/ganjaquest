@@ -107,6 +107,11 @@ noten zonder noot-off, en het zangbereik.
 
 ## 5b. De render (hoorbaar bestand)
 
+Luisteren zonder DAW: `Spel/akemi-luisteren.html` (speler + golfvorm + de cijfers).
+De mp3 zelf staat niet in git (`Spel/audio/**/*.mp3`), dus hij verschijnt niet in een
+bestandslijst op git-basis; op schijf staat hij op `Spel/audio/music/akemi.mp3` en in
+Drive onder "final assets" als `akemi-render.mp3`.
+
 `Spel/audio/music/akemi.mp3` komt uit `tools/midi-naar-audio.py`: een eigen synth, geen
 extern instrument. Het spel speelt nu eenmaal mp3 (`game-audio.js`), dus zonder render
 blijft een `.mid` stil.
