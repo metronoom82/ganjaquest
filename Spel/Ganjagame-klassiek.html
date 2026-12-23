@@ -64,7 +64,7 @@ const game = {
   pot: 0,
   debt: 50,
   week: 1,
-  rentPaidWeek: 0, rapport: {}, statPractice: {}, festivalWorkDone: false, festivalRest: 0, festivalCoins: 0, clockSlots: 0,
+  rentPaidWeek: 0, rapport: {}, statPractice: {}, festivalWorkDone: false, festivalRest: 0, festivalCoins: 0, clockSlots: 0, mode: "vrij",
   city: "Sluisdam",
   visited: new Set(),
   contacts: new Set(["Bikkel"]),
@@ -154,6 +154,7 @@ function validateSave(envelope) {
   const d=envelope.data;
   if(d.festivalCoins===undefined)d.festivalCoins=0; // oude saves kennen nog geen festivalmunten
   if(d.clockSlots===undefined)d.clockSlots=0; // en geen klok
+  if(d.mode===undefined)d.mode='vrij'; // en geen speelmodus
   const allowed=new Set([...Object.keys(INITIAL_STATE),'currentSpot','journey','stempelMet','stempelGoodwill']);
   if(Object.keys(d).some(k=>!allowed.has(k)))fail();
   for(const [k,initial] of Object.entries(INITIAL_STATE)) {
@@ -191,6 +192,7 @@ function validateSave(envelope) {
     for(const k of ['boardRead','boughtSnack','helpedTransfer'])if(j[k]!==undefined&&typeof j[k]!=='boolean')fail();
     if(j.restNeeded!==undefined&&!int(j.restNeeded,1,2))fail();
   }
+  if(!['vrij','hardcore'].includes(d.mode))fail();
   if(d.screen==='journey'&&!d.journey)fail();
   if(d.screen==='spot'&&(!d.currentSpot||!spots.some(s=>s.id===d.currentSpot&&s.city===d.city)))fail();
   const clean=JSON.parse(JSON.stringify(d));
@@ -240,6 +242,7 @@ function ngPlus() {
     statPractice: { ...game.statPractice },
     photo: game.photo,
     hasVlinder: game.hasVlinder,
+    mode: game.mode,
     ronde: (Number([...game.favors].find(f => f.startsWith('ngplus:'))?.split(':')[1]) || 1) + 1
   };
   const fresh = JSON.parse(JSON.stringify(INITIAL_STATE));
@@ -252,6 +255,7 @@ function ngPlus() {
   game.statPractice = bewaard.statPractice;
   game.photo = bewaard.photo;
   game.hasVlinder = bewaard.hasVlinder;
+  game.mode = bewaard.mode || 'vrij';
   game.favors.add(`ngplus:${bewaard.ronde}`);
   game.runStarted = true;
   game.screen = 'home';
@@ -681,6 +685,13 @@ function endWeek() {
   if(game.rentPaidWeek===game.week) game.log="Huur was al betaald. Een week verder.";
   else if(!payRent()){game.debt+=15;game.log="Onbetaalde weekhuur: schuld +€15.";}
   game.week++;game.visited.clear();
+  // Hardcore (§2): week 9 is de laatste. Wie er dan niet staat, haalt het festival niet meer.
+  if(game.mode==='hardcore' && game.week>9 && !game.favors.has('na-festival')){
+    game.ending = "Het festival is geweest. Jij stond er niet: de deadline was week 9 en de weken zijn op. Wat je aanleg je ook leerde, dit jaar is voorbij.";
+    game.log = "Hardcore: je deadline is verstreken.";
+    setScreen('endingLife');
+    return;
+  }
   const vraag=nieuwVerzoek();
   if(vraag) game.log += ` ${vraag[0]} vraagt om €${vraag[1]}.`;
   setScreen("hub");
@@ -719,7 +730,14 @@ function renderIntro() {
     "Eerst: het skatepark, midden in de nacht. Je hebt je aggressive inlines aan. Een joint gloeit in het donker."
   ], "intro");
   button("Begin de nacht", () => window.openingRitual?.open(), 600, 152);
-  button("Geluid aan / uit", toggleMute, 600, 215, 330, 48, C.cyan);
+  button(game.mode === "hardcore" ? "Speelmodus: hardcore (week 9 is de laatste)" : "Speelmodus: vrijspelen (geen deadline)", () => {
+    game.mode = game.mode === "hardcore" ? "vrij" : "hardcore";
+    game.log = game.mode === "hardcore"
+      ? "Hardcore: het festival is in week 9. Ben je er dan niet, dan is het voorbij."
+      : "Vrijspelen: geen deadline. De schuld tikt wel door.";
+    render();
+  }, 600, 215, 330, 48, game.mode === "hardcore" ? C.red : C.purple);
+  button("Geluid aan / uit", toggleMute, 600, 278, 330, 48, C.cyan);
 }
 
 function openingStyle(){return game.favors.has('opening-style:hands')?'hands':game.favors.has('opening-style:nerve')?'nerve':null}
@@ -855,7 +873,7 @@ function renderHub() {
   if (canStartFestival()) {
     wrap(game.city === "Sluisdam" ? "Je hebt €1.000 bij elkaar. Bekijk thuis je toekomst." : "Spaardoel bereikt. Reis terug naar Sluisdam om thuis te kiezen.", 50, 393, 450, 12, C.gold, 18);
   } else {
-    wrap(`Nog €${1000 - totalMoney()} tot het spaardoel. Besparen kan, maar de week tikt door.`, 50, 393, 450, 12, C.cream, 18);
+    wrap(`Nog €${1000 - totalMoney()} tot het spaardoel.${game.mode === "hardcore" ? " Hardcore: week 9 is de laatste." : ""} Besparen kan, maar de week tikt door.`, 50, 393, 450, 12, C.cream, 18);
   }
 
   let y = 119;
