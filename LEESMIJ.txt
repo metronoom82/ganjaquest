@@ -3,6 +3,9 @@ GANJA QUEST - COMPLEET SPEELPAKKET V5.1
 WINDOWS 11 - GEEN PYTHON NODIG
 1. Rechtsklik op de gedownloade ZIP en kies Alles uitpakken.
 2. Open de uitgepakte map en dubbelklik op START.html.
+   Vanuit de werkmap (repo) kan het ook met een eigen server:
+     python3 tools/spel-server.py --port 8000
+   en dan naar http://localhost:8000/ - dat stuurt meteen door naar het spel.
 3. F11 maakt de browser schermvullend; Escape opent het spelmenu.
 
 BELANGRIJK
