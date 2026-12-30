@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ganja Quest — media terugzetten</title>
+<style>
+  :root { color-scheme: dark; }
+  body { margin:0; padding:2rem 1.25rem 4rem; background:radial-gradient(circle at 50% 0%,#1a1626,#08070c 70%);
+         color:#e8e3d3; font:15px/1.55 system-ui,"Segoe UI",Roboto,sans-serif; }
+  main { max-width:52rem; margin:0 auto; }
+  h1 { font-size:1.5rem; margin:0 0 .3rem; }
+  h1 span { color:#ffcf48; }
+  .sub { color:#8f88a6; margin:0 0 1.6rem; font-size:.92rem; }
+  section { background:#16141f; border:1px solid #2c2740; border-radius:12px; padding:1.1rem 1.25rem; margin-bottom:1.1rem; }
+  h2 { font-size:.78rem; text-transform:uppercase; letter-spacing:.09em; color:#8f88a6; margin:0 0 .85rem; }
+  #val { border:2px dashed #3b3557; border-radius:12px; padding:2.2rem 1rem; text-align:center; color:#b9b2cc;
+         transition:border-color .15s, background .15s; cursor:pointer; }
+  #val.sleep { border-color:#ffcf48; background:#1e1a2b; }
+  #val b { color:#ffcf48; }
+  .rij { display:flex; gap:.6rem; flex-wrap:wrap; margin-top:.9rem; }
+  button, .knop { padding:.55rem .95rem; border-radius:8px; border:1px solid #3b3557; background:#221e33;
+         color:#e8e3d3; font:inherit; font-size:.9rem; cursor:pointer; text-decoration:none; display:inline-block; }
+  button:hover, .knop:hover { border-color:#ffcf48; }
+  button.weg { background:#2b1f2a; border-color:#5a3550; }
+  #balk { height:8px; border-radius:99px; background:#221e33; overflow:hidden; margin:.9rem 0 .5rem; display:none; }
+  #balk i { display:block; height:100%; width:0; background:linear-gradient(90deg,#58e86b,#ffcf48); transition:width .2s; }
+  #log { font:12.5px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace; color:#a6a0bd; max-height:16rem; overflow:auto;
+         white-space:pre-wrap; margin:.4rem 0 0; }
+  #log .ok { color:#58e86b; } #log .mis { color:#e07b7b; } #log .over { color:#8f88a6; }
+  table { width:100%; border-collapse:collapse; font-size:.9rem; }
+  td { padding:.32rem .4rem; border-bottom:1px solid #241f33; }
+  td:last-child { text-align:right; font-variant-numeric:tabular-nums; }
+  .goed { color:#58e86b; } .leeg { color:#e07b7b; }
+  code { background:#100e18; padding:.08rem .32rem; border-radius:4px; font-size:.86em; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Ganja Quest — <span>media terugzetten</span></h1>
+  <p class="sub">De plaatjes en muziek staan niet in git (te groot), dus na het opruimen van een
+    werkomgeving zijn ze weg. Sleep hier de map <code>Spel</code> uit Drive of van je schijf,
+    of een <code>.zip</code> ervan — de server schrijft ze op hun plek.</p>
+
+  <section>
+    <h2>Wat er nu in de werkmap staat</h2>
+    <table id="status"><tr><td>laden…</td><td></td></tr></table>
+  </section>
+
+  <section>
+    <h2>Bestanden toevoegen</h2>
+    <div id="val">Sleep hier een <b>zip</b> of een <b>map</b> naartoe<br>
+      <span style="font-size:.85rem">of klik om te kiezen (map of losse bestanden)</span></div>
+    <div class="rij">
+      <button id="kies-map" type="button">Kies de map Spel…</button>
+      <button id="kies-zip" type="button">Kies een zip…</button>
+      <button id="kies-bestanden" type="button">Losse bestanden…</button>
+      <a class="knop" href="/Spel/Ganjagame-klassiek.html">Naar het spel →</a>
+    </div>
+    <div id="balk"><i></i></div>
+    <p id="samenvatting" class="sub" style="margin:.6rem 0 0"></p>
+    <div id="log"></div>
+  </section>
+
+  <input id="in-map" type="file" webkitdirectory directory multiple hidden>
+  <input id="in-zip" type="file" accept=".zip,application/zip" hidden>
+  <input id="in-bestanden" type="file" multiple hidden
+         accept=".webp,.png,.jpg,.jpeg,.gif,.svg,.mp3,.ogg,.wav,.m4a,.mid,.ttf,.json">
+
+  <section>
+    <h2>Wat er toegelaten wordt</h2>
+    <p style="margin:0;color:#a6a0bd;font-size:.9rem">
+      Alleen media in <code>Spel/achtergronden-herstel</code>, <code>Spel/sprites</code>,
+      <code>Spel/assets</code>, <code>Spel/audio</code> en <code>Spel/overlay-layouts</code>:
+      webp, png, jpg, gif, svg, mp3, ogg, wav, m4a, mid, ttf en json.
+      Code komt uit git, dus <code>.js</code> en <code>.html</code> worden overgeslagen —
+      die overschrijven zou je spel stil veranderen.
+    </p>
+  </section>
+</main>
+<script>
+(() => {
+  const TOEGESTAAN = ['achtergronden-herstel', 'sprites', 'assets', 'audio', 'overlay-layouts'];
+  const EXT = /\.(webp|png|jpe?g|gif|svg|mp3|ogg|wav|m4a|mid|ttf|json)$/i;
+  const val = document.getElementById('val');
+  const balk = document.getElementById('balk');
+  const vulling = balk.querySelector('i');
+  const log = document.getElementById('log');
+  const samenvatting = document.getElementById('samenvatting');
+
+  function regel(tekst, klasse) {
+    const d = document.createElement('div');
+    if (klasse) d.className = klasse;
+    d.textContent = tekst;
+    log.appendChild(d);
+    log.scrollTop = log.scrollHeight;
+  }
+
+  // ---- wat staat er nu?
+  async function status() {
+    try {
+      const r = await fetch('/__status');
+      const j = await r.json();
+      const tabel = document.getElementById('status');
+      tabel.innerHTML = '';
+      for (const rij of j.spel) {
+        const tr = document.createElement('tr');
+        const n = rij.bestanden;
+        tr.innerHTML = '<td>' + rij.map + '</td><td class="' + (n ? 'goed' : 'leeg') + '">' +
+          (n ? n + ' bestand' + (n === 1 ? '' : 'en') : 'leeg') + '</td>';
+        tabel.appendChild(tr);
+      }
+    } catch (e) {
+      document.getElementById('status').innerHTML = '<tr><td class="mis">kon de status niet lezen</td><td></td></tr>';
+    }
+  }
+  status();
+
+  // ---- pad bepalen: "Spel/sprites/x.webp" -> "sprites/x.webp"
+  function kort(pad) {
+    const delen = pad.split('/').filter(d => d && d !== '.');
+    const i = delen.lastIndexOf('Spel');
+    const rest = i >= 0 ? delen.slice(i + 1) : delen;
+    return rest.join('/');
+  }
+  function mag(pad) {
+    const k = kort(pad);
+    const eerste = k.split('/')[0];
+    return TOEGESTAAN.includes(eerste) && EXT.test(k) ? k : null;
+  }
+
+  // ---- één bestand uploaden
+  async function stuur(bestand, pad) {
+    const doel = mag(pad);
+    if (!doel) return { over: pad };
+    const r = await fetch('/__import', {
+      method: 'POST',
+      headers: { 'X-Bestand': encodeURIComponent(doel) },
+      body: bestand
+    });
+    const j = await r.json().catch(() => ({ ok: false, fout: 'onleesbaar antwoord' }));
+    return j.ok ? { ok: doel, bytes: j.bytes } : { mis: doel + ' — ' + (j.fout || r.status) };
+  }
+
+  // ---- zip in één keer
+  async function stuurZip(bestand) {
+    const r = await fetch('/__import-zip', { method: 'POST', body: bestand });
+    const j = await r.json().catch(() => ({ ok: false, fout: 'onleesbaar antwoord' }));
+    if (!j.ok) return [{ mis: bestand.name + ' — ' + (j.fout || r.status) }];
+    const uit = (j.geschreven || []).map(p => ({ ok: p }));
+    if (j.overgeslagen) uit.push({ over: j.overgeslagen + ' bestand(en) overgeslagen (code of onbekend)' });
+    return uit;
+  }
+
+  // ---- door de gekozen bestanden lopen
+  async function verwerk(lijst) {
+    const taken = [];
+    for (const { bestand, pad } of lijst) {
+      if (/\.zip$/i.test(bestand.name)) taken.push(() => stuurZip(bestand));
+      else taken.push(() => stuur(bestand, pad));
+    }
+    if (!taken.length) { regel('Niets gekozen.', 'over'); return; }
+    balk.style.display = 'block';
+    log.innerHTML = '';
+    samenvatting.textContent = '';
+    let klaar = 0, goed = 0, mis = 0, over = 0, bytes = 0;
+    const volgende = async () => {
+      while (taken.length) {
+        const taak = taken.shift();
+        let uitkomsten;
+        try { uitkomsten = await taak(); } catch (e) { uitkomsten = [{ mis: String(e) }]; }
+        for (const u of uitkomsten) {
+          if (u.ok) { goed++; bytes += u.bytes || 0; regel('+ ' + u.ok); }
+          else if (u.mis) { mis++; regel('! ' + u.mis, 'mis'); }
+          else if (u.over) { over++; regel('· ' + u.over, 'over'); }
+        }
+        klaar++;
+        vulling.style.width = Math.round(100 * klaar / (klaar + taken.length)) + '%';
+      }
+    };
+    await Promise.all([volgende(), volgende(), volgende()]);
+    vulling.style.width = '100%';
+    samenvatting.textContent = goed + ' bestand(en) geplaatst' +
+      (bytes ? ' (' + (bytes / 1048576).toFixed(1) + ' MB)' : '') +
+      (mis ? ' · ' + mis + ' mislukt' : '') + (over ? ' · ' + over + ' overgeslagen' : '') +
+      (goed ? ' — herlaad het spel om ze te zien.' : '');
+    status();
+  }
+
+  // ---- map inlezen (drag & drop)
+  function leesEntry(entry, pad, uit) {
+    return new Promise(resolve => {
+      if (entry.isFile) {
+        entry.file(f => { uit.push({ bestand: f, pad: pad + entry.name }); resolve(); }, resolve);
+      } else if (entry.isDirectory) {
+        const lezer = entry.createReader();
+        const alles = [];
+        const volgende = () => lezer.readEntries(async rijen => {
+          if (!rijen.length) {
+            await Promise.all(alles.map(e => leesEntry(e, pad + entry.name + '/', uit)));
+            return resolve();
+          }
+          alles.push(...rijen);
+          volgende();
+        }, resolve);
+        volgende();
+      } else resolve();
+    });
+  }
+
+  async function uitDrop(dt) {
+    const uit = [];
+    const items = [...(dt.items || [])];
+    const entries = items.map(i => i.webkitGetAsEntry && i.webkitGetAsEntry()).filter(Boolean);
+    if (entries.length) {
+      await Promise.all(entries.map(e => leesEntry(e, '', uit)));
+    } else {
+      for (const f of dt.files) uit.push({ bestand: f, pad: f.name });
+    }
+    return uit;
+  }
+
+  // ---- koppelen
+  val.addEventListener('click', () => document.getElementById('in-map').click());
+  for (const ev of ['dragenter', 'dragover']) {
+    val.addEventListener(ev, e => { e.preventDefault(); val.classList.add('sleep'); });
+  }
+  for (const ev of ['dragleave', 'drop']) {
+    val.addEventListener(ev, e => { e.preventDefault(); val.classList.remove('sleep'); });
+  }
+  val.addEventListener('drop', async e => {
+    const dt = e.dataTransfer;
+    if (!dt) return;
+    // zip die direct gesleept wordt
+    if (dt.files && dt.files.length === 1 && /\.zip$/i.test(dt.files[0].name)) {
+      return verwerk([{ bestand: dt.files[0], pad: dt.files[0].name }]);
+    }
+    const lijst = await uitDrop(dt);
+    verwerk(lijst);
+  });
+  document.getElementById('in-map').addEventListener('change', e => {
+    verwerk([...e.target.files].map(f => ({ bestand: f, pad: f.webkitRelativePath || f.name })));
+    e.target.value = '';
+  });
+  document.getElementById('in-zip').addEventListener('change', e => {
+    verwerk([...e.target.files].map(f => ({ bestand: f, pad: f.name })));
+    e.target.value = '';
+  });
+  document.getElementById('in-bestanden').addEventListener('change', e => {
+    verwerk([...e.target.files].map(f => ({ bestand: f, pad: f.name })));
+    e.target.value = '';
+  });
+  document.getElementById('kies-map').addEventListener('click', () => document.getElementById('in-map').click());
+  document.getElementById('kies-zip').addEventListener('click', () => document.getElementById('in-zip').click());
+  document.getElementById('kies-bestanden').addEventListener('click', () => document.getElementById('in-bestanden').click());
+})();
+</script>
+</body>
+</html>
