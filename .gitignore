@@ -13,7 +13,11 @@ Spel/sprites/*.webp
 Spel/sprites/*.png
 Spel/sprites/*.gif
 Spel/achtergronden-herstel/*.webp
+# De achtergronden zijn onderdeel van het spel: die horen wél in git.
+!Spel/achtergronden-herstel/*.webp
 Spel/assets/**/*.png
+!Spel/assets/ganja-quest-titel.png
+!Spel/assets/woonkamer-mais-herbouwd.png
 Spel/assets/**/*.webp
 Spel/assets/fonts/*.ttf
 Spel/audio/**/*.mp3
